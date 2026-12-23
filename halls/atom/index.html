@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta content="#F4F7FB" name="theme-color">
+<title>元素小工坊 · 小小化学家的原子探险</title>
+<link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>" rel="icon">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div aria-hidden="true" class="brand-logo">
+        <svg height="30" viewBox="0 0 40 40" width="30">
+          <g fill="none" stroke="#fff" stroke-width="2.6">
+            <ellipse cx="20" cy="20" rx="15" ry="6.2"/>
+            <ellipse cx="20" cy="20" rx="15" ry="6.2" transform="rotate(60 20 20)"/>
+            <ellipse cx="20" cy="20" rx="15" ry="6.2" transform="rotate(120 20 20)"/>
+          </g>
+          <circle cx="20" cy="20" fill="#fff" r="4.2"/>
+          <circle cx="34.5" cy="20" fill="#FFE7A8" r="2.3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">元素小工坊</div>
+        <div class="brand-sub">小小化学家的原子探险</div>
+      </div>
+    </div>
+    <nav aria-label="页面导航" class="tabs">
+      <button class="tab active" data-page="what"><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/></svg>元素是什么</button>
+      <button class="tab" data-page="atom"><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.1M4 4C-2 10 14 26 20 20S10-2 4 4ZM20 4C14-2-2 14 4 20S26 10 20 4Z"/></svg>走进原子</button>
+      <button class="tab" data-page="table"><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3ZM9 4v16m6-16v16M3 12h18"/></svg>元素周期表</button>
+      <button class="tab" data-page="mol"><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 1 0 0 7M5 21a3 3 0 1 0 0-6 3 3 0 1 0 0 6M19 21a3 3 0 1 0 0-6 3 3 0 1 0 0 6M10 9l-4 6m8-6 4 6"/></svg>拼分子</button>
+      <button class="tab" data-page="quiz"><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v5a6 6 0 1 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v6m-4 1h8"/></svg>小挑战</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 第一站 ================= -->
+  <section class="page active" id="p-what">
+    <div class="card hero" id="heroCard">
+      <div>
+
+        <h2>你身边的一切，<br>都是小积木搭出来的</h2>
+        <p>桌子、苹果、空气，还有你自己——都是由很小很小的粒子组成的。它们叫做 <span class="hl">原子</span>。原子太小了，眼睛看不见，要用很厉害的显微镜才能看到。</p>
+        <div class="hero-actions">
+          <button aria-label="听这一页" class="listen-btn" id="listenAll"><svg aria-hidden="true" class="sound" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg><svg aria-hidden="true" class="stop" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6Z"/></svg><span id="listenAllTxt">听这一页</span></button>
+          <span class="listen-hint">点一下，它会把这一页从头读给你听</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg class="zoom-svg" viewBox="0 0 540 262" role="img" aria-label="把一滴水放大，看到水分子，再看其中的氧原子">
+          <defs>
+            <radialGradient id="dropBlue" cx=".33" cy=".29" r=".75">
+              <stop stop-color="#cbffff"/><stop offset=".36" stop-color="#64e7ff"/><stop offset=".78" stop-color="#2392ff"/><stop offset="1" stop-color="#66e5ff"/>
+            </radialGradient>
+            <radialGradient id="redBall" cx=".3" cy=".2" r=".83">
+              <stop stop-color="#ffbca9"/><stop offset=".48" stop-color="#ff6467"/><stop offset=".89" stop-color="#d82c51"/><stop offset="1" stop-color="#fa6d77"/>
+            </radialGradient>
+            <radialGradient id="iceBall" cx=".35" cy=".21" r=".85">
+              <stop stop-color="white"/><stop offset=".55" stop-color="#ddf5ff"/><stop offset=".93" stop-color="#73b4ff"/><stop offset="1" stop-color="#befaff"/>
+            </radialGradient>
+            <path id="glint" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9" fill="#a0f5ff"/>
+          </defs>
+          <g stroke="#8cbfff" fill="none" opacity=".22">
+            <ellipse cx="277" cy="122" rx="270" ry="86" transform="rotate(-12 277 122)"/>
+            <ellipse cx="277" cy="122" rx="276" ry="104" transform="rotate(9 277 122)"/>
+          </g>
+          <use href="#glint" x="121" y="39"/><use href="#glint" x="370" y="198"/><use href="#glint" x="502" y="35"/>
+          <g fill="#91c8ff"><circle cx="36" cy="62" r="3"/><circle cx="336" cy="17" r="3"/><circle cx="506" cy="186" r="2"/><circle cx="151" cy="181" r="2"/></g>
+          <g stroke="#a2daff" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path stroke-dasharray="1 7" d="M129 119h40m178 0h29"/>
+            <path d="m164 113 6 6-6 6m207-12 6 6-6 6"/>
+          </g>
+          <path d="M72 47C62 75 27 104 27 133a45 45 0 0 0 90 0C117 104 82 75 72 47Z" fill="url(#dropBlue)" stroke="#a4faff" stroke-width="1.5"/>
+          <path d="M43 134Q42 121 55 105" stroke="white" stroke-width="7" stroke-linecap="round" fill="none" opacity=".86"/>
+          <circle cx="48" cy="148" r="4" fill="white"/>
+          <g fill="#8bcfff" fill-opacity=".09" stroke="#a5d7ff" stroke-opacity=".55">
+            <circle cx="258" cy="119" r="79"/><circle cx="456" cy="119" r="67"/>
+          </g>
+          <path d="M207 148 258 104 309 148" stroke="#afd5ff" stroke-width="14" fill="none"/>
+          <circle cx="258" cy="104" r="39" fill="url(#redBall)"/>
+          <circle cx="207" cy="148" r="24" fill="url(#iceBall)"/><circle cx="309" cy="148" r="24" fill="url(#iceBall)"/>
+          <g text-anchor="middle" font-size="21" font-weight="700" fill="#124998">
+            <text x="258" y="115" font-size="31" fill="white">O</text>
+            <text x="207" y="155">H</text><text x="309" y="155">H</text>
+          </g>
+          <g fill="none" stroke="#aed9ff"><circle cx="456" cy="119" r="32"/><circle cx="456" cy="119" r="53"/></g>
+          <g class="oxygen-shell" fill="#83ffe2" stroke="#cefff8">
+            <circle cx="424" cy="119" r="5"/><circle cx="488" cy="119" r="5"/>
+            <circle cx="456" cy="66" r="5"/><circle cx="456" cy="172" r="5"/>
+            <circle cx="410" cy="92.5" r="5"/><circle cx="502" cy="92.5" r="5"/>
+            <circle cx="410" cy="145.5" r="5"/><circle cx="502" cy="145.5" r="5"/>
+          </g>
+          <g fill="url(#iceBall)"><circle cx="446" cy="113" r="11"/><circle cx="466" cy="125" r="11"/></g>
+          <g fill="url(#redBall)"><circle cx="464" cy="110" r="11"/><circle cx="448" cy="128" r="11"/></g>
+          <circle cx="456" cy="119" r="9" fill="url(#iceBall)"/>
+          <g class="labels" fill="white" font-size="17" font-weight="600" text-anchor="middle">
+            <text x="72" y="240">一滴水</text><text x="258" y="240">水分子 H₂O</text><text x="456" y="240">氧原子</text>
+          </g>
+        </svg>
+
+      </div>
+    </div>
+
+    <div class="three">
+      <div class="card concept" id="conceptAtom">
+        <button aria-label="朗读：原子" class="spk" data-voice="c1" title="听一听"><svg aria-hidden="true" class="sound" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg><svg aria-hidden="true" class="stop" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6Z"/></svg></button>
+        <div class="ico" style="background:#FFF1DE">
+          <svg height="40" viewBox="0 0 56 56" width="40">
+            <circle cx="28" cy="28" fill="none" r="20" stroke="#FFC24D" stroke-dasharray="4 6" stroke-linecap="round" stroke-width="3"/>
+            <circle cx="28" cy="28" fill="#FF8A3D" r="8"/>
+            <circle cx="28" cy="8" fill="#4D96FF" r="4.5" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>原子</h3>
+        <p>世界上所有的东西，都是由很小很小的粒子组成的。这种粒子叫<b>原子</b>。原子小得看不见，一亿个原子排成一排，才差不多一根手指那么宽。</p>
+      </div>
+      <div class="card concept" id="conceptEl">
+        <button aria-label="朗读：元素" class="spk" data-voice="c2" title="听一听"><svg aria-hidden="true" class="sound" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg><svg aria-hidden="true" class="stop" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6Z"/></svg></button>
+        <div class="ico" style="background:#E8F1FF">
+          <svg height="40" viewBox="0 0 56 56" width="40">
+            <rect fill="#5B8DEF" height="12" rx="3" width="12" x="6" y="8"/>
+            <rect fill="#4CAF6E" height="12" rx="3" width="12" x="22" y="8"/>
+            <rect fill="#A77BF3" height="12" rx="3" width="12" x="38" y="8"/>
+            <rect fill="#4CAF6E" height="12" rx="3" width="12" x="6" y="24"/>
+            <rect fill="#FFC24D" height="12" rx="3" width="12" x="22" y="24"/>
+            <rect fill="#5B8DEF" height="12" rx="3" width="12" x="38" y="24"/>
+            <rect fill="#FF8A3D" height="12" rx="3" width="12" x="6" y="40"/>
+            <rect fill="#5B8DEF" height="12" rx="3" width="12" x="22" y="40"/>
+            <rect fill="#4CAF6E" height="12" rx="3" width="12" x="38" y="40"/>
+          </svg>
+        </div>
+        <h3>元素</h3>
+        <p>把原子按种类分一分，一共有 <b>118 种</b>。同一种原子，就是同一种<b>元素</b>。比如所有的氧原子，都属于氧元素。元素周期表里，就住着这 118 种元素。</p>
+      </div>
+      <div class="card concept" id="conceptMol">
+        <button aria-label="朗读：分子" class="spk" data-voice="c3" title="听一听"><svg aria-hidden="true" class="sound" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg><svg aria-hidden="true" class="stop" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6Z"/></svg></button>
+        <div class="ico" style="background:#E0F7F5">
+          <svg height="40" viewBox="0 0 56 56" width="40">
+            <line stroke="#B9A88F" stroke-linecap="round" stroke-width="6" x1="20" x2="36" y1="30" y2="24"/>
+            <circle cx="16" cy="32" fill="#7CC0FF" r="11" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="40" cy="22" fill="#FF6B6B" r="11" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="16" cy="32" fill="none" r="11" stroke="#2EC4B6" stroke-dasharray="3 7" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <h3>分子</h3>
+        <p>原子们手拉手，就组成了<b>分子</b>。2 个氢原子和 1 个氧原子拉在一起，就是 1 个水分子。不同的原子，用不同的方法搭在一起，就变成了世界上各种各样的东西。</p>
+      </div>
+    </div>
+
+    <div class="card sec">
+      <h3>猜一猜：它们是用什么做的？</h3>
+      <p class="sub">点一点卡片，翻开听答案</p>
+      <div class="reveal-grid">
+        <button class="reveal-item" data-key="water">
+          <div class="rv-inner">
+            <div class="rv-face rv-front"><span class="rv-emoji">💧</span><span class="rv-name">一滴水</span><span class="rv-hint">点我看看</span></div>
+            <div class="rv-face rv-back"><span class="rv-emoji">💧</span><span class="rv-formula"><i class="rv-dot" style="background:#7CC0FF"></i>氢 + <i class="rv-dot" style="background:#FF6B6B"></i>氧</span><span class="rv-sub">2 个氢原子 + 1 个氧原子<br>= 1 个水分子</span></div>
+          </div>
+        </button>
+        <button class="reveal-item" data-key="pencil">
+          <div class="rv-inner">
+            <div class="rv-face rv-front"><span class="rv-emoji">✏️</span><span class="rv-name">铅笔芯</span><span class="rv-hint">点我看看</span></div>
+            <div class="rv-face rv-back"><span class="rv-emoji">✏️</span><span class="rv-formula"><i class="rv-dot" style="background:#5C6470"></i>碳</span><span class="rv-sub">铅笔芯和钻石，<br>其实都是碳做的</span></div>
+          </div>
+        </button>
+        <button class="reveal-item" data-key="ring">
+          <div class="rv-inner">
+            <div class="rv-face rv-front"><span class="rv-emoji">💍</span><span class="rv-name">金戒指</span><span class="rv-hint">点我看看</span></div>
+            <div class="rv-face rv-back"><span class="rv-emoji">💍</span><span class="rv-formula"><i class="rv-dot" style="background:#F2B632"></i>金</span><span class="rv-sub">金永远不会生锈，<br>一直闪闪发光</span></div>
+          </div>
+        </button>
+        <button class="reveal-item" data-key="balloon">
+          <div class="rv-inner">
+            <div class="rv-face rv-front"><span class="rv-emoji">🎈</span><span class="rv-name">会飞的气球</span><span class="rv-hint">点我看看</span></div>
+            <div class="rv-face rv-back"><span class="rv-emoji">🎈</span><span class="rv-formula"><i class="rv-dot" style="background:#A77BF3"></i>氦</span><span class="rv-sub">氦气比空气轻，<br>所以气球会飞上天</span></div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card sec scale-card" id="scaleCard">
+      <button aria-label="朗读：原子有多小" class="spk" data-voice="scale" title="听一听"><svg aria-hidden="true" class="sound" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg><svg aria-hidden="true" class="stop" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6Z"/></svg></button>
+      <h3>原子有多小？</h3>
+      <p class="sub">下面每一条长条，都是按真实的大小比例画的</p>
+      <div class="scale-row">
+        <div class="scale-name">一粒米</div>
+        <div class="scale-bar"><i style="width:100%; background:#FFC24D"></i></div>
+        <div class="scale-num">大约 1 毫米</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-name">一根头发丝</div>
+        <div class="scale-bar"><i style="width:7%; min-width:10px; background:#FF9A5C"></i></div>
+        <div class="scale-num">大约 0.07 毫米</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-name">一个细胞</div>
+        <div class="scale-bar"><i style="width:1%; min-width:10px; background:#2EC4B6"></i></div>
+        <div class="scale-num">大约 0.01 毫米</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-name">一个原子</div>
+        <div class="scale-bar"><i style="width:1%; min-width:8px; background:#5B8DEF"></i></div>
+        <div class="scale-num">大约 0.0000001 毫米（一千万分之一毫米）</div>
+      </div>
+      <div class="scale-fun">💡 把原子放大到玻璃球那么大，一粒米就会变得和地球一样大！</div>
+    </div>
+  </section>
+
+  <!-- ================= 第二站 ================= -->
+  <section class="page" id="p-atom">
+    <div class="atom-wrap">
+      <div class="card atom-stage">
+        <div class="stage-head">
+          <span class="kicker">第二站</span>
+          <h2>走进原子</h2>
+        </div>
+        <svg aria-label="原子模型" id="atomSvg" role="img" viewBox="0 0 560 560"></svg>
+        <div class="stage-legend">
+          <span class="lg-chip p"><i>+</i>质子</span>
+          <span class="lg-chip n"><i>0</i>中子</span>
+          <span class="lg-chip e"><i>−</i>电子</span>
+        </div>
+      </div>
+
+      <div class="atom-side">
+        <div class="card builder-card">
+          <div class="now-label">现在搭出来的元素是</div>
+          <div class="now-name" id="nowName">氢 <span>H</span></div>
+          <div class="now-sub" id="nowSub">第 1 号元素 · 非金属</div>
+          <div class="chips">
+            <span class="chip p"><i>+</i>质子 <b id="chipP">1</b></span>
+            <span class="chip n"><i>0</i>中子 <b id="chipN">0</b></span>
+            <span class="chip e"><i>−</i>电子 <b id="chipE">1</b></span>
+          </div>
+
+          <div class="ctrls">
+            <div class="ctrl-row">
+              <span class="ctrl-dot p">+</span>
+              <span class="ctrl-label">质子</span>
+              <button aria-label="减少一个质子" class="rnd minus" data-d="-1" data-t="p">−</button>
+              <span class="ctrl-val" id="valP">1</span>
+              <button aria-label="增加一个质子" class="rnd plus" data-d="1" data-t="p">+</button>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-dot n">0</span>
+              <span class="ctrl-label">中子</span>
+              <button aria-label="减少一个中子" class="rnd minus" data-d="-1" data-t="n">−</button>
+              <span class="ctrl-val" id="valN">0</span>
+              <button aria-label="增加一个中子" class="rnd plus" data-d="1" data-t="n">+</button>
+            </div>
+            <div class="ctrl-row">
+              <span class="ctrl-dot e">−</span>
+              <span class="ctrl-label">电子</span>
+              <button aria-label="减少一个电子" class="rnd minus" data-d="-1" data-t="e">−</button>
+              <span class="ctrl-val" id="valE">1</span>
+              <button aria-label="增加一个电子" class="rnd plus" data-d="1" data-t="e">+</button>
+            </div>
+          </div>
+
+          <div class="tip" id="atomTip" aria-live="polite"></div>
+          <p class="sub" style="margin-top:10px">改质子数会换元素，并自动配成中性原子。中子和电子只展示部分同位素和离子，按 ＋ 或 − 切换示例，灰色表示没有更多选择。</p>
+        </div>
+
+        <div class="card presets-card">
+          <div class="now-label" style="letter-spacing:1px">换一个原子试试</div>
+          <div class="preset-row" id="presetRow"></div>
+          <div class="presets-foot">
+            <button class="btn" id="btnRandom">🎲 随便搭一个</button>
+            <span class="sub">按住 + 可以连续加，看看原子会变成谁</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pthree">
+      <div class="pcard">
+        <div class="pdot p">+</div>
+        <div>
+          <h4>质子</h4>
+          <p>住在原子核里，带正电。质子的个数决定它是什么元素：1 个质子是氢，8 个质子就是氧。</p>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pdot n">0</div>
+        <div>
+          <h4>中子</h4>
+          <p>也住在原子核里，不带电。它和质子挤在一起，帮原子核变得更稳当。</p>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pdot e">−</div>
+        <div>
+          <h4>电子</h4>
+          <p>在原子核外面绕圈飞，带负电。电子跑得飞快，原子里的电子数一般和质子数一样多。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 第三站 ================= -->
+  <section class="page" id="p-table">
+    <div class="card tbl-card">
+      <div class="tbl-head">
+        <span class="kicker">第三站</span>
+        <h2>元素周期表</h2>
+        <span class="sub">118 种元素全都在这里，点一个小格子，看看它是谁</span>
+      </div>
+      <div class="tbl-tools">
+        <button class="lg metal" data-cat="metal">金属</button>
+        <button class="lg half" data-cat="half">半金属</button>
+        <button class="lg nonmetal" data-cat="nonmetal">非金属</button>
+        <button class="lg noble" data-cat="noble">稀有气体</button>
+        <button class="lg artificial" data-cat="artificial">人造元素</button>
+        <label class="search">
+          <span aria-hidden="true">🔍</span>
+          <input aria-label="搜索元素" autocomplete="off" id="searchInput" placeholder="找一找：中文名、英文名、符号、拼音或数字" spellcheck="false" type="text">
+        </label>
+        <span class="search-info" id="searchInfo"></span>
+        <button class="btn random-btn" id="btnRandomEl">🎲 随机抽一个</button>
+      </div>
+      <div class="table-scroll">
+        <div class="ptable" id="ptable"></div>
+      </div>
+      <div class="tbl-note">每个小格子左上角是它的编号（原子序数），中间是符号，下面是名字。点彩色标签可以只看某一类元素。</div>
+    </div>
+  </section>
+
+  <!-- ================= 第四站 ================= -->
+  <section class="page" id="p-mol">
+    <div class="mol-wrap">
+      <aside class="card mol-list">
+        <div class="mol-list-head"><h2>拼分子</h2><span class="mol-progress" id="molProgress">已拼出 0 / 20</span></div>
+        <p class="sub">选一个想做的分子，用原子把它拼出来</p>
+        <div class="mol-menu" id="molMenu"></div>
+      </aside>
+      <div class="card mol-stage">
+        <div class="mol-head">
+          <div>
+            <div class="mol-title" id="molTitle">水 <span>H₂O</span></div>
+            <div class="mol-desc" id="molDesc"></div>
+            <button class="btn mol-listen" id="molListen" type="button">🔊 听题目</button>
+          </div>
+          <div class="mol-need" id="molNeed"></div>
+        </div>
+        <div class="mol-canvas" id="molCanvas">
+          <svg aria-label="分子模型" id="molSvg" role="img" viewBox="0 0 460 340"></svg>
+        </div>
+        <div class="mol-msg" id="molMsg">点下面的原子，把它放进虚线圆圈里</div>
+        <div class="mol-palette" id="molPalette"></div>
+        <div class="mol-foot">
+          <button class="btn" id="btnMolReset">↺ 重新拼这个分子</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 第五站 ================= -->
+  <section class="page" id="p-quiz">
+    <div class="card quiz-card">
+      <div class="quiz-top">
+        <span class="kicker">第五站</span>
+        <h2>小挑战</h2>
+        <button class="btn quiz-listen" id="quizSpeak" type="button">🔊 听题目</button>
+        <div class="quiz-score">⭐ 答对 <span id="qScore">0</span> 题</div>
+      </div>
+      <div class="quiz-progress" id="qProgress"></div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+  <!-- ================= 元素详情弹窗 ================= -->
+  <div aria-label="元素详情" aria-modal="true" class="overlay" id="overlay" role="dialog">
+    <div class="modal" id="modal">
+      <button aria-label="关闭" class="modal-close" id="modalClose">✕</button>
+      <div class="modal-visual">
+        <div class="modal-photo" id="mPhotoBox">
+          <img alt id="mPhoto">
+          <span class="photo-cap" id="mPhotoCap">实物照片</span>
+          <span class="photo-src">图：Wikimedia Commons</span>
+        </div>
+        <div class="modal-nophoto" id="mNoPhoto">
+          <div class="np-ico">🔬</div>
+          <div class="np-title">拍不到照片</div>
+          <div class="np-text" id="npText"></div>
+        </div>
+        <div class="modal-atom">
+          <svg aria-hidden="true" id="modalSvg" viewBox="0 0 560 560"></svg>
+        </div>
+      </div>
+      <div class="modal-info">
+        <div class="m-top">
+          <div class="m-tile" id="mTile"></div>
+          <div>
+            <div class="m-name" id="mName"></div>
+            <div class="m-en" id="mEn"></div>
+            <div class="m-cat" id="mCat"></div>
+          </div>
+        </div>
+        <div class="m-counts" id="mCounts"></div>
+        <div class="m-shells" id="mShells"></div>
+        <div class="m-fact"><b>小知识</b><span id="mFact"></span></div>
+        <div class="m-actions">
+          <button class="btn" id="mSpeak">🔊 听一听</button>
+          <button class="btn primary" id="mBuild">🔬 去原子模型里搭一个</button>
+        </div>
+      </div>
+      <div class="m-nav">
+        <button class="btn" id="mPrev">← 上一个</button>
+        <span id="mIdx"></span>
+        <button class="btn" id="mNext">下一个 →</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="./js/assets.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

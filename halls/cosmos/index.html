@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>宇宙馆 · 好奇星球</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="js/topics.js"></script>
+  <script defer src="js/orbits.js"></script>
+  <script defer src="js/globe3d.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <nav id="chapters" aria-label="宇宙馆主题"></nav>
+  <main>
+    <div id="scene">
+      <div id="view">
+        <canvas id="globe" aria-label="可360度旋转的3D天体模型"></canvas>
+        <img id="planet" src="images/earth.webp" alt="地球示意图">
+        <span id="hint3d" aria-hidden="true">拖动 360° 旋转 · 双指缩放</span>
+        <div class="view-tools">
+          <button id="spin-toggle" aria-label="暂停自转" title="暂停自转" aria-pressed="true"></button>
+          <button id="reset-view" aria-label="重置视角" title="重置视角"></button>
+          <button id="expand-view" aria-label="全屏观察" title="全屏观察"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
+        </div>
+      </div>
+      <article>
+        <h1></h1>
+        <section id="story">
+          <h2></h2>
+          <p id="description"></p>
+        </section>
+        <section id="quiz" hidden>
+          <h2></h2>
+          <div id="answers"><button></button><button></button></div>
+          <p role="status" id="feedback"></p>
+        </section>
+        <div class="actions">
+          <button id="read-toggle"></button>
+          <button id="ask"></button>
+        </div>
+        <p role="status" id="message"></p>
+      </article>
+    </div>
+    <nav id="rail" aria-label="选择天体">
+      <button id="prev" aria-label="上一个"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div id="objects"></div>
+      <button id="next" aria-label="下一个"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </nav>
+    <section id="map" hidden>
+      <div id="orbits" aria-label="太阳与八大行星公转演示"></div>
+      <footer>
+        <div id="motion">
+          <button id="pause"></button>
+          <button id="speed" aria-label="切换公转速度"></button>
+          <button id="periods" aria-pressed="false">按真实周期比</button>
+        </div>
+        <small id="scale"></small>
+      </footer>
+    </section>
+  </main>
+  <dialog aria-label="全屏3D天体观察">
+    <button id="close" aria-label="关闭大图"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <div id="detail">
+      <canvas id="globe-full" aria-label="全屏可360度旋转的3D天体模型"></canvas>
+      <img src="images/earth.webp" alt="">
+    </div>
+    <div class="dialog-tools">
+      <button id="spin-full" aria-label="暂停自转" aria-pressed="true"></button>
+      <button id="reset-full">重置视角</button>
+      <button id="zoom" hidden>放大 2 倍</button>
+    </div>
+    <p></p>
+  </dialog>
+</body>
+</html>

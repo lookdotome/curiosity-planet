@@ -1,0 +1,12 @@
+{
+  "name": "curiosity-planet-workspace",
+  "private": true,
+  "description": "好奇星球：面向 iPad 的儿童科学探索 PWA（主工程 + 三个独立展馆）",
+  "scripts": {
+    "install:app": "npm --prefix apps/planet ci",
+    "dev": "npm --prefix apps/planet run dev",
+    "build": "npm --prefix apps/planet run build",
+    "preview": "npm --prefix apps/planet run preview",
+    "release": "npm --prefix apps/planet run build && python apps/planet/tools/package_release.py"
+  }
+}

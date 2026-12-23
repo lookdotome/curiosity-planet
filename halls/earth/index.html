@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN" data-hall="earth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>地球馆 · 好奇星球</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+      </span>
+      <div><h1>地球馆</h1><p>六大力量 · 火山 · 雕刻师 · 探索地图</p></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="地球馆板块">
+      <button class="tab" role="tab" data-tab="landforms" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 9 8l4 6 2-3 6 8z"/><circle cx="17" cy="6" r="2"/></svg>
+        地貌大观
+      </button>
+      <button class="tab" role="tab" data-tab="volcano" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 9 8h6l6 12z"/><path d="M9 8c0-2 1.5-2 1.5-4M13.5 8c0-2 1.5-2 1.5-4"/><path d="M11 11l-1 4h3l-1 5"/></svg>
+        火山实验室
+      </button>
+      <button class="tab" role="tab" data-tab="sculptor" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+        地貌雕刻师
+      </button>
+      <button class="tab" role="tab" data-tab="explorer" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+        地球探险家
+      </button>
+    </nav>
+    <button id="read-toggle" class="spk" type="button" aria-label="听讲解"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/><path d="M19 5q7 7 0 14"/></svg><span>听讲解</span></button>
+  </header>
+
+  <!-- 1. 地貌大观（六大力量图鉴 + 一对一比一比） -->
+  <section class="panel active" id="panel-landforms" data-panel="landforms">
+    <div class="filter-bar card">
+      <div class="mode-switch lf-submode" role="group" aria-label="大观视图">
+        <button type="button" class="on" data-lfmode="gallery">地貌图鉴</button>
+        <button type="button" data-lfmode="compare">一对一比一比</button>
+      </div>
+      <div class="cat-pills" id="cat-pills" role="group" aria-label="六大力量分类"></div>
+      <label class="search-box" id="lf-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="lf-search" type="search" placeholder="搜索地貌，如 西湖、丹霞" autocomplete="off" aria-label="搜索地貌">
+      </label>
+    </div>
+    <div class="lf-scroll" id="lf-scroll">
+      <div id="lf-gallery-view">
+        <div class="lf-grid" id="lf-grid"></div>
+        <p class="lf-empty" id="lf-empty" hidden>没有找到这样的地貌，换个词试试吧。</p>
+        <p class="credit-note">照片来自 Wikimedia Commons，归各自作者所有；点开地貌可查看摄影者与许可。</p>
+      </div>
+      <div id="lf-compare-view" hidden>
+        <div class="cmp-list" id="cmp-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 火山实验室 -->
+  <section class="panel" id="panel-volcano" data-panel="volcano">
+    <div class="workbench">
+      <div class="stage-card card">
+        <div class="stage-bar">
+          <div class="mode-switch" role="group" aria-label="火山类型">
+            <button type="button" class="on" data-vtype="shield">盾状火山</button>
+            <button type="button" data-vtype="strato">层状火山</button>
+            <button type="button" data-vtype="submarine">海底火山</button>
+          </div>
+          <div class="stage-chip" id="v-status">准备好了，按下「触发喷发」！</div>
+        </div>
+        <div class="canvas-wrap"><canvas id="canvas-volcano" aria-label="火山喷发剖面模拟"></canvas></div>
+      </div>
+      <aside class="side-card card">
+        <div class="side-head">
+          <h2 id="v-type-name">盾状火山</h2>
+          <button type="button" class="mini-spk" id="v-type-spk" aria-label="听火山介绍"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/><path d="M19 5q7 7 0 14"/></svg></button>
+        </div>
+        <p class="side-example" id="v-type-example">像夏威夷的火山</p>
+        <p class="side-text" id="v-type-text"></p>
+        <div class="ctrl-block">
+          <div class="ctrl-label">岩浆黏度 <small>岩浆稠不稠</small></div>
+          <div class="seg" id="v-visc" role="group" aria-label="岩浆黏度">
+            <button type="button" data-val="0">稀</button><button type="button" data-val="1">中</button><button type="button" data-val="2">稠</button>
+          </div>
+        </div>
+        <div class="ctrl-block">
+          <div class="ctrl-label">地下气压 <small>气体憋了多少</small></div>
+          <div class="seg" id="v-press" role="group" aria-label="地下气压">
+            <button type="button" data-val="0">低</button><button type="button" data-val="1">中</button><button type="button" data-val="2">高</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn primary big" id="v-erupt">触发喷发！</button>
+          <button type="button" class="btn" id="v-reset">重置</button>
+        </div>
+        <div class="hotspot-info" id="v-hotspot">
+          <strong>点一点图上的标签</strong>
+          <p>岩浆房、火山通道、火山口、熔岩流、火山灰云，点一下就能听讲解。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. 地貌雕刻师（6 组百万年时间机器） -->
+  <section class="panel" id="panel-sculptor" data-panel="sculptor">
+    <div class="workbench">
+      <div class="stage-card card">
+        <div class="stage-bar sculptor-bar">
+          <div class="mode-switch sculptor-switch" role="group" aria-label="雕刻实验">
+            <button type="button" class="on" data-slab="glacier">冰川刨蚀</button>
+            <button type="button" data-slab="waterfall">瀑布后退</button>
+            <button type="button" data-slab="oxbow">河湾牛轭湖</button>
+            <button type="button" data-slab="coast">海蚀四步变</button>
+            <button type="button" data-slab="plates">板块造山</button>
+            <button type="button" data-slab="karst">溶洞与天坑</button>
+          </div>
+          <div class="stage-chip" id="s-years">0 年</div>
+        </div>
+        <div class="canvas-wrap"><canvas id="canvas-sculptor" aria-label="百万年时间机器"></canvas></div>
+        <div class="timeline">
+          <button type="button" class="btn primary play-btn" id="s-play">▶ 自动播放</button>
+          <div class="slider-box">
+            <input type="range" id="s-time" min="0" max="1000" value="0" step="1" aria-label="时间推进">
+            <div class="ticks" id="s-ticks"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="side-card card">
+        <div class="side-head">
+          <h2 id="s-lab-name">冰川刨蚀</h2>
+          <button type="button" class="mini-spk" id="s-spk" aria-label="听这一阶段的讲解"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/><path d="M19 5q7 7 0 14"/></svg></button>
+        </div>
+        <p class="side-hint">点下方任意阶段，也可以直接跳转时间哦</p>
+        <ol class="milestones" id="s-milestones"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. 地球探险家（探索地图 + 猜猜乐 + 明信片集） -->
+  <section class="panel" id="panel-explorer" data-panel="explorer">
+    <div class="explorer-bar">
+      <div class="mode-switch" role="group" aria-label="探险模式">
+        <button type="button" class="on" data-emode="map">地貌探索地图</button>
+        <button type="button" data-emode="quiz">地貌猜猜乐</button>
+        <button type="button" data-emode="postcards">奇观明信片集</button>
+      </div>
+      <div class="stage-chip" id="e-stat"></div>
+    </div>
+
+    <!-- 4A. 中国 / 世界地貌探索地图 -->
+    <div class="explorer-body map-layout" id="emode-map">
+      <div class="map-card card">
+        <div class="map-top">
+          <div class="mode-switch" role="group" aria-label="地图范围">
+            <button type="button" class="on" data-mregion="china">中国与身边地貌</button>
+            <button type="button" data-mregion="world">世界地貌奇观</button>
+          </div>
+          <span class="map-tip">点一点地图图钉，看照片听故事、点亮明信片！</span>
+        </div>
+        <div class="map-viewport">
+          <div class="map-canvas" id="map-stage"></div>
+          <div class="map-pins" id="map-pins"></div>
+        </div>
+      </div>
+      <aside class="map-detail card" id="map-detail">
+        <div class="map-photo-box">
+          <img id="m-img" alt="" draggable="false">
+          <span class="badge" id="m-force"></span>
+          <span class="map-stamp" id="m-stamp">已点亮明信片 ★</span>
+        </div>
+        <div class="map-detail-body">
+          <div class="map-place" id="m-place"></div>
+          <h2 id="m-name"></h2>
+          <p id="m-story"></p>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="m-listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/><path d="M19 5q7 7 0 14"/></svg><span>听故事</span></button>
+            <button type="button" class="btn" id="m-open-pc">查看明信片</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 4B. 地貌猜猜乐 -->
+    <div class="explorer-body" id="emode-quiz" hidden>
+      <div class="quiz-photo card">
+        <img id="q-img" alt="猜猜这是什么地貌" draggable="false">
+        <p class="quiz-clue" id="q-clue"></p>
+      </div>
+      <div class="quiz-side card">
+        <div class="quiz-top">
+          <span id="q-progress">第 1 题</span>
+          <button type="button" class="mini-spk" id="q-spk" aria-label="听题目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/><path d="M19 5q7 7 0 14"/></svg></button>
+        </div>
+        <h2 class="quiz-q">这是什么地貌？</h2>
+        <div class="q-options" id="q-options"></div>
+        <p class="q-explain" id="q-explain" hidden></p>
+        <div class="quiz-stats">
+          <div><strong id="q-score">0</strong><span>答对</span></div>
+          <div><strong id="q-streak">0</strong><span>连对</span></div>
+          <div><strong id="q-best">0</strong><span>最佳连对</span></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="q-next" disabled>下一题 ›</button>
+        </div>
+        <div class="stars-pop" id="stars-pop" hidden aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- 4C. 奇观明信片集 -->
+    <div class="explorer-body postcards" id="emode-postcards" hidden>
+      <div class="pc-grid" id="pc-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- 地貌详情 -->
+<div class="modal" id="lf-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="d-name">
+    <button type="button" class="modal-close" id="d-close" aria-label="关闭">×</button>
+    <div class="detail-photo">
+      <img id="d-img" alt="" draggable="false">
+      <span class="badge" id="d-badge"></span>
+    </div>
+    <div class="detail-body">
+      <div class="detail-head">
+        <div><h2 id="d-name"></h2><p id="d-sub"></p></div>
+        <div class="detail-actions">
+          <button type="button" class="btn primary" id="d-listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/><path d="M19 5q7 7 0 14"/></svg><span>听一听</span></button>
+          <button type="button" class="btn star-btn" id="d-star" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3.1 6.3 7 1-5.1 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5.1-5 7-1z"/></svg><span>收藏</span></button>
+        </div>
+      </div>
+      <div class="detail-sections">
+        <div class="d-sec"><h3>怎么形成的？</h3><p id="d-form"></p></div>
+        <div class="d-sec"><h3>神奇小知识</h3><p id="d-fact"></p></div>
+        <div class="d-sec"><h3>地球上哪里有？</h3><p id="d-where"></p></div>
+      </div>
+      <p class="d-credit" id="d-credit"></p>
+      <div class="detail-nav">
+        <button type="button" class="btn" id="d-prev">‹ 上一个地貌</button>
+        <button type="button" class="btn" id="d-next">下一个地貌 ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 明信片详情 -->
+<div class="modal" id="pc-modal" hidden>
+  <div class="modal-card pc-card" role="dialog" aria-modal="true" aria-labelledby="p-name">
+    <button type="button" class="modal-close" id="p-close" aria-label="关闭">×</button>
+    <div class="detail-photo">
+      <img id="p-img" alt="" draggable="false">
+      <span class="stamp-big" id="p-stamp">已收藏</span>
+    </div>
+    <div class="detail-body">
+      <div class="pc-place" id="p-place"></div>
+      <h2 id="p-name"></h2>
+      <p class="pc-text" id="p-text"></p>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="p-listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/><path d="M19 5q7 7 0 14"/></svg><span>听旅行故事</span></button>
+        <button type="button" class="btn" id="p-collect">盖上收藏章</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./js/credits.js"></script>
+<script src="./js/data.js"></script>
+<script src="./js/data2.js"></script>
+<script src="./js/volcano.js"></script>
+<script src="./js/sculptor.js"></script>
+<script src="./js/map-geo.js"></script>
+<script src="./js/map.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

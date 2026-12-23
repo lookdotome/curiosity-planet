@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>生命图鉴 · 小小自然博物馆</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path fill="#125749" d="M4 4c17 0 26 9 26 24v15C12 43 4 33 4 18Z"/><path fill="#90b849" d="M44 10c-10 0-17 6-17 16v11c10-1 17-8 17-18Z"/><path d="m14 17 13 20 10-16M27 37v8" stroke="#f6f8f3" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <h1>生命图鉴</h1>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="主要栏目">
+      <button class="tab" role="tab" id="tab-life" aria-selected="true" aria-controls="panel-life">生命之树</button>
+      <button class="tab" role="tab" id="tab-dino" aria-selected="false" aria-controls="panel-dino">恐龙与鸟</button>
+      <button class="tab" role="tab" id="tab-plant" aria-selected="false" aria-controls="panel-plant">植物与真菌</button>
+      <button class="tab" role="tab" id="tab-eco" aria-selected="false" aria-controls="panel-eco">动物与生态</button>
+      <button class="tab" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">探索问答</button>
+    </nav>
+  </header>
+
+  <!-- PANEL 1: Life Tree & 3.8B Timeline -->
+  <section class="panel active" id="panel-life" role="tabpanel" aria-labelledby="tab-life">
+    <div class="catalog-head">
+      <div class="mode-switch" id="life-mode">
+        <button type="button" class="on" aria-pressed="true" data-mode="single">看图识物</button>
+        <button type="button" aria-pressed="false" data-mode="compare">比较亲缘</button>
+        <button type="button" aria-pressed="false" data-mode="timeline">38亿年时间轴</button>
+      </div>
+      <div class="rail-control" id="rail">
+        <span id="rail-count"></span>
+        <button aria-label="上一个物种" id="previous"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg></button>
+        <button aria-label="下一个物种" id="following"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div id="life-species-wrap">
+      <div id="single-picker">
+        <div class="species-grid" id="species-grid"></div>
+      </div>
+      <div id="compare-picker" hidden>
+        <div class="select-row">
+          <label>物种 A<select id="cmp-a"></select></label>
+          <label>物种 B<select id="cmp-b"></select></label>
+        </div>
+        <div class="pair-shortcuts"><button data-pair="tree_sparrow|trex">麻雀与霸王龙</button><button data-pair="apple|strawberry">苹果与草莓</button><button data-pair="cat|panda">家猫与大熊猫</button></div>
+      </div>
+      <div id="exhibit" aria-live="polite"></div>
+      <div>
+        <h2 class="section-title" id="ladder-title">阶梯详情</h2>
+        <div class="ladder" id="ladder"></div>
+        <p class="guide-note">从界到种，范围逐渐缩小。这里用传统分类等级作简表。判断亲缘远近，还要看演化树上谁的共同祖先生活得更晚。</p>
+      </div>
+    </div>
+    <div id="life-timeline" hidden></div>
+  </section>
+
+  <!-- PANEL 2: Birds are dinosaurs + Scale + Fossil Dig -->
+  <section class="panel" id="panel-dino" role="tabpanel" aria-labelledby="tab-dino">
+    <div class="catalog-head">
+      <div class="mode-switch" id="dino-mode">
+        <button type="button" class="on" aria-pressed="true" data-mode="tree">演化树</button>
+        <button type="button" aria-pressed="false" data-mode="scale">恐龙身高尺</button>
+        <button type="button" aria-pressed="false" data-mode="fossil">考古挖化石</button>
+      </div>
+    </div>
+    <div id="dino-tree-wrap">
+      <div class="dino-layout">
+        <div class="card clado-wrap">
+          <div class="clado-head">
+            <h2 class="section-title">鸟是恐龙吗？</h2>
+            <div class="clado-legend">
+              <span><i class="lg-dot"></i>演化支</span>
+              <span><i class="lg-pill"></i>代表物种</span>
+              <span><i class="lg-dot bird"></i>现生鸟类</span>
+            </div>
+          </div>
+          <p class="section-sub">沿着树麻雀的分支往回找，你会经过兽脚类。鸟就是今天仍然活着的一支恐龙。点选简图中的名称，听听它们的故事。分支长度不代表时间。</p>
+          <div class="clado-scroll" id="clado-scroll">
+            <svg class="clado-svg" id="clado" viewBox="0 0 704 686" role="group" aria-label="恐龙与鸟类简化演化树"></svg>
+          </div>
+          <div class="not-dino-bar">
+            <span class="not-dino-lbl">容易混淆的邻居（不是恐龙）：</span>
+            <div class="not-dino" id="not-dino">
+              <button type="button" data-id="pteranodon">无齿翼龙</button>
+              <button type="button" data-id="plesiosaur">蛇颈龙</button>
+              <button type="button" data-id="mosasaur">沧龙</button>
+              <button type="button" data-id="crocodile">尼罗鳄</button>
+            </div>
+          </div>
+        </div>
+        <div class="card detail" id="dino-detail"></div>
+      </div>
+    </div>
+    <div id="dino-scale" hidden></div>
+    <div id="dino-fossil" hidden></div>
+  </section>
+
+  <!-- PANEL 3: Plant & Fungi + Photosynthesis + Seed Travel -->
+  <section class="panel" id="panel-plant" role="tabpanel" aria-labelledby="tab-plant">
+    <div class="catalog-head">
+      <div class="mode-switch" id="plant-mode">
+        <button type="button" class="on" aria-pressed="true" data-mode="families">分科图鉴</button>
+        <button type="button" aria-pressed="false" data-mode="photo">光合作用小工厂</button>
+        <button type="button" aria-pressed="false" data-mode="seed">种子旅行记</button>
+      </div>
+    </div>
+    <div id="plant-families-wrap">
+      <div class="plant-tools">
+        <input type="search" id="plant-search" placeholder="找植物或真菌，比如西瓜、番茄、松树、香菇" aria-label="按名称、别名或特征搜索所有科的植物与真菌">
+        <span id="plant-count" role="status"></span>
+      </div>
+      <div class="plant-layout">
+        <div class="card fam-list" id="fam-list"></div>
+        <div class="card fam-detail" id="fam-detail"></div>
+      </div>
+    </div>
+    <div id="plant-photo" hidden></div>
+    <div id="plant-seed" hidden></div>
+  </section>
+
+  <!-- PANEL 4: Animals & Ecology (NEW) -->
+  <section class="panel" id="panel-eco" role="tabpanel" aria-labelledby="tab-eco">
+    <div class="catalog-head">
+      <div class="mode-switch" id="eco-mode">
+        <button type="button" class="on" aria-pressed="true" data-mode="animals">奇趣动物</button>
+        <button type="button" aria-pressed="false" data-mode="camo">伪装捉迷藏</button>
+        <button type="button" aria-pressed="false" data-mode="foodweb">草原食物网</button>
+      </div>
+    </div>
+    <div id="eco-animals"></div>
+    <div id="eco-camo" hidden></div>
+    <div id="eco-foodweb" hidden></div>
+  </section>
+
+  <!-- PANEL 5: Quiz -->
+  <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <div class="quiz-layout">
+      <div class="card quiz-main">
+        <div class="filters" id="quiz-filters">
+          <button type="button" class="on" data-f="all">全部混合</button>
+          <button type="button" data-f="dino">恐龙与鸟</button>
+          <button type="button" data-f="plant">植物与真菌</button>
+          <button type="button" data-f="eco">演化与生态</button>
+        </div>
+        <div id="quiz-body"></div>
+      </div>
+      <div class="card quiz-side">
+        <div class="score-box">
+          <div class="num" id="score-num">0</div>
+          <div class="lbl">累计答对 · 共 <span id="score-total">0</span> 题</div>
+        </div>
+        <div class="badges" id="badges"></div>
+        <div id="progress" role="status"></div>
+        <button id="review" hidden>回看错题</button>
+        <button id="restart">重新答题</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">图片来自 Wikimedia Commons、iNaturalist 等，已缩放压缩。点击图片查看完整画面、署名和来源。图鉴与语音可离线使用。</p>
+</div>
+<div class="reader" role="group" aria-label="语音朗读">
+  <button id="read-toggle"></button>
+  <button id="read-again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重听</button>
+  <button id="read-rate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0H4Zm8-5 4-5"/><circle cx="12" cy="13" r="1"/></svg><span>慢一点</span></button>
+  <button id="read-auto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l10-7zM17 6v12m4-12v12"/></svg><span>自动读</span></button>
+  <span id="read-message" role="status">点喇叭，听故事</span>
+</div>
+<dialog id="viewer" aria-label="查看大图"><form method="dialog"><button class="zoom-close" aria-label="关闭大图">×</button></form><img alt=""><p></p></dialog>
+<script src="./js/assets.js"></script>
+<script src="./js/phase1-data.js"></script>
+<script src="./js/timeline.js"></script>
+<script src="./js/dino-lab.js"></script>
+<script src="./js/plant-lab.js"></script>
+<script src="./js/eco-lab.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

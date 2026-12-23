@@ -1,0 +1,6 @@
+* -text
+*.md text eol=lf
+LICENSE text eol=lf
+*.m4a binary
+*.png binary
+*.zip binary

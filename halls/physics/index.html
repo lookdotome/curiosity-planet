@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN" data-hall="physics">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>物理馆 · 好奇星球</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M4 8h4m8 0h4"/>
+        </svg>
+      </span>
+      <div>
+        <h1>物理馆</h1>
+        <p>重力 · 磁力 · 光学</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="物理馆板块">
+      <button class="tab" role="tab" data-tab="gravity" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1.5-3.5 3-4"/><path d="M12 2v3"/></svg>
+        重力
+      </button>
+      <button class="tab" role="tab" data-tab="magnet" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M4 8h4m8 0h4"/></svg>
+        磁力
+      </button>
+      <button class="tab" role="tab" data-tab="optics" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 3 19 21 19"/><path d="M2 12h4.5m11 0L22 10m-4.5 2L22 14"/></svg>
+        光学
+      </button>
+      <button class="tab" role="tab" data-tab="quiz" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.5" r=".7" fill="currentColor"/></svg>
+        猜一猜
+      </button>
+    </nav>
+    <button id="read-toggle" class="spk" type="button" aria-label="听讲解">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/><path d="M19 5q7 7 0 14"/></svg>
+      <span>听讲解</span>
+    </button>
+  </header>
+
+  <!-- 1. 重力板块 -->
+  <section class="panel active" id="panel-gravity" data-panel="gravity">
+    <div class="workbench">
+      <div class="stage-card card">
+        <div class="stage-bar">
+          <div class="mode-switch" role="group" aria-label="重力实验模式">
+            <button type="button" class="on" data-gmode="drop">星球掉落实验</button>
+            <button type="button" data-gmode="hoop">重力投篮挑战</button>
+          </div>
+          <div class="planet-pills" id="g-planets" role="group" aria-label="选择星球"></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas-gravity"></canvas>
+          <div class="stage-banner" id="g-banner" hidden></div>
+        </div>
+        <div class="control-bar" id="g-controls-drop">
+          <label class="toggle-chip">
+            <input type="checkbox" id="g-vacuum">
+            <span class="toggle-track"></span>
+            <span class="toggle-text">真空舱（抽走空气）</span>
+          </label>
+          <div class="btn-group">
+            <button type="button" class="btn primary" id="g-drop-btn">同时松手</button>
+            <button type="button" class="btn" id="g-reset-btn">放回高处</button>
+          </div>
+        </div>
+        <div class="control-bar" id="g-controls-hoop" hidden>
+          <div class="stat-pill">进球 <strong id="g-score">0</strong> · 连中 <strong id="g-streak">0</strong></div>
+          <span class="hint-text" id="g-hoop-hint">按住篮球往后拉，松手投篮！</span>
+          <div class="btn-group">
+            <button type="button" class="btn" id="g-hoop-reset">重新发球</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="info-card card">
+        <div class="info-head">
+          <span class="topic-tag gravity">重力 · Gravity</span>
+          <button type="button" class="mini-spk" data-speak="gravity" aria-label="听重力讲解">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/></svg>
+            <span>听介绍</span>
+          </button>
+        </div>
+        <h2 id="g-info-title">看不见的拉手——重力</h2>
+        <p class="lead" id="g-info-lead"></p>
+        <ul class="fact-list" id="g-info-facts"></ul>
+        <div class="live-box" id="g-telemetry"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. 磁力板块 -->
+  <section class="panel" id="panel-magnet" data-panel="magnet">
+    <div class="workbench">
+      <div class="stage-card card">
+        <div class="stage-bar">
+          <div class="mode-switch" role="group" aria-label="磁力实验模式">
+            <button type="button" class="on" data-mmode="bench">磁力探索台</button>
+            <button type="button" data-mmode="maze">磁力迷宫闯关</button>
+          </div>
+          <div class="level-pills" id="m-levels" hidden role="group" aria-label="迷宫关卡"></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas-magnet"></canvas>
+          <div class="stage-banner" id="m-banner" hidden></div>
+        </div>
+        <div class="control-bar" id="m-controls-bench">
+          <label class="toggle-chip">
+            <input type="checkbox" id="m-field" checked>
+            <span class="toggle-track"></span>
+            <span class="toggle-text">磁感线与小磁针</span>
+          </label>
+          <div class="btn-group">
+            <button type="button" class="btn primary" id="m-flip-btn">翻转 N / S 极</button>
+            <button type="button" class="btn" id="m-reset-btn">摆回桌面</button>
+          </div>
+        </div>
+        <div class="control-bar" id="m-controls-maze" hidden>
+          <div class="stat-pill" id="m-maze-status">第 1 关 · 隔板吸珠</div>
+          <span class="hint-text">拖动磁铁，带小钢珠绕开木板碰到星星！</span>
+          <div class="btn-group">
+            <button type="button" class="btn" id="m-maze-reset">重玩本关</button>
+            <button type="button" class="btn primary" id="m-maze-next" hidden>下一关</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="info-card card">
+        <div class="info-head">
+          <span class="topic-tag magnet">磁力 · Magnetism</span>
+          <button type="button" class="mini-spk" data-speak="magnet" aria-label="听磁力讲解">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/></svg>
+            <span>听介绍</span>
+          </button>
+        </div>
+        <h2 id="m-info-title">隔空牵手的魔力——磁力</h2>
+        <p class="lead" id="m-info-lead"></p>
+        <ul class="fact-list" id="m-info-facts"></ul>
+        <div class="live-box" id="m-telemetry"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. 光学板块 -->
+  <section class="panel" id="panel-optics" data-panel="optics">
+    <div class="workbench">
+      <div class="stage-card card">
+        <div class="stage-bar">
+          <div class="mode-switch" role="group" aria-label="光学实验模式">
+            <button type="button" class="on" data-omode="beam">光束迷宫与三棱镜</button>
+            <button type="button" data-omode="rgb">三原色叠叠乐</button>
+          </div>
+          <div class="level-pills" id="o-levels" role="group" aria-label="光学关卡"></div>
+        </div>
+        <div class="canvas-wrap dark-stage">
+          <canvas id="canvas-optics"></canvas>
+          <div class="stage-banner" id="o-banner" hidden></div>
+        </div>
+        <div class="control-bar" id="o-controls-beam">
+          <div class="rotate-group" id="o-rotate-box">
+            <span class="hint-text" id="o-sel-label">拖动镜子或棱镜</span>
+            <button type="button" class="btn sm" id="o-rot-left">↺ 转</button>
+            <input type="range" id="o-angle" min="-180" max="180" value="0" aria-label="旋转角度">
+            <button type="button" class="btn sm" id="o-rot-right">↻ 转</button>
+          </div>
+          <div class="btn-group" id="o-sandbox-tools" hidden>
+            <button type="button" class="btn sm" data-add-opt="mirror">+ 平面镜</button>
+            <button type="button" class="btn sm" data-add-opt="prism">+ 三棱镜</button>
+            <button type="button" class="btn sm" data-add-opt="lens">+ 凸透镜</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn" id="o-beam-reset">重置</button>
+            <button type="button" class="btn primary" id="o-beam-next" hidden>下一关</button>
+          </div>
+        </div>
+        <div class="control-bar" id="o-controls-rgb" hidden>
+          <div class="rgb-toggles">
+            <button type="button" class="rgb-chip r on" data-rgb="0">红光 R</button>
+            <button type="button" class="rgb-chip g on" data-rgb="1">绿光 G</button>
+            <button type="button" class="rgb-chip b on" data-rgb="2">蓝光 B</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn primary" id="o-rgb-merge">叠成白光</button>
+            <button type="button" class="btn" id="o-rgb-split">分开观察</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="info-card card">
+        <div class="info-head">
+          <span class="topic-tag optics">光学 · Optics</span>
+          <button type="button" class="mini-spk" data-speak="optics" aria-label="听光学讲解">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/></svg>
+            <span>听介绍</span>
+          </button>
+        </div>
+        <h2 id="o-info-title">跑得最快的彩虹——光学</h2>
+        <p class="lead" id="o-info-lead"></p>
+        <ul class="fact-list" id="o-info-facts"></ul>
+        <div class="live-box" id="o-telemetry"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. 猜一猜板块 -->
+  <section class="panel" id="panel-quiz" data-panel="quiz">
+    <div class="quiz-shell card">
+      <div class="quiz-top">
+        <div class="mode-switch" id="q-filter" role="group" aria-label="题目分类">
+          <button type="button" class="on" data-qcat="all">全部 (9)</button>
+          <button type="button" data-qcat="gravity">重力</button>
+          <button type="button" data-qcat="magnet">磁力</button>
+          <button type="button" data-qcat="optics">光学</button>
+        </div>
+        <div class="quiz-meta">
+          <span id="q-progress">第 1 / 9 题</span>
+          <span class="stat-pill">答对 <strong id="q-correct">0</strong></span>
+        </div>
+      </div>
+      <div class="quiz-body">
+        <div class="quiz-head-row">
+          <span class="topic-tag" id="q-tag">重力</span>
+          <button type="button" class="mini-spk" id="q-speak-btn" aria-label="朗读题目">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8"/></svg>
+            <span>读题目</span>
+          </button>
+        </div>
+        <h2 class="quiz-question" id="q-question"></h2>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-explain" id="q-explain" hidden></div>
+      </div>
+      <div class="quiz-foot">
+        <button type="button" class="btn" id="q-prev">上一题</button>
+        <button type="button" class="btn primary" id="q-next">下一题</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="./js/data.js"></script>
+<script src="./js/gravity.js"></script>
+<script src="./js/magnet.js"></script>
+<script src="./js/optics.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

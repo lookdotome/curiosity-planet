@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102e58">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="好奇星球">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>好奇星球</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple.png">
+  <link rel="icon" href="./planet-192.png">
+</head>
+<body>
+<div id="app" v-cloak>
+  <section v-if="hall" class="exhibit" :class="hall.id">
+    <header class="controls">
+      <button @click="back" aria-label="返回首页"><i v-html="icon('home')"></i>首页</button>
+      <strong><span class="mini" aria-hidden="true" v-html="art[halls.indexOf(hall)]"></span>{{ hall.name }}</strong>
+      <button @click="bookmark" aria-label="收藏" :disabled="!ready" :aria-pressed="starred"><i v-html="icon('star')"></i><span>{{ starred?'已收藏':'收藏' }}</span></button>
+      <button @click="listen" :disabled="!ready" :aria-label="voiceLabel"><i v-html="icon(voiceLabel==='停一下'?'stop':'speaker')"></i><span>{{ voiceLabel }}</span></button>
+    </header>
+    <iframe ref="frame" :title="hall.name" :src="'./halls/'+hall.id+'/index.html'" @load="loaded" allow="autoplay"></iframe>
+    <div class="loading" v-if="!ready" role="status">{{ loading }}</div>
+  </section>
+  <main class="space" v-else>
+    <div class="sky" v-html="sky" aria-hidden="true"></div>
+    <header class="mast">
+      <h1><img src="./mark.svg" alt="">好奇星球</h1>
+    </header>
+    <section v-if="screen==='home'" class="landing">
+      <div class="headline">
+        <h2>今天，去哪儿玩？</h2>
+        <button class="round" aria-label="听展馆介绍" @click="speak('home')"><i v-html="icon(talking?'stop':'speaker')"></i></button>
+      </div>
+      <div class="archipelago">
+        <button class="island" v-for="(h,n) in halls" :key="h.id" :class="h.id" @click="enter(h.id)">
+          <span class="picture" v-html="art[n]" aria-hidden="true"></span>
+          <span class="sign">{{ h.name }}<i v-html="icon('arrow')"></i></span>
+          <span class="caption">{{ h.caption }}</span>
+        </button>
+      </div>
+      <button v-if="last" class="resume" @click="enter(last.id,last)"><i v-html="icon('play')"></i>继续探索：{{ last.title }}</button>
+    </section>
+    <section class="directory" v-else>
+      <div class="headline">
+        <h2>{{ screen==='explore'?'想试试什么？':'我的收藏' }}</h2>
+        <button class="round" aria-label="听介绍" @click="speak(screen)"><i v-html="icon(talking?'stop':'speaker')"></i></button>
+      </div>
+      <div class="stations" v-if="screen==='explore'">
+        <section v-for="(h,n) in halls" :key="h.id" :class="h.id">
+          <h3>{{ h.name }}</h3>
+          <button v-for="item in h.pages" @click="enter(h.id,{page:item[0]})">{{ item[1] }}<i v-html="icon('arrow')"></i></button>
+        </section>
+      </div>
+      <div v-else-if="favorites.length" class="saved">
+        <div class="row" v-for="(s,n) in favorites" :key="s.key">
+          <button @click="enter(s.id,s)"><small>{{ label(s.id) }}</small>{{ s.title }}</button>
+          <button @click="remove(n)" aria-label="取消收藏"><i v-html="icon('star')"></i></button>
+        </div>
+      </div>
+      <div v-else class="empty">
+        <i v-html="icon('star')"></i><p>在展馆里点一下星星，就能收藏喜欢的内容。</p>
+        <button @click="switchTo('explore')">去探索</button>
+      </div>
+    </section>
+    <nav class="dock" aria-label="星球导航">
+      <button v-for="n in menu" :aria-current="screen===n[0]?'page':null" @click="switchTo(n[0])">
+        <i v-html="icon(n[0])"></i>{{ n[1] }}
+      </button>
+    </nav>
+  </main>
+  <div v-if="toast" role="status" class="toast">{{ toast }}</div>
+</div>
+<noscript>请打开 JavaScript 后进入好奇星球。</noscript>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

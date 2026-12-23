@@ -1,0 +1,141 @@
+/* Shared exhibit skin. Keep the specimen photos, element key and wire colours intact. */
+[data-hall=life] {
+  --paint:#a7edb6; --mist:#e0f6e9; --paper:#f2faf6; --deep:#11604c;
+  --line:#cde4da; --green:var(--deep); --green-soft:var(--mist);
+}
+[data-hall=atom] {
+  --paint:#aedfff; --mist:#e3f2ff; --paper:#f1f7ff; --deep:#1857ac;
+  --line:#cfdfef; --accent:var(--deep);
+}
+[data-hall=lab] {
+  --paint:#ffd085; --mist:#fff1d5; --paper:#fffbf1; --deep:#874611;
+  --line:#ebdcc1; --board-bg:var(--paper); --sky:var(--mist);
+}
+[data-hall=physics] {
+  --paint:#ffbab8; --mist:#ffeceb; --paper:#fff8f7; --deep:#9c3844;
+  --line:#efd6d5;
+}
+:root[data-hall] {
+  --ink:#122f50; --ink-soft:#405975; --bg:var(--paper);
+  --gutter:clamp(16px,2.5vw,36px);
+  --type:ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
+  --sans:var(--type); --radius:18px;
+  scroll-padding-top:80px;
+}
+[data-hall] body {background:var(--paper);font-family:var(--type);color:var(--ink)}
+[data-hall] button {font-family:inherit;-webkit-tap-highlight-color:transparent}
+[data-hall] :focus-visible {outline:3px solid var(--deep);outline-offset:2px}
+[data-hall] ::selection {color:#102849;background:var(--paint)}
+[data-hall] input::placeholder {color:#54677b}
+[data-hall] :is(.header,.top-in,.topbar)>.brand {display:none}
+[data-hall] :is(.header,.top,.topbar) {
+  background:#fff;border-bottom:1px solid var(--line);
+  box-shadow:0 3px 10px #12355708;
+}
+[data-hall] :is(.header,.top-in) {
+  display:flex;align-items:center;justify-content:center;min-height:62px;
+  padding:8px 12px;max-width:none;
+}
+[data-hall] nav.tabs {
+  width:auto;margin:0;padding:0;display:flex;justify-content:center;
+  flex-wrap:nowrap;gap:clamp(4px,1vw,16px);background:none;border:0;box-shadow:none;
+}
+[data-hall] nav.tabs .tab {
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 clamp(10px,1.7vw,24px);min-height:46px;gap:8px;
+  font-size:clamp(15px,1.5vw,18px);font-weight:700;color:var(--ink-soft);
+  border-radius:15px;white-space:nowrap;transition:background .16s;
+}
+[data-hall] nav.tabs .tab::after {display:none}
+[data-hall] nav.tabs .tab svg {width:23px;height:23px;flex:none}
+[data-hall] nav.tabs .tab:hover {background:var(--mist)}
+[data-hall] nav.tabs .tab:is(.active,[aria-selected=true]) {background:var(--paint);color:var(--ink)}
+[data-hall] :is(.card,.level-panel,.specimen) {border-radius:20px;box-shadow:0 5px 16px #16395608}
+[data-hall] :is(.listen-btn:not(.playing),.field button,#read-toggle,#tryCircuit,.tool-btn.lib-btn) {
+  background:var(--paint);color:var(--ink);font-size:16px;font-weight:750;
+  min-height:46px;border-radius:14px;box-shadow:none;
+}
+[data-hall] :is(.listen-btn,.field button,#tryCircuit,.tool-btn.lib-btn):hover {filter:brightness(1.06)}
+[data-hall] :is(.spk:not(.playing),.listen-part,.speak-btn:not(.speaking)) {
+  background:var(--mist);color:var(--deep);min-width:44px;min-height:44px;
+}
+
+/* Natural history */
+[data-hall=life] .app {max-width:none;padding-inline:0;gap:16px}
+[data-hall=life] .header {position:sticky;top:0;z-index:10}
+[data-hall=life] :is(.panel,footer) {width:min(1280px,100% - 2 * var(--gutter));margin-inline:auto}
+[data-hall=life] .panel.active {gap:16px}
+.plant-layout>.fam-list {top:80px;max-height:calc(100vh - 164px)}
+.plant-index,.plant-entry {scroll-margin-top:12px}
+.mode-switch,.tray-tabs {background:var(--mist);padding:4px;border-radius:16px}
+.mode-switch button,.tray-tabs button {min-height:44px;border-radius:12px;font-size:16px;color:var(--deep)}
+.mode-switch button.on,.tray-tabs button[aria-pressed=true] {background:var(--ink);color:white;box-shadow:none}
+.rail-control button {width:44px;height:44px}
+.sp-chip .nm {font-size:16px;color:var(--ink)}
+.sp-chip.selected img {outline-color:var(--deep)}
+.specimen {background:#123e40}
+.field h3 {color:var(--paint)}
+.field p,.hero p {font-size:clamp(16px,1.5vw,18px);line-height:1.8}
+.reader {border-color:var(--line);padding-block:8px;box-shadow:0 -4px 18px #12355708}
+.reader button {background:var(--mist);color:var(--deep)}
+.reader :is(#read-auto,#read-rate)[aria-pressed=true] {background:var(--ink);color:white}
+.fam-btn {min-height:46px}
+.fam-btn.on {background:var(--deep)}
+.plant-tools input {min-height:48px;border-color:var(--line)}
+
+/* Elements */
+[data-hall=atom] .wrap {max-width:calc(1280px + 2 * var(--gutter));padding:18px var(--gutter) 60px}
+[data-hall=atom] .hero {background:radial-gradient(ellipse at 80% 55%,#215896,#102849 70%);border:none}
+.hero .hl {color:var(--paint)}
+.hero h2 {font-size:clamp(28px,3.3vw,44px)}
+.concept p,.pcard p,.mol-desc {color:#324e69;line-height:1.8}
+.concept .spk {top:18px;right:16px}
+.mol-item.on,.preset.on {background:var(--mist);color:var(--deep);border-color:#689ccc}
+.tbl-tools :is(.lg,input,button),.preset,.mol-item {min-height:44px}
+.tbl-tools input {font-size:16px}
+.tbl-tools .search {padding-block:0;border-radius:14px}
+@media(min-width:681px) and (max-width:960px) {
+  .tbl-tools .search {order:1;flex-basis:100%}
+  .plant-layout>.fam-list {position:static}
+}
+.ctrl-row,.mol-canvas:not(.done) {background:var(--paper)}
+.pcard {border:1px solid var(--line);box-shadow:none}
+
+/* Electronics: keep the board's coordinate system and drag surface unchanged. */
+[data-hall=lab] .app {grid-template-rows:auto minmax(0,1fr)}
+[data-hall=lab] .topbar {min-height:63px;padding:8px var(--gutter);gap:12px;flex-wrap:nowrap}
+[data-hall=lab] .quest {order:0;flex:1 1 auto;min-width:0}
+.quest-badge,.quest-badge:hover,#openSave {
+  background:var(--paint);color:var(--ink);height:46px;border-radius:14px;font-size:16px;
+}
+#openSave {background:var(--mist)}
+.quest-text {font-size:16px}
+.topbar-right button {height:44px;font-size:15px}
+.topbar-right button:hover,#openSave:hover {background:var(--mist)}
+.tray-head svg {color:var(--deep)}
+.board {background:var(--paper)}
+#dots circle {fill:#d8c6a7}
+.part-card,.level-card {background:var(--paper);border:1px solid var(--line)}
+.part-card .nm {color:var(--ink);font-size:14px;font-weight:600}
+.part-card:is(:hover,:focus-visible,:active),.level-card:is(:hover,.cur) {background:var(--mist);border-color:#d69940}
+.board-tools {box-shadow:0 5px 20px #6141101a;border:1px solid var(--line)}
+.lv-no,.save-slot .lv-no {background:var(--mist);color:var(--deep)}
+.level-card.cur .lv-no {background:var(--ink);color:white}
+.lv-name {font-size:17px}
+.lv-text {font-size:15px;color:var(--ink-soft)}
+@media(max-width:900px){
+  [data-hall] nav.tabs {gap:4px}
+  [data-hall] nav.tabs .tab {padding-inline:10px;gap:5px}
+  .quest-text {font-size:14px}
+  .tray-tabs button {font-size:14px}
+}
+@media(max-width:680px){
+  [data-hall] :is(.header,.top-in) {padding:6px 4px}
+  [data-hall] nav.tabs {width:100%;gap:1px;justify-content:space-evenly}
+  [data-hall] nav.tabs .tab {flex:1 1 auto;flex-direction:column;font-size:12px;padding:4px 1px;gap:3px}
+  [data-hall] nav.tabs .tab svg {width:21px;height:21px}
+  .quest-text {display:none}
+  [data-hall=lab] .topbar {padding-inline:8px;gap:4px}
+  .quest-badge,.topbar-right button {font-size:13px;padding-inline:8px}
+  .plant-layout>.fam-list {position:static}
+}
