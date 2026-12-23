@@ -105,13 +105,12 @@
 [data-hall=lab] .app {grid-template-rows:auto minmax(0,1fr)}
 [data-hall=lab] .topbar {min-height:63px;padding:8px var(--gutter);gap:12px;flex-wrap:nowrap}
 [data-hall=lab] .quest {order:0;flex:1 1 auto;min-width:0}
-.quest-badge,.quest-badge:hover,#openSave {
+.quest-badge,.quest-badge:hover {
   background:var(--paint);color:var(--ink);height:46px;border-radius:14px;font-size:16px;
 }
-#openSave {background:var(--mist)}
 .quest-text {font-size:16px}
 .topbar-right button {height:44px;font-size:15px}
-.topbar-right button:hover,#openSave:hover {background:var(--mist)}
+.topbar-right button:hover {background:var(--mist)}
 .tray-head svg {color:var(--deep)}
 .board {background:var(--paper)}
 #dots circle {fill:#d8c6a7}
@@ -119,7 +118,7 @@
 .part-card .nm {color:var(--ink);font-size:14px;font-weight:600}
 .part-card:is(:hover,:focus-visible,:active),.level-card:is(:hover,.cur) {background:var(--mist);border-color:#d69940}
 .board-tools {box-shadow:0 5px 20px #6141101a;border:1px solid var(--line)}
-.lv-no,.save-slot .lv-no {background:var(--mist);color:var(--deep)}
+.lv-no {background:var(--mist);color:var(--deep)}
 .level-card.cur .lv-no {background:var(--ink);color:white}
 .lv-name {font-size:17px}
 .lv-text {font-size:15px;color:var(--ink-soft)}

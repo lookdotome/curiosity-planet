@@ -263,7 +263,6 @@ document.addEventListener('keydown', function (e) {
 
   if (k === 'escape') {
     if (libPanel.classList.contains('show')) { openLibPanel(false); e.preventDefault(); }
-    else if (savePanel && savePanel.classList.contains('show')) { openSavePanel(false); e.preventDefault(); }
     else if (spec.classList.contains('show')) { toggleSpec(false); e.preventDefault(); }
     return;
   }

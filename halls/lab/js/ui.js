@@ -2,7 +2,7 @@
 /* js/ui.js */
 'use strict';
 
-/* ui.js: 指针交互、撤销清空、我的作品、设计说明 */
+/* ui.js: 指针交互、撤销清空、设计说明 */
 
 /* ============ 交互：按下 ============ */
 /*
@@ -470,87 +470,6 @@ function onUp(e) {
 }
 
 /* ============ 撤销 / 清空 ============ */
-/* ============ 我的作品（本机三格存档） ============
- * 只存本机 localStorage：不做账号、不做二维码分享（那需要服务端和一条公开链接，
- * 先把"能存下来"这件事做掉）。读取时把快照塞进撤销栈再调 restore()，
- * 重建逻辑一处都不用重写——这也是为什么快照字段统一走 snapshotParts()。
- */
-const SAVE_KEY = 'circuit-lab-slots-v1';
-const saveGrid = document.getElementById('saveGrid');
-const savePanel = document.getElementById('savePanel');
-const saveMask = document.getElementById('saveMask');
-
-function readSlots() {
-  try { return JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch (e) { return {}; }
-}
-function writeSlots(o) {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(o)); } catch (e) { toast('这台设备存不下了'); }
-}
-function slotName(snap) {
-  if (!snap) return '空着';
-  const kinds = {};
-  snap.parts.forEach(function (p) { kinds[p.type] = (kinds[p.type] || 0) + 1; });
-  const names = Object.keys(kinds).map(function (t) {
-    return (TYPES[t] ? TYPES[t].name : t) + (kinds[t] > 1 ? '×' + kinds[t] : '');
-  });
-  return snap.parts.length + ' 个元件：' + names.slice(0, 3).join('、') + (names.length > 3 ? ' 等' : '');
-}
-function renderSaveGrid() {
-  if (!saveGrid) return;
-  const o = readSlots();
-  let html = '';
-  for (let i = 0; i < 3; i++) {
-    const snap = o[i];
-    html += '<div class="save-slot" data-slot="' + i + '">' +
-      '<span class="lv-no">' + (i + 1) + '</span>' +
-      '<span class="save-name' + (snap ? '' : ' empty') + '">' + slotName(snap) + '</span>' +
-      '<button class="save-act" data-act="put">存</button>' +
-      '<button class="save-act" data-act="get"' + (snap ? '' : ' disabled') + '>读</button>' +
-      '</div>';
-  }
-  saveGrid.innerHTML = html;
-}
-function openSavePanel(open) {
-  if (open) renderSaveGrid();
-  savePanel.classList.toggle('show', open);
-  saveMask.classList.toggle('show', open);
-}
-function saveToSlot(i) {
-  if (!parts.length) { toast('画布还是空的'); return; }
-  const o = readSlots();
-  o[i] = { when: Date.now(), parts: snapshotParts(), links: links.slice() };
-  writeSlots(o);
-  renderSaveGrid();
-  toast('存到第 ' + (i + 1) + ' 格了');
-  beep(640, 0.08, 'triangle');
-}
-function loadFromSlot(i) {
-  const snap = readSlots()[i];
-  if (!snap) { toast('这一格还空着'); return; }
-  openSavePanel(false);
-  stopVoice();
-  curSample = null;
-  curSampleIdx = -1;
-  questBadge.textContent = '我的作品';
-  questText.textContent = '已读取第 ' + (i + 1) + ' 格作品，可继续编辑或保存';
-  history.push(JSON.stringify(snap.parts.concat([{ __links: snap.links }])));
-  restore();
-  toast('读回来了');
-  beep(560, 0.08, 'triangle');
-}
-if (saveGrid) {
-  saveGrid.addEventListener('click', function (e) {
-    const btn = e.target.closest ? e.target.closest('.save-act') : null;
-    if (!btn) return;
-    const slot = btn.closest('.save-slot');
-    const i = parseInt(slot.dataset.slot, 10);
-    if (btn.dataset.act === 'put') saveToSlot(i); else loadFromSlot(i);
-  });
-  document.getElementById('openSave').addEventListener('click', function () { openSavePanel(true); });
-  document.getElementById('btnCloseSave').addEventListener('click', function () { openSavePanel(false); });
-  saveMask.addEventListener('click', function () { openSavePanel(false); });
-}
-
 function restore() {
   if (!history.length) { toast('没有可以撤销的操作'); return; }
   const raw = JSON.parse(history.pop());

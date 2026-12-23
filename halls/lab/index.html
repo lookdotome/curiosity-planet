@@ -37,14 +37,6 @@
     </div>
 
     <div class="topbar-right">
-      <button class="lv-open" id="openSave" title="存下自己搭的电路">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-          <polyline points="17 21 17 13 7 13 7 21"/>
-          <polyline points="7 3 7 8 15 8"/>
-        </svg>
-        <span>作品</span>
-      </button>
       <button class="ghost-btn" id="openSpec">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -251,7 +243,6 @@
       <li><b>键盘快捷方式</b> — 触屏是主场景，但调试和在电脑上备课时键盘更快：<code>L</code> 开关关卡列表、<code>R</code> 重来本关、<code>N</code> 下一关、<code>Esc</code> 关掉浮层。</li>
             <li><b>手电筒开关</b> — 和开关一样是轻点切换，但它不接电：开着照到光敏电阻，关掉就等于天黑。</li>
       <li><b>灯烧了</b> — LED 电流超过 <b>120 mA</b> 并撑住 1.2 秒会烧黑（35 mA 只是警告，那是"快烧了"）。烧掉的灯镜片发灰、不再发光，<b>点它一下换一颗新的</b>，电路接着用。</li>
-      <li><b>作品存档</b> — 顶栏「作品」按钮打开三格本机存档：每格「存」把当前画布压成一份快照，「读」原样拿回来（会自动切到自由创作，免得读回来的电路顺手把某一关判过）。存在这台设备的 localStorage 里，不上传、不带二维码。</li>
       <li><b>短路</b> — 电源两端被纯导线直连时，弹出红色提示"短路啦！电池会发烫"，负载不亮。</li>
     </ul>
 
@@ -402,7 +393,6 @@
       <li><b>过流不真的坏 → 现在会烧</b>：120 mA 撑 1.2 秒烧黑，点一下换新的。35 mA 仍然只是警告，避免"差一点点"就报废。</li>
       <li><b>三极管只有饱和开关 → 加了半线性</b>：见技术要点，基极串 50 kΩ / 100 kΩ 就能看到灯变暗。</li>
       <li><b>并联支路亮度差异 → 新样板</b>「两条支路各走各的」。</li>
-      <li><b>作品保存 → 做了本机三格存档</b>（顶栏「作品」）；<b>二维码分享仍然待定</b>：那需要服务端和一条公开链接，先把"能存下来"做掉。</li>
                   <li><b>触发器要"记住"东西</b> — 门只会算现在，触发器得留一个 <code>q</code> 和一个"上一拍时钟是高还是低"（判上升沿用）。这两个状态放在模块级对象里，<b>跟着元件进快照</b>（撤销、存档都带得走），换关或清画布时一并清空；不这么做的话，撤销一次触发器就失忆了。输出仍是"电平串 150 Ω"的电压源，动作只在上升沿发生。</li>
       <li><b>方波时钟是个"会翻的电池"</b> — L / R 两端，电动势按 <code>sim.t</code> 取 0 或 5 V，所以它天然进 <code>srcs</code>；一旦场上有它，仿真就必须一帧一帧往前推（<code>simNeeds</code>），示波器也自动切成"看负载电压 + 电源参考迹"。频率档 0.5~10 Hz：慢的能肉眼数，快的刚好让触发器和计数器动起来。</li>
       <li><b>这几块芯片是"理想逻辑"</b> — 门、选择器、触发器、计数器、译码器在模型里都不吃电源：只有 G 一个参考点，输出自己就是 0 / 5 V 的理想源。真实芯片还要接 VCC 和 GND 两根，这里省掉了，为的是少接两根线、把注意力留在逻辑本身。例外是方波时钟——它本身是个电源（L / R 两端，内阻 0.5 Ω），能带负载。</li>
@@ -413,18 +403,6 @@
   </div>
 </aside>
 
-<div class="level-mask" id="saveMask"></div>
-<div class="level-panel" id="savePanel">
-  <div class="level-head">
-    <h2>我的作品</h2>
-    <span>存在这台设备上</span>
-  </div>
-  <div class="level-grid" id="saveGrid"></div>
-  <div class="level-foot">
-    <span class="level-tip">「存」把现在的画布放进去，「读」把它原样拿回来</span>
-    <button class="ghost-btn" id="btnCloseSave">关闭</button>
-  </div>
-</div>
 
 <div class="level-mask" id="libMask"></div>
 <div class="level-panel" id="libPanel">

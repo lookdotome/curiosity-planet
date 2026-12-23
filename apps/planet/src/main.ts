@@ -5,12 +5,12 @@ import './sky.css'
 const halls=[
   {id:'life',name:'生命馆',caption:'认植物，找恐龙',pages:[['life','物种观察'],['dino','恐龙与鸟'],['plant','植物辨认'],['quiz','探索问答']]},
   {id:'atom',name:'元素馆',caption:'搭原子，拼分子',pages:[['what','元素是什么'],['atom','走进原子'],['table','元素周期表'],['mol','拼分子'],['quiz','小挑战']]},
-  {id:'lab',name:'电路馆',caption:'接电线，点亮灯泡',pages:[['lab','自由实验'],['examples','示例电路'],['works','我的作品']]},
+  {id:'lab',name:'电路馆',caption:'接电线，点亮灯泡',pages:[['lab','自由实验'],['examples','示例电路']]},
   {id:'cosmos',name:'宇宙馆',caption:'逛太阳系，探黑洞',pages:[['map','太阳系全景'],['nebula','恒星的一生'],['white','白矮星'],['neutron','中子星'],['hole','黑洞'],['milky','星系']]},
   {id:'physics',name:'物理馆',caption:'玩重力，探磁光',pages:[['gravity','重力实验'],['magnet','磁力探索'],['optics','光学迷宫'],['quiz','物理问答']]},
   {id:'earth',name:'地球馆',caption:'看火山，探地貌',pages:[['landforms','地貌大观'],['volcano','火山实验室'],['sculptor','地貌雕刻师'],['explorer','地球探险家']]}
 ]
-const menu=[['home','首页'],['explore','探索'],['star','收藏'],['works','作品']]
+const menu=[['home','首页'],['explore','探索'],['star','收藏']]
 type Place={id:string;page:string;title:string;key:string;[k:string]:unknown}
 type Bridge={read:()=>boolean;stop:()=>void;state:()=>Place;open:(s:Partial<Place>)=>void;voiceLabel:()=>string}
 const prefix='planet:'+location.pathname.replace(/index\.html$/,'')
@@ -139,8 +139,7 @@ createApp({setup(){
   }
   function switchTo(s:string){
     silence()
-    if(s==='works')enter('lab',{page:'works'})
-    else screen.value=s
+    screen.value=s
   }
   window.addEventListener('popstate',()=>{
     leave()

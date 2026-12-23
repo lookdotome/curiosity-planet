@@ -77,7 +77,6 @@ function init() {
 init();
 
 /* ---- 嵌入「好奇星球」壳时与父页面通信（独立打开时无副作用） ---- */
-// Keep the draft separate from the three explicit save slots.
 window.planet={
   voiceLabel(){return speakBusy()?'停一下':'听一听'},
   stop:stopVoice,
@@ -112,7 +111,6 @@ window.planet={
       }
     }
     if(s.page==='examples')openLibPanel(true)
-    if(s.page==='works')openSavePanel(true)
   }
 }
 document.getElementById('openSpec').hidden=true
