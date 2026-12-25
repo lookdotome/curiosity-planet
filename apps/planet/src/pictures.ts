@@ -93,7 +93,7 @@ const circuit=island('c',['#ffcd78','#f48d49','#ad5f47','#573853'],`
   <path d="M70 209H125L145 227H208M284 228L250 209H173M293 201L306 215" fill="none" stroke="#f4e386" stroke-width="4"/>
   <g transform="translate(126 89)">
     <circle r="75" fill="#ffbe54" opacity=".16" class="glow"/>
-    ${times(8,i=>`<path d="M0-70V-84" transform="rotate(${i*45})" stroke="#ffe48a" stroke-width="7" stroke-linecap="round"/>`)}
+    <g class="lab-rays">${times(8,i=>`<path d="M0-70V-84" transform="rotate(${i*45})" stroke="#ffe48a" stroke-width="7" stroke-linecap="round"/>`)}</g>
     <path d="M-26 63C-26 40-56 35-56-4A56 56 0 1 1 56-4C56 30 26 44 26 63Z" fill="url(#bulb)" stroke="#ea8c3f" stroke-width="4"/>
     <path d="M-34-20Q-27-36-10-39" stroke="white" stroke-width="10" fill="none" stroke-linecap="round"/>
     <path d="M-10 63L-21 1L-5 16L9-3L21 1L11 64" stroke="#e2832d" fill="none" stroke-width="5"/>
@@ -127,6 +127,7 @@ const cosmos=island('skyport',['#c8b4ff','#8876e0','#6455ab','#333161'],`
     <path d="M254 222L303 135" stroke="#473284" stroke-width="9"/>
     <path d="M301 135l40 20-35 5-24 11z" fill="#61e4e6"/>
     <g transform="translate(150 118) rotate(-9)" fill="url(#suit)">
+      <g class="sky-float">
       <rect x="-70" y="8" width="106" height="74" rx="13" fill="#8064d3"/>
       <path d="M-29 48Q-57 69-81 36M24 49Q62 65 83 24" stroke-width="29" fill="none"/>
       <path d="M-29 48Q-57 69-81 36M24 49Q62 65 83 24" stroke="#ecf7ff" stroke-width="19" fill="none"/>
@@ -139,6 +140,7 @@ const cosmos=island('skyport',['#c8b4ff','#8876e0','#6455ab','#333161'],`
       <rect x="-54" y="-58" width="109" height="87" rx="38" fill="url(#visor)"/>
       <path d="M-36-31Q-30-43-14-44" stroke="#86ceff" stroke-width="7" fill="none"/>
       <path d="M-17-15v9m39-9v9M-5 4q9 10 18 0" fill="none" stroke="#8dfff7" stroke-width="6"/>
+      </g>
     </g>
   </g>
   <g fill="#9181d8"><ellipse cx="66" cy="210" rx="19" ry="7"/><ellipse cx="293" cy="212" rx="24" ry="9"/><ellipse cx="226" cy="232" rx="12" ry="5"/></g>
@@ -232,6 +234,7 @@ const physics=island('phys',['#ffb8b2','#e87b86','#9a4e68','#4b2748'],`
 
   <ellipse cx="68" cy="219" rx="30" ry="7" fill="#6a3148" opacity=".16"/>
   <g transform="translate(70 180) rotate(-10) scale(0.86)" stroke="#453753" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g class="phys-bob">
     <path d="M-2-36Q6-54 20-56" fill="none" stroke="#6b4634" stroke-width="5"/>
     <path d="M12-46Q32-58 38-42Q22-36 12-46Z" fill="#7dcc78" stroke="#2f6d4a" stroke-width="3"/>
     <path d="M0-30C-32-36-50-12-46 14C-42 40-16 52 0 50C16 52 42 40 46 14C50-12 32-36 0-30Z" fill="url(#pmApple)"/>
@@ -243,6 +246,7 @@ const physics=island('phys',['#ffb8b2','#e87b86','#9a4e68','#4b2748'],`
     <path d="M-7 22Q0 29 8 22" fill="none" stroke="#5a2434" stroke-width="3.2"/>
     <ellipse cx="-24" cy="20" rx="7" ry="3.8" fill="#ffb0a4" stroke="none"/>
     <ellipse cx="24" cy="20" rx="7" ry="3.8" fill="#ffb0a4" stroke="none"/>
+    </g>
   </g>
 
   <g transform="translate(284 166) scale(0.98)">
@@ -284,6 +288,7 @@ const earth=island('earth',['#bfe08a','#6fb35e','#b5714a','#6e3f2c'],`
     <path d="M105 132C98 156 110 174 105 202" stroke="#ffd36a" stroke-width="3.5" fill="none"/>
     <path d="M64 176L70 170M146 184L140 176" stroke="#7a4436" stroke-width="3"/>
   </g>
+  <g class="earth-smoke">
   <g fill="#f3f1ee" stroke="#c9c3bf" stroke-width="2">
     <circle cx="106" cy="100" r="13"/>
     <circle cx="124" cy="80" r="17"/>
@@ -291,6 +296,7 @@ const earth=island('earth',['#bfe08a','#6fb35e','#b5714a','#6e3f2c'],`
     <circle cx="132" cy="38" r="18"/>
   </g>
   <g fill="#d9d4d0" opacity=".8"><circle cx="127" cy="86" r="7"/><circle cx="136" cy="44" r="7"/></g>
+  </g>
   <g stroke="#4d3a33" stroke-width="3" stroke-linejoin="round">
     <path d="M190 214V184" stroke="#6b4a34" stroke-width="6"/>
     <circle cx="190" cy="174" r="19" fill="#4f9a4a"/>
@@ -313,9 +319,13 @@ const body=island('body',['#ffd2c6','#f28b7b','#c76158','#7d3438'],`
     <circle cx="190" cy="184" r="14" fill="#fffaf6" stroke="#d9545f" stroke-width="2.5"/>
   </g>
   <!-- 穹顶上的发光爱心引擎 -->
-  <g stroke="#6b202b" stroke-width="3.8" stroke-linejoin="round">
-    <path d="M190 128C158 106 154 76 172 64C182 58 188 66 190 74C192 66 198 58 208 64C226 76 222 106 190 128Z" fill="url(#bHeart)"/>
-    <path d="M174 82Q178 74 184 78" stroke="#ffd2d8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <g transform="translate(190 96)">
+    <g class="body-beat">
+      <g transform="translate(-190 -96)" stroke="#6b202b" stroke-width="3.8" stroke-linejoin="round">
+        <path d="M190 128C158 106 154 76 172 64C182 58 188 66 190 74C192 66 198 58 208 64C226 76 222 106 190 128Z" fill="url(#bHeart)"/>
+        <path d="M174 82Q178 74 184 78" stroke="#ffd2d8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
   </g>
   <!-- 左侧听诊器装饰 -->
   <g fill="none" stroke="#45698f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -369,11 +379,13 @@ const animals=island('ani',['#f7dc8c','#d7a348','#b5773c','#6a4024'],`
   </g>
   <!-- 右上方展翅翱翔的小翼龙 -->
   <g transform="translate(26 -14) scale(.86)" stroke="#5e2e2a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <g class="ani-fly">
     <path d="M286 74Q258 48 234 62Q258 72 276 82Z" fill="#ff9e68"/>
     <path d="M296 74Q326 42 354 58Q332 72 306 82Z" fill="#ff8552"/>
     <path d="M278 76Q292 68 306 76Q296 88 282 86Z" fill="#ffb87a"/>
     <path d="M278 76L262 68L274 80Z" fill="#e86442"/>
     <circle cx="285" cy="76" r="2.2" fill="#3a1c1a" stroke="none"/>
+    </g>
   </g>
   <!-- 中央主角：立体绘本风友好长颈恐龙 -->
   <g stroke="#1b5442" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
@@ -497,13 +509,19 @@ const plants=island('pla',['#a8e68c','#3fae6a','#3d7d59','#1c4738'],`
   </g>
   <!-- 右上方翩翩起舞的彩翼蝴蝶 -->
   <g transform="translate(278 86) rotate(-14)" stroke="#5c2d4a" stroke-width="2.8" stroke-linejoin="round">
-    <ellipse cx="-12" cy="-7" rx="13" ry="9" fill="#ff94be"/>
-    <ellipse cx="12" cy="-7" rx="13" ry="9" fill="#ff94be"/>
-    <ellipse cx="-9" cy="6" rx="9" ry="7" fill="#ffd86b"/>
-    <ellipse cx="9" cy="6" rx="9" ry="7" fill="#ffd86b"/>
-    <circle cx="-13" cy="-8" r="3.5" fill="#fff4c4" stroke="none"/><circle cx="13" cy="-8" r="3.5" fill="#fff4c4" stroke="none"/>
+    <g class="pla-wing pla-wing-l">
+      <ellipse cx="-12" cy="-7" rx="13" ry="9" fill="#ff94be"/>
+      <ellipse cx="-9" cy="6" rx="9" ry="7" fill="#ffd86b"/>
+      <circle cx="-13" cy="-8" r="3.5" fill="#fff4c4" stroke="none"/>
+      <path d="M-2-10Q-8-18-12-16" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g class="pla-wing pla-wing-r">
+      <ellipse cx="12" cy="-7" rx="13" ry="9" fill="#ff94be"/>
+      <ellipse cx="9" cy="6" rx="9" ry="7" fill="#ffd86b"/>
+      <circle cx="13" cy="-8" r="3.5" fill="#fff4c4" stroke="none"/>
+      <path d="M2-10Q8-18 12-16" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
     <ellipse cx="0" cy="0" rx="3" ry="10" fill="#4f2940"/>
-    <path d="M-2-10Q-8-18-12-16M2-10Q8-18 12-16" fill="none" stroke-width="2.2" stroke-linecap="round"/>
   </g>
   ${flower(136,216,.58)}${flower(226,220,.56)}
   <g stroke="#287a44" stroke-width="3" stroke-linecap="round" fill="none">
@@ -553,7 +571,13 @@ const ocean=`<svg viewBox="0 0 380 322" aria-hidden="true">
     <ellipse cx="14" cy="17" rx="7" ry="4" fill="#ff9ea8" stroke="none" opacity=".85"/>
     <path d="M24 19Q34 25 44 18" fill="none" stroke="#124a6e" stroke-width="3.5"/>
     <!-- Water spout -->
-    <path d="M8-26Q4-48-10-50M12-26Q18-48 32-50" fill="none" stroke="#b9fbff" stroke-width="5"/>
+    <g transform="translate(10 -26)">
+      <g class="oc-spout">
+        <g transform="translate(-10 26)">
+          <path d="M8-26Q4-48-10-50M12-26Q18-48 32-50" fill="none" stroke="#b9fbff" stroke-width="5"/>
+        </g>
+      </g>
+    </g>
   </g>
   <!-- Cute yellow research submarine (right-center) -->
   <g transform="translate(244 148)" stroke="#3e3952" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -576,7 +600,7 @@ const ocean=`<svg viewBox="0 0 380 322" aria-hidden="true">
     <path d="M-54 6L-82-8V22Z" fill="#fff7a8" opacity=".42" stroke="none"/>
   </g>
   <!-- Bubbles & sparks -->
-  <g fill="#d4fcff" stroke="#52c8e8" stroke-width="2">
+  <g class="oc-bubbles" fill="#d4fcff" stroke="#52c8e8" stroke-width="2">
     <circle cx="192" cy="96" r="7"/><circle cx="204" cy="78" r="4.5"/><circle cx="72" cy="112" r="5"/>
   </g>
   <path transform="translate(56 78) scale(1.0)" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#fff8cd"/><path transform="translate(326 84) scale(1.15)" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#fff8cd"/><path transform="translate(208 46) scale(0.85)" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#fff8cd"/>
@@ -618,15 +642,24 @@ const machine=`<svg viewBox="0 0 380 322" aria-hidden="true">
   </g>
   <!-- Three meshing gears (left-center) -->
   <g stroke="#2a3954" stroke-width="4" stroke-linejoin="round">
+    <g transform="translate(132 134)"><g class="gear-spin">
+    <g transform="translate(-132 -134)">
     <path d="M174.0 134.0L173.6 139.8L184.8 145.4L181.4 155.8L169.1 153.8L166.0 158.7L162.3 163.1L168.0 174.3L159.2 180.7L150.4 171.8L145.0 173.9L139.4 175.4L137.4 187.7L126.6 187.7L124.6 175.4L119.0 173.9L113.6 171.8L104.8 180.7L96.0 174.3L101.7 163.1L98.0 158.7L94.9 153.8L82.6 155.8L79.2 145.4L90.4 139.8L90.0 134.0L90.4 128.2L79.2 122.6L82.6 112.2L94.9 114.2L98.0 109.3L101.7 104.9L96.0 93.7L104.8 87.3L113.6 96.2L119.0 94.1L124.6 92.6L126.6 80.3L137.4 80.3L139.4 92.6L145.0 94.1L150.4 96.2L159.2 87.3L168.0 93.7L162.3 104.9L166.0 109.3L169.1 114.2L181.4 112.2L184.8 122.6L173.6 128.2Z" fill="url(#mc_gear1)"/>
     <circle cx="132" cy="134" r="19" fill="#fff7dc"/>
     <circle cx="132" cy="134" r="8" fill="#4f6787"/>
+    </g></g></g>
+    <g transform="translate(216 162)"><g class="gear-spin gear-rev">
+    <g transform="translate(-216 -162)">
     <path d="M245.0 162.0L244.6 167.0L252.7 172.0L249.0 180.8L239.7 178.7L236.5 182.5L232.7 185.7L234.8 195.0L226.0 198.7L221.0 190.6L216.0 191.0L211.0 190.6L206.0 198.7L197.2 195.0L199.3 185.7L195.5 182.5L192.3 178.7L183.0 180.8L179.3 172.0L187.4 167.0L187.0 162.0L187.4 157.0L179.3 152.0L183.0 143.2L192.3 145.3L195.5 141.5L199.3 138.3L197.2 129.0L206.0 125.3L211.0 133.4L216.0 133.0L221.0 133.4L226.0 125.3L234.8 129.0L232.7 138.3L236.5 141.5L239.7 145.3L249.0 143.2L252.7 152.0L244.6 157.0Z" fill="url(#mc_gear2)"/>
     <circle cx="216" cy="162" r="13" fill="#ebf7ff"/>
     <circle cx="216" cy="162" r="5.5" fill="#2a4c73"/>
+    </g></g></g>
+    <g transform="translate(206 94)"><g class="gear-spin">
+    <g transform="translate(-206 -94)">
     <path d="M227.0 94.0L226.6 98.1L232.7 102.4L229.2 109.6L222.1 107.5L219.1 110.4L215.6 112.7L216.1 120.1L208.3 121.9L205.4 115.0L201.3 114.5L197.4 113.2L191.9 118.2L185.6 113.2L189.2 106.6L187.1 103.1L185.7 99.2L178.3 98.0L178.3 90.0L185.7 88.8L187.1 84.9L189.2 81.4L185.6 74.8L191.9 69.8L197.4 74.8L201.3 73.5L205.4 73.0L208.3 66.1L216.1 67.9L215.6 75.3L219.1 77.6L222.1 80.5L229.2 78.4L232.7 85.6L226.6 89.9Z" fill="url(#mc_gear3)"/>
     <circle cx="206" cy="94" r="9.5" fill="#eafff7"/>
     <circle cx="206" cy="94" r="4" fill="#1e6b5c"/>
+    </g></g></g>
   </g>
   <!-- Cute lever seesaw in foreground -->
   <g stroke="#2a3954" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">

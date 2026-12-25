@@ -174,8 +174,31 @@ iframe{display:block;width:100%;flex:1;min-height:0;border:0}
 @media(prefers-reduced-motion:no-preference){
  .orbits{animation:orbit 28s linear infinite}
  .butterfly{animation:glide 4s ease-in-out infinite alternate}
- .glow{animation:shine 2s ease-in-out infinite alternate}
+ .glow{animation:shine 1.8s ease-in-out infinite alternate}
+ .lab-rays{animation:raypulse 1.8s ease-in-out infinite alternate}
+ .ani-fly{animation:drift 3.4s ease-in-out infinite alternate}
+ .pla-wing{animation:flap 1.8s ease-in-out infinite alternate;transform-origin:0 0}
+ .pla-wing-r{animation-name:flapr}
+ .sky-float{animation:floaty 3.6s ease-in-out infinite alternate}
+ .phys-bob{animation:dropbob 2.6s ease-in-out infinite}
+ .earth-smoke{animation:smokerise 3.2s ease-in-out infinite}
+ .body-beat{animation:heartbeat 1.6s ease-in-out infinite;transform-origin:0 0}
+ .oc-spout{animation:spout 2.4s ease-in-out infinite;transform-origin:0 0}
+ .oc-bubbles{animation:bubblerise 3s ease-in-out infinite}
+ .gear-spin{animation:orbit 14s linear infinite;transform-origin:0 0}
+ .gear-rev{animation-name:orbitrev;animation-duration:18s}
  @keyframes orbit{to{transform:rotate(360deg)}}
+ @keyframes orbitrev{to{transform:rotate(-360deg)}}
  @keyframes glide{to{transform:translate(311px,43px) rotate(-10deg)}}
- @keyframes shine{to{opacity:.36}}
+ @keyframes shine{from{opacity:.14}to{opacity:.62}}
+ @keyframes raypulse{from{opacity:.45}to{opacity:1}}
+ @keyframes drift{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(10px,-12px) rotate(5deg)}}
+ @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.42)}}
+ @keyframes flapr{from{transform:scaleX(1)}to{transform:scaleX(.42)}}
+ @keyframes spout{0%,100%{transform:scaleY(.55);opacity:.35}45%{transform:scaleY(1.15);opacity:1}70%{transform:scaleY(.85);opacity:.8}}
+ @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+ @keyframes dropbob{0%,100%{transform:translateY(0)}45%{transform:translateY(12px)}62%{transform:translateY(-4px)}}
+ @keyframes smokerise{0%{transform:translateY(6px);opacity:.35}45%{opacity:1}100%{transform:translateY(-14px);opacity:.25}}
+ @keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.08)}56%{transform:scale(1)}}
+ @keyframes bubblerise{0%{transform:translateY(8px);opacity:.25}40%{opacity:1}100%{transform:translateY(-16px);opacity:.15}}
 }
