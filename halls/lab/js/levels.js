@@ -127,10 +127,10 @@ function applySavedLayout(made) {
   made.forEach(function (p, k) {
     const sz = sizeOf(p);
     if (abs) {
-      p.x = snap(clamp(frame.ox + rec.d[k][0] * frame.w, 6, boardRect().width - sz.w - 6));
+      p.x = snap(clamp(frame.ox + rec.d[k][0] * frame.w, MIN_PART_X, boardRect().width - sz.w - 6));
       p.y = snap(clamp(frame.oy + rec.d[k][1] * frame.h, 6, boardRect().height - sz.h - 6));
     } else {
-      p.x = snap(clamp(p.x + rec.d[k][0] * frame.w, 6, boardRect().width - sz.w - 6));
+      p.x = snap(clamp(p.x + rec.d[k][0] * frame.w, MIN_PART_X, boardRect().width - sz.w - 6));
       p.y = snap(clamp(p.y + rec.d[k][1] * frame.h, 6, boardRect().height - sz.h - 6));
     }
     if (rec.s && rec.s[k] !== undefined) { p.spin = rec.s[k]; applySpin(p); }

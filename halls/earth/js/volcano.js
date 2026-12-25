@@ -16,6 +16,34 @@
       island: 0, selected: null, shake: 0, active: false, raf: 0, last: 0
     };
 
+
+    // 绘本插画底图
+    const ART = {};
+    ['shield', 'strato', 'submarine'].forEach(k => {
+      const im = new Image();
+      im.src = 'images/storybook/volcano-' + k + '.webp';
+      ART[k] = im;
+    });
+    const artReady = k => ART[k] && ART[k].complete && ART[k].naturalWidth > 0;
+
+    // 插画中的山坡轮廓（逻辑坐标 1000×660）
+    const SLOPES = {
+      shield: [[0, 330], [227, 285], [318, 266], [386, 248], [455, 214], [500, 206], [545, 217], [614, 247], [682, 267], [780, 300], [1000, 330]],
+      strato: [[0, 420], [205, 316], [273, 260], [364, 174], [455, 111], [500, 78], [545, 70], [591, 122], [682, 211], [773, 280], [900, 370], [1000, 410]],
+      submarine: [[0, 390], [250, 362], [341, 331], [432, 294], [500, 286], [568, 292], [659, 330], [750, 381], [1000, 400]]
+    };
+    function slopeY(x, type) {
+      const pts = SLOPES[type];
+      if (x <= pts[0][0]) return pts[0][1];
+      for (let i = 1; i < pts.length; i++) {
+        if (x <= pts[i][0]) {
+          const a = pts[i - 1], b = pts[i];
+          return lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0]));
+        }
+      }
+      return pts[pts.length - 1][1];
+    }
+
     function resize() {
       const r = canvas.parentElement.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -25,12 +53,27 @@
 
     // ---------- 几何：不同火山类型的外形 ----------
     function geom() {
+      if (artReady(S.type)) {
+        if (S.type === 'shield') return { cx: 500, base: 340, top: 204, half: 430, craterHalf: 46, sea: null, chamberY: 555 };
+        if (S.type === 'strato') return { cx: 500, base: 410, top: 72, half: 360, craterHalf: 36, sea: null, chamberY: 572 };
+        return { cx: 500, base: 400, top: 286 - 150 * S.island, half: 280, craterHalf: 34, sea: 204, chamberY: 616 };
+      }
       if (S.type === 'shield') return { cx: 500, base: 470, top: 262, half: 420, craterHalf: 58, sea: null, chamberY: 585 };
       if (S.type === 'strato') return { cx: 500, base: 470, top: 150, half: 330, craterHalf: 46, sea: null, chamberY: 590 };
       return { cx: 500, base: 520, top: 520 - 90 - 190 * S.island, half: 300, craterHalf: 40, sea: 300, chamberY: 610 };
     }
     // 山体外轮廓高度：返回 x 处的地表 y
     function surfaceY(x, g) {
+      if (artReady(S.type)) {
+        let y = slopeY(x, S.type);
+        if (S.type === 'submarine' && S.island > 0) {
+          const rise = 150 * S.island;
+          const d = Math.abs(x - g.cx);
+          const k = clamp(1 - d / 180, 0, 1);
+          y -= rise * k * k;
+        }
+        return y;
+      }
       const d = Math.abs(x - g.cx);
       if (d <= g.craterHalf) return g.top + 26 * (1 - (d / g.craterHalf) * (d / g.craterHalf)) * 0 + 22;
       if (d >= g.half) return g.base;
@@ -57,7 +100,7 @@
       if (!window.EARTH_DATA.volcano.types[type]) return;
       S.type = type;
       const d = window.EARTH_DATA.volcano.types[type];
-      S.visc = d.viscosity; S.press = d.pressure;
+      S.visc = d.visc; S.press = d.press;
       reset();
     }
     function erupt() {
@@ -1288,6 +1331,84 @@
       ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     }
 
+
+    function drawStoryGlow(g) {
+      const pulse = .55 + .45 * Math.sin(S.clock * 2.1);
+      const hot = S.erupting ? 1 : .45 + .2 * pulse;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const halo = ctx.createRadialGradient(g.cx, g.chamberY, 20, g.cx, g.chamberY, 210);
+      halo.addColorStop(0, rgba(255, 170, 60, .28 * hot));
+      halo.addColorStop(1, 'rgba(255, 110, 30, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.ellipse(g.cx, g.chamberY, 230, 120, 0, 0, Math.PI * 2); ctx.fill();
+      // 岩浆柱随气压上升
+      const rise = clamp((S.press + 1) / 3, .25, 1) * (S.erupting ? 1 : .55);
+      const topY = lerp(g.chamberY - 30, g.top + 8, rise);
+      const col = ctx.createLinearGradient(0, g.chamberY, 0, topY);
+      col.addColorStop(0, rgba(255, 190, 70, .0));
+      col.addColorStop(.35, rgba(255, 150, 40, .22 * hot));
+      col.addColorStop(1, rgba(255, 230, 140, .55 * hot));
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(g.cx - 7, g.chamberY - 10);
+      ctx.lineTo(g.cx - 5, topY);
+      ctx.lineTo(g.cx + 5, topY);
+      ctx.lineTo(g.cx + 7, g.chamberY - 10);
+      ctx.closePath(); ctx.fill();
+      for (let i = 0; i < 5; i++) {
+        const p = (S.clock * (.25 + S.press * .08) + i / 5) % 1;
+        const y = lerp(g.chamberY - 16, topY, p);
+        ctx.fillStyle = rgba(255, 246, 200, .75 * (1 - p * .3));
+        ctx.beginPath(); ctx.ellipse(g.cx + Math.sin(p * 8 + i) * 2, y, 3.2, 6, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      const cr = ctx.createRadialGradient(g.cx, g.top + 6, 2, g.cx, g.top + 6, 70);
+      cr.addColorStop(0, rgba(255, 210, 90, (S.erupting ? .55 : .22) * hot));
+      cr.addColorStop(1, 'rgba(255, 120, 30, 0)');
+      ctx.fillStyle = cr;
+      ctx.beginPath(); ctx.arc(g.cx, g.top + 6, 70, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawIslandGrowth(g) {
+      if (S.island <= .02) return;
+      const top = g.top;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(g.cx - 170, slopeY(g.cx - 170, 'submarine') + 4);
+      for (let x = g.cx - 160; x <= g.cx + 160; x += 6) ctx.lineTo(x, surfaceY(x, g));
+      ctx.lineTo(g.cx + 170, slopeY(g.cx + 170, 'submarine') + 4);
+      ctx.closePath();
+      const ig = ctx.createLinearGradient(0, top, 0, 400);
+      ig.addColorStop(0, '#6d655c');
+      ig.addColorStop(1, '#3a342e');
+      ctx.fillStyle = ig; ctx.fill();
+      if (top < g.sea - 4) {
+        ctx.save(); ctx.clip();
+        ctx.fillStyle = '#e7d3a0'; ctx.fillRect(g.cx - 180, g.sea - 16, 360, 22);
+        ctx.fillStyle = '#6fae52'; ctx.fillRect(g.cx - 180, top - 2, 360, Math.max(0, g.sea - 18 - top));
+        ctx.restore();
+        const glow = ctx.createRadialGradient(g.cx, top, 4, g.cx, g.sea, 120);
+        glow.addColorStop(0, 'rgba(255, 210, 120, .35)');
+        glow.addColorStop(1, 'rgba(255, 180, 80, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(g.cx, Math.min(g.sea, top + 20), 120, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawSeaShimmer(g) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,.55)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 8; i++) {
+        const y = g.sea + 2 + Math.sin(S.clock * 1.6 + i) * 1.5;
+        const x = 40 + i * 120 + Math.sin(S.clock * .7 + i) * 10;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 46, y); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     function drawMountain(g) {
       if (S.type === 'shield') drawShieldBody(g);
       else if (S.type === 'strato') drawStratoBody(g);
@@ -1307,17 +1428,29 @@
       const g = geom();
       ctx.save();
       ctx.beginPath(); ctx.rect(-ox / scale - 2, -oy / scale - 2, cw / scale + 4, ch / scale + 4); ctx.clip();
-      drawSky(g);
-      if (S.type !== 'submarine') drawAsh(g);
-      drawGround(g);
-      drawWaterBack(g);
-      drawMountain(g);
-      drawInterior(g);
-      drawLavaRivers(g);
-      drawFlows(g);
-      drawBombs();
-      drawSea(g);
-      drawBubbles(g);
+      if (artReady(S.type)) {
+        ctx.drawImage(ART[S.type], 0, 0, W, H);
+        drawStoryGlow(g);
+        if (S.type === 'submarine') drawIslandGrowth(g);
+        if (S.type !== 'submarine') drawAsh(g);
+        drawLavaRivers(g);
+        drawFlows(g);
+        drawBombs();
+        if (S.type === 'submarine') drawSeaShimmer(g);
+        drawBubbles(g);
+      } else {
+        drawSky(g);
+        if (S.type !== 'submarine') drawAsh(g);
+        drawGround(g);
+        drawWaterBack(g);
+        drawMountain(g);
+        drawInterior(g);
+        drawLavaRivers(g);
+        drawFlows(g);
+        drawBombs();
+        drawSea(g);
+        drawBubbles(g);
+      }
       ctx.restore();
       drawHotspots(g);
       if (S.type === 'submarine' && S.island >= .98) {

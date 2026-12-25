@@ -15,6 +15,14 @@
   --paint:#ffbab8; --mist:#ffeceb; --paper:#fff8f7; --deep:#9c3844;
   --line:#efd6d5;
 }
+[data-hall=ocean] {
+  --paint:#7fe6e8; --mist:#def8f9; --paper:#f1fcfc; --deep:#0e6f7c;
+  --line:#bfe6ea;
+}
+[data-hall=machine] {
+  --paint:#ffb47d; --mist:#ffecdc; --paper:#fffaf5; --deep:#2b547e;
+  --line:#ebd6c3;
+}
 :root[data-hall] {
   --ink:#122f50; --ink-soft:#405975; --bg:var(--paper);
   --gutter:clamp(16px,2.5vw,36px);

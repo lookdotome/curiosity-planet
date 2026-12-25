@@ -193,6 +193,8 @@ function syncView(keepParts) {
   renderWires();
 }
 function snap(v) { return Math.round(v / GRID) * GRID; }
+// 左侧接线柱 .port-l 位于元件左边 -23px 处：元件 x 至少留出一个网格（24px），左侧接线柱才不会被画布左边缘裁掉。
+const MIN_PART_X = GRID;
 
 // 每个元件有哪些接线端子。双掷开关和三极管都是三端，其余都是左右两端。
 function portsOf(part) {

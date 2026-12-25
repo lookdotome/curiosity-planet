@@ -239,7 +239,7 @@ function onMove(e) {
     const q = toBoard(e.clientX, e.clientY);
     drag.moved = Math.abs(e.clientX - drag.downX) > 6 || Math.abs(e.clientY - drag.downY) > 6;
     const szD = sizeOf(drag.part);
-    drag.part.x = clamp(q.x - drag.offX, 6, view.w - szD.w - 6);
+    drag.part.x = clamp(q.x - drag.offX, MIN_PART_X, view.w - szD.w - 6);
     drag.part.y = clamp(q.y - drag.offY, 6, view.h - szD.h - 6);
     placeEl(drag.part, drag.part.el);
     renderWires();
@@ -417,7 +417,7 @@ function onUp(e) {
         toast(TYPES[d.part.type].desc, false, true);
       }
     } else {
-      d.part.x = snap(d.part.x);
+      d.part.x = Math.max(MIN_PART_X, snap(d.part.x));
       d.part.y = snap(d.part.y);
       placeEl(d.part, d.part.el);
       renderWires();
@@ -488,7 +488,7 @@ function restore() {
     if (d.type === 'spdt') el.dataset.side = d.side === 'R2' ? 'R2' : 'R1';
     el.innerHTML = partInner(d.type);
     const p = {
-      id: d.id, type: d.type, x: d.x, y: d.y,
+      id: d.id, type: d.type, x: (typeof d.x === "number" ? Math.max(MIN_PART_X, d.x) : d.x), y: d.y,
       closed: d.closed, side: d.side === 'R2' ? 'R2' : 'R1',
       spin: d.spin || 0, mirror: !!d.mirror,
       slide: (typeof d.slide === 'number') ? d.slide : 0.5,

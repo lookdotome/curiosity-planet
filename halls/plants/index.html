@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>植物馆 · 好奇星球</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="14" fill="#e8f3ec" stroke="#b9d8c6" stroke-width="1.5"/>
+        <path fill="#1e6b4b" d="M10 10c14 0 21 7 21 20v10C17 40 10 32 10 20Z"/>
+        <path fill="#c88a1e" opacity="0.88" d="M39 14c-8 0-14 5-14 13v9c8-1 14-6 14-14Z"/>
+        <path d="M17 19l9 15 8-12M26 34v7" stroke="#f7f6ee" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>植物馆</h1>
+        <p class="brand-sub">绿色世界的秘密 · 绘本标本笔记</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="植物馆主要栏目">
+      <button class="tab" role="tab" id="tab-catalog" aria-selected="true" aria-controls="panel-catalog">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16c0-7 5-12 12-12 0 7-5 12-12 12Z"/><path d="M4 16l7-7"/></svg>
+        <span>植物图鉴</span>
+      </button>
+      <button class="tab" role="tab" id="tab-factory" aria-selected="false" aria-controls="panel-factory">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="6" r="2.8"/><path d="M10 1.5v1.3M14.8 3.2l-.9.9M5.2 3.2l.9.9M10 18v-6M10 14c-3 0-5-1.6-5-4 3 0 5 1.6 5 4Zm0-1c3 0 5-1.6 5-4-3 0-5 1.6-5 4Z"/></svg>
+        <span>植物小工厂</span>
+      </button>
+      <button class="tab" role="tab" id="tab-wonders" aria-selected="false" aria-controls="panel-wonders">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3c4 0 7 3.2 7 6.5H3C3 6.2 6 3 10 3Z"/><path d="M10 9.5V17M7 17h6"/></svg>
+        <span>奇妙植物园</span>
+      </button>
+      <button class="tab" role="tab" id="tab-table" aria-selected="false" aria-controls="panel-table">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h14a7 7 0 0 1-14 0Z"/><path d="M6.5 10c0-2.5 1.5-4.5 3.5-4.5s3.5 2 3.5 4.5M10 5.5V3"/></svg>
+        <span>餐桌上的植物</span>
+      </button>
+      <button class="tab" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.8a2.3 2.3 0 1 1 3.4 2c-.7.4-1.2.9-1.2 1.8v.4"/><circle cx="10" cy="14.5" r=".7" fill="currentColor"/></svg>
+        <span>植物小博士</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- PANEL 1: 植物图鉴 (分科图鉴 + 植物亲缘对比) -->
+  <section class="panel active" id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog">
+    <div class="catalog-head">
+      <div class="mode-switch" id="catalog-mode">
+        <button type="button" class="on" aria-pressed="true" data-mode="families">分科图鉴</button>
+        <button type="button" aria-pressed="false" data-mode="kinship">植物亲缘对比</button>
+      </div>
+      <div class="scene-pills" id="scene-pills" aria-label="按生活场景筛选">
+        <button type="button" class="scene-pill on" data-scene="all">全部</button>
+        <button type="button" class="scene-pill" data-scene="veg">餐桌蔬果</button>
+        <button type="button" class="scene-pill" data-scene="park">公园花木</button>
+        <button type="button" class="scene-pill" data-scene="forest">森林菌苔</button>
+      </div>
+    </div>
+
+    <div id="catalog-families-wrap">
+      <div class="plant-tools">
+        <div class="search-wrap">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+          <input type="search" id="plant-search" placeholder="找植物或真菌，比如西瓜、番茄、松树、香菇" aria-label="按名称、别名或特征搜索植物与真菌">
+        </div>
+        <span id="plant-count" role="status"></span>
+      </div>
+      <div class="plant-layout">
+        <div class="card fam-list" id="fam-list"></div>
+        <div class="card fam-detail" id="fam-detail"></div>
+      </div>
+    </div>
+
+    <div id="catalog-kinship-wrap" hidden>
+      <div class="card kinship-card">
+        <div class="kinship-head">
+          <div>
+            <h2 class="section-title">植物亲缘对比 · 从「界」到「种」</h2>
+            <p class="section-sub">选两种植物，比一比它们在分类阶梯上哪一层才分家。玫瑰和苹果竟然同科，竹子和水稻也是亲戚！</p>
+          </div>
+          <div class="pair-shortcuts" id="pair-shortcuts">
+            <button type="button" data-pair="apple|strawberry">苹果与草莓</button>
+            <button type="button" data-pair="rice|wheat">水稻与小麦</button>
+            <button type="button" data-pair="pea|peanut">豌豆与花生</button>
+            <button type="button" data-pair="apple|rose">玫瑰与苹果</button>
+            <button type="button" data-pair="sunflower|radish">向日葵与萝卜</button>
+            <button type="button" data-pair="bamboo|rice">竹子与水稻</button>
+          </div>
+        </div>
+        <div class="select-row">
+          <label>植物 A<select id="cmp-a"></select></label>
+          <label>植物 B<select id="cmp-b"></select></label>
+        </div>
+        <div id="kinship-exhibit" aria-live="polite"></div>
+        <div class="ladder-wrap">
+          <h3 class="section-title" id="ladder-title">分类阶梯对比</h3>
+          <div class="ladder" id="ladder"></div>
+          <p class="guide-note">从界、门、纲、目、科、属到种，范围越来越小。共同的层级越多，亲缘关系就越近！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: 植物小工厂 (光合作用 + 种子旅行 + 成长日记 + 花朵解剖传粉) -->
+  <section class="panel" id="panel-factory" role="tabpanel" aria-labelledby="tab-factory">
+    <div class="catalog-head">
+      <div class="mode-switch" id="factory-mode">
+        <button type="button" class="on" aria-pressed="true" data-mode="diary">一粒种子的成长日记</button>
+        <button type="button" aria-pressed="false" data-mode="flower">花朵解剖与传粉</button>
+        <button type="button" aria-pressed="false" data-mode="photo">光合作用小工厂</button>
+        <button type="button" aria-pressed="false" data-mode="seed">种子旅行记</button>
+      </div>
+    </div>
+    <div id="factory-diary"></div>
+    <div id="factory-flower" hidden></div>
+    <div id="plant-photo" hidden></div>
+    <div id="plant-seed" hidden></div>
+  </section>
+
+  <!-- PANEL 3: 奇妙植物园 (食虫植物馆 + 植物防身术 + 蘑菇王国) -->
+  <section class="panel" id="panel-wonders" role="tabpanel" aria-labelledby="tab-wonders">
+    <div class="catalog-head">
+      <div class="mode-switch" id="wonders-mode">
+        <button type="button" class="on" aria-pressed="true" data-mode="carnivorous">食虫植物馆</button>
+        <button type="button" aria-pressed="false" data-mode="defense">植物防身术与奇观</button>
+        <button type="button" aria-pressed="false" data-mode="fungi">蘑菇王国（真菌不是植物）</button>
+      </div>
+    </div>
+    <div id="wonders-carnivorous"></div>
+    <div id="wonders-defense" hidden></div>
+    <div id="wonders-fungi" hidden></div>
+  </section>
+
+  <!-- PANEL 4: 餐桌上的植物 (互动部位归位游戏) -->
+  <section class="panel" id="panel-table" role="tabpanel" aria-labelledby="tab-table">
+    <div id="table-parts-root"></div>
+  </section>
+
+  <!-- PANEL 5: 植物小博士问答 -->
+  <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <div class="quiz-layout">
+      <div class="card quiz-main">
+        <div class="filters" id="quiz-filters">
+          <button type="button" class="on" data-f="all">全部混合</button>
+          <button type="button" data-f="catalog">分科与亲缘</button>
+          <button type="button" data-f="factory">工厂与传粉</button>
+          <button type="button" data-f="wonders">食虫与防身</button>
+          <button type="button" data-f="fungi">蘑菇王国</button>
+          <button type="button" data-f="table">餐桌部位</button>
+        </div>
+        <div id="quiz-body"></div>
+      </div>
+      <div class="card quiz-side">
+        <div class="score-box">
+          <div class="num" id="score-num">0</div>
+          <div class="lbl">累计答对 · 共 <span id="score-total">0</span> 题</div>
+        </div>
+        <div class="badges" id="badges"></div>
+        <div id="progress" role="status"></div>
+        <button type="button" id="review" hidden>回看错题</button>
+        <button type="button" id="restart">重新答题</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">实拍标本图来自 Wikimedia Commons、iNaturalist 等（点击可查看大图与署名），绘本场景为植物馆定制插画。</p>
+</div>
+
+<div class="reader" role="group" aria-label="语音朗读">
+  <button type="button" id="read-toggle"></button>
+  <button type="button" id="read-again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重听</button>
+  <button type="button" id="read-rate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0H4Zm8-5 4-5"/><circle cx="12" cy="13" r="1"/></svg><span>慢一点</span></button>
+  <button type="button" id="read-auto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l10-7zM17 6v12m4-12v12"/></svg><span>自动读</span></button>
+  <span id="read-message" role="status">点喇叭，听植物故事</span>
+</div>
+
+<div id="audio-toast" class="audio-toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="viewer" aria-label="查看大图">
+  <form method="dialog"><button class="zoom-close" aria-label="关闭大图">×</button></form>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="./js/assets.js"></script>
+<script src="./js/plant-data.js"></script>
+<script src="./js/plant-lab.js"></script>
+<script src="./js/plant-interactive.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

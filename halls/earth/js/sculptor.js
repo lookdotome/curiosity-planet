@@ -14,6 +14,121 @@
     const ctx = canvas.getContext('2d');
     const S = { lab: 'glacier', t: 0, playing: false, active: false, raf: 0, last: 0, clock: 0, stage: -1 };
 
+
+    const PLATES = {};
+    ['glacier', 'waterfall', 'oxbow', 'coast', 'plates', 'karst'].forEach(lab => {
+      PLATES[lab] = [1, 2, 3, 4].map(n => {
+        const im = new Image();
+        im.src = 'images/storybook/sculptor/' + lab + '-' + n + '.webp';
+        return im;
+      });
+    });
+    const plateReady = im => im && im.complete && im.naturalWidth > 0;
+    function drawPlates(lab, t) {
+      const arr = PLATES[lab];
+      if (!arr || !arr.every(plateReady)) return false;
+      const u = clamp(t, 0, 1) * 3;
+      const i = Math.min(2, Math.floor(u));
+      const f = u - i;
+      ctx.drawImage(arr[i], 0, 0, W, H);
+      if (f > 0.001) {
+        ctx.save();
+        ctx.globalAlpha = f;
+        ctx.drawImage(arr[i + 1], 0, 0, W, H);
+        ctx.restore();
+      }
+      return true;
+    }
+    function drawAtmosphere(lab, t) {
+      const st = stageOf(t);
+      ctx.save();
+      if (lab === 'glacier') {
+        ctx.fillStyle = 'rgba(255,255,255,.85)';
+        const n = t > .15 && t < .9 ? 46 : 18;
+        for (let i = 0; i < n; i++) {
+          const x = (hash(i * 3.1) * W + Math.sin(S.clock * .4 + i) * 12) % W;
+          const y = (hash(i * 7.7) * H + S.clock * (18 + hash(i) * 16)) % H;
+          ctx.globalAlpha = .35 + hash(i * 2) * .45;
+          ctx.beginPath(); ctx.arc(x, y, 1.4 + hash(i) * 1.8, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (lab === 'waterfall' || lab === 'oxbow' || lab === 'coast') {
+        ctx.strokeStyle = 'rgba(255,255,255,.45)';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 14; i++) {
+          const x = (hash(i * 4.2) * W + S.clock * (12 + i)) % W;
+          const y = (lab === 'coast' ? 430 : lab === 'waterfall' ? 500 : 360) + hash(i * 2.4) * 120;
+          const w = 16 + Math.sin(S.clock * 2 + i) * 8;
+          ctx.globalAlpha = .25 + .25 * Math.sin(S.clock * 2.2 + i);
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + w * .5, y - 3, x + w, y); ctx.stroke();
+        }
+      } else if (lab === 'plates') {
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 10; i++) {
+          const x = (hash(i * 5.5) * W + S.clock * 8) % W;
+          const y = 530 + hash(i) * 90;
+          ctx.fillStyle = rgba(255, 190, 80, .12 + .08 * Math.sin(S.clock + i));
+          ctx.beginPath(); ctx.ellipse(x, y, 40, 8, 0, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (lab === 'karst') {
+        if (t < .78) {
+          ctx.strokeStyle = 'rgba(150,200,230,.55)';
+          ctx.lineWidth = 1.6;
+          for (let i = 0; i < 28; i++) {
+            const x = 80 + (i * 31) % 840;
+            const y = (hash(i * 3) * 180 + S.clock * 180) % 210;
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 4, y + 14); ctx.stroke();
+          }
+        } else {
+          for (let i = 0; i < 16; i++) {
+            const x = 430 + hash(i) * 140;
+            const y = 280 + ((S.clock * 20 + hash(i * 2) * 180) % 200);
+            ctx.fillStyle = rgba(255, 236, 170, .35);
+            ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+      drawStoryLabels(lab, t, st);
+    }
+    function drawStoryLabels(lab, t, st) {
+      if (lab === 'glacier') {
+        if (st === 0) label('V 形河谷', 130, 590, { size: 24 });
+        else if (st === 1 || st === 2) label(st === 2 ? '冰川正在退去' : '厚厚的冰川像巨大的推土机', 500, 150, { size: 24, color: '#24527a' });
+        if (st >= 2) label('U 形谷', 130, 590, { size: 24 });
+        if (st === 3) label('冰碛湖', 500, 470, { size: 22, color: '#1f6a66' });
+      } else if (lab === 'waterfall') {
+        label('坚硬的岩层', 150, 300, { size: 21, bg: 'rgba(255,250,240,.92)' });
+        label('较软的岩层', 150, 400, { size: 21 });
+        label('跌水潭', 620, 540, { size: 21, color: '#1d5277' });
+        if (st >= 2) label('瀑布原来的位置', 760, 150, { size: 20 });
+        if (st >= 3) label('身后留下的峡谷', 700, 430, { size: 22 });
+      } else if (lab === 'oxbow') {
+        if (st <= 1) label(st === 0 ? '微微弯曲的河流' : '越来越弯的河湾', 500, 120, { size: 23 });
+        if (st === 1) label('河湾的“脖子”越来越窄', 500, 250, { size: 21, color: '#7a4a25' });
+        if (st === 2) label('洪水来啦！', 500, 120, { size: 24, color: '#1d5277' });
+        if (st >= 2) label('截弯取直后的新河道', 500, 500, { size: 21 });
+        if (st === 3) label('牛轭湖', 500, 150, { size: 23, color: '#1f5f70' });
+      } else if (lab === 'coast') {
+        if (st === 0) { label('陡峭的海蚀崖', 300, 120, { size: 23 }); label('海浪日夜拍打崖脚', 760, 400, { size: 20, color: '#1b5878' }); }
+        if (st === 1) label('海浪掏出黑漆漆的海蚀洞', 520, 280, { size: 22, color: '#6b3e1f' });
+        if (st === 2) label('打通悬崖 → 海蚀拱门！', 560, 120, { size: 23, color: '#2b5f4e' });
+        if (st === 3) { label('后退的海岸悬崖', 220, 120, { size: 21 }); label('拱顶坍塌 → 孤立海蚀柱！', 700, 120, { size: 23, color: '#8a4a24' }); }
+      } else if (lab === 'plates') {
+        label('印度板块 →', 175, 300, { size: 20, color: '#7a3b1e' });
+        label('← 亚欧板块', 825, 300, { size: 20, color: '#395246' });
+        label('炽热的软流层', 500, 560, { size: 20, bg: 'rgba(255,242,226,.92)', color: '#8f2c14' });
+        if (st === 0) label('远古海洋（古特提斯海）', 500, 180, { size: 22, color: '#1b5f80' });
+        if (st === 1) label('海底岩层被挤弯、拱起！', 500, 160, { size: 22, color: '#7d4a22' });
+        if (st === 2) label('大陆相撞，岩层剧烈褶皱隆起', 500, 90, { size: 22, color: '#5c3d22' });
+        if (st === 3) { label('喜马拉雅雪山拔地而起！', 500, 70, { size: 23, color: '#244f6e' }); label('山顶藏着远古海洋化石', 760, 150, { size: 19, color: '#6b4726' }); }
+      } else if (lab === 'karst') {
+        if (st === 0) { label('石灰岩大山', 220, 120, { size: 21 }); label('微酸雨水顺着裂缝渗入地下', 520, 230, { size: 21, color: '#1b5f7a' }); }
+        if (st === 1) label('地下水溶出宽敞溶洞与碧绿暗河', 500, 360, { size: 21, color: '#185c58' });
+        if (st === 2) { label('倒挂钟乳石', 360, 390, { size: 20, color: '#6b4d28' }); label('向上生长的石笋', 640, 500, { size: 20, color: '#6b4d28' }); }
+        if (st === 3) { label('洞顶塌陷 → 壮观天坑！', 500, 90, { size: 23, color: '#2b5f42' }); label('阳光照进坑底长出地下小森林', 500, 470, { size: 20, color: '#2b5f42' }); }
+      }
+    }
+
     function resize() {
       const r = canvas.parentElement.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -1759,7 +1874,9 @@
       ctx.setTransform(scale, 0, 0, scale, ox, oy);
       ctx.save();
       ctx.beginPath(); ctx.rect(-ox / scale - 2, -oy / scale - 2, cw / scale + 4, ch / scale + 4); ctx.clip();
-      if (S.lab === 'glacier') glacierScene(S.t);
+      if (drawPlates(S.lab, S.t)) {
+        drawAtmosphere(S.lab, S.t);
+      } else if (S.lab === 'glacier') glacierScene(S.t);
       else if (S.lab === 'waterfall') waterfallScene(S.t);
       else if (S.lab === 'oxbow') oxbowScene(S.t);
       else if (S.lab === 'coast') coastScene(S.t);

@@ -452,8 +452,35 @@ window.createGravityModule = function(opts) {
     }
   }
 
+  // v5 绘本星球背景：地平线按图片高度的 87.5% 绘制，运行时对齐 groundY()
+  const bgImgs = {};
+  const bgReady = {};
+  ['earth', 'moon', 'mars', 'jupiter', 'space'].forEach(id => {
+    const im = new Image();
+    im.onload = () => { bgReady[id] = true; };
+    im.src = 'images/gravity-' + id + '.webp';
+    bgImgs[id] = im;
+  });
+  const BG_HORIZON = 0.875;
+
+  function drawStoryBackdrop() {
+    const img = bgImgs[planet.id];
+    if (!img || !bgReady[planet.id] || !img.naturalWidth) return false;
+    const gy = groundY();
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    // 等比缩放：同时覆盖宽度、地平线以上与以下区域
+    const k = Math.max(W / iw, gy / (ih * BG_HORIZON), (H - gy) / (ih * (1 - BG_HORIZON)));
+    const dw = iw * k, dh = ih * k;
+    const dx = (W - dw) / 2;
+    const dy = gy - dh * BG_HORIZON;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    return true;
+  }
+
   // Drawing helpers
   function drawBackground() {
+    const drewStory = drawStoryBackdrop();
+    if (!drewStory) {
     const grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, planet.skyTop);
     grad.addColorStop(1, planet.skyBot);
@@ -482,6 +509,8 @@ window.createGravityModule = function(opts) {
       for (const [cx, rx] of [[0.18, 28], [0.52, 36], [0.82, 22]]) {
         ctx.beginPath(); ctx.ellipse(W * cx, gy + 26, rx, 9, 0, 0, Math.PI * 2); ctx.fill();
       }
+    }
+
     }
 
     // Planet gravity watermark badge

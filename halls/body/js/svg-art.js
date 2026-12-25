@@ -668,9 +668,11 @@ window.BODY_ART = (function () {
   }
 
   function renderDoctorSVG(organs, pickedId, correctId, answered) {
+    // v5 绘本解剖底图（骨骼全身板）+ 交互圆点层，圆点坐标与人体透视镜一致（PLATE_PINS，380×506）
     const pins = organs.map(o => {
-      const p = ORGAN_PINS[o.id] || { x: 190, y: 200 };
+      const p = o.pin || PLATE_PINS[o.id] || { x: 190, y: 200 };
       let fill = '#fffdf9', stroke = '#c95c48', r = 6.8;
+      const cellTag = o.pin ? `<g pointer-events="none"><rect x="${p.x - 34}" y="${p.y + 12}" width="68" height="18" rx="9" fill="rgba(255,253,249,0.92)" stroke="#c95c48" stroke-width="1.2"/><text x="${p.x}" y="${p.y + 25}" text-anchor="middle" fill="#8a3b2c" font-size="10.5" font-weight="700">${o.name}</text></g>` : '';
       if (answered) {
         if (o.id === correctId) { fill = '#279e65'; stroke = '#fff'; r = 10; }
         else if (o.id === pickedId) { fill = '#d94444'; stroke = '#fff'; r = 9; }
@@ -678,16 +680,16 @@ window.BODY_ART = (function () {
       return `<g class="organ-pin" data-doc-organ="${o.id}" tabindex="0" role="button" aria-label="${o.name}">
         <circle cx="${p.x}" cy="${p.y}" r="${r + 5}" fill="transparent"/>
         <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
-        ${answered && o.id === correctId ? `<rect x="${Math.min(266, Math.max(12, p.x - 42))}" y="${p.y - 34}" width="84" height="22" rx="11" fill="#186a42"/><text x="${Math.min(308, Math.max(54, p.x))}" y="${p.y - 19}" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">${o.name}</text>` : ''}
+        ${cellTag}${answered && o.id === correctId ? `<rect x="${Math.min(266, Math.max(12, p.x - 42))}" y="${Math.max(4, p.y - 34)}" width="84" height="22" rx="11" fill="#186a42"/><text x="${Math.min(308, Math.max(54, p.x))}" y="${Math.max(4, p.y - 34) + 15}" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">${o.name}</text>` : ''}
       </g>`;
     }).join('');
 
-    return `<svg class="doc-svg" viewBox="0 0 380 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小小医生找器官人体图">
-      ${bodyDefs()}
-      ${bodySilhouette(true)}
-      <g opacity="0.32">${layerRespiratory()}${layerCirculatory()}${layerDigestive()}${layerNervous()}</g>
-      ${pins}
-    </svg>`;
+    return `<div class="body-plate-wrap doc-plate-wrap">
+      <img class="body-plate-img" src="./images/anatomy/sys-skeleton.webp" alt="小小医生找器官人体绘本图" decoding="async">
+      <svg class="body-plate-overlay doc-svg" viewBox="0 0 380 506" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小小医生找器官人体图">
+        ${pins}
+      </svg>
+    </div>`;
   }
 
   // ==================== 10 种微距立体生物细胞矢量插画（零几何圆贴纸！） ====================
@@ -914,54 +916,18 @@ window.BODY_ART = (function () {
   }
 
   // ==================== 人体比一比 6 组矢量信息图 ====================
+  // ==================== 人体比一比 6 组绘本插画 ====================
+  const COMPARE_FILES = {
+    cmp_intestine: 'compare-intestine',
+    cmp_bones: 'compare-bones',
+    cmp_vessels: 'compare-vessels',
+    cmp_heart: 'compare-heart',
+    cmp_skin: 'compare-skin',
+    cmp_blink: 'compare-blink'
+  };
   function renderComparisonSVG(cmpId) {
-    const wrap = (inner) => `<svg class="cmp-svg" viewBox="0 0 260 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
-    switch (cmpId) {
-      case 'cmp_intestine':
-        return wrap(`
-          <rect x="24" y="16" width="54" height="66" rx="4" fill="#f0d9be" stroke="#b58d63" stroke-width="1.6"/>
-          <rect x="34" y="26" width="12" height="14" rx="2" fill="#89c4e1"/><rect x="56" y="26" width="12" height="14" rx="2" fill="#89c4e1"/>
-          <rect x="34" y="48" width="12" height="14" rx="2" fill="#89c4e1"/><rect x="56" y="48" width="12" height="14" rx="2" fill="#89c4e1"/>
-          <text x="51" y="92" text-anchor="middle" font-size="10" fill="#705e54" font-weight="700">两层楼高 ≈ 6米</text>
-          <path d="M 118 22 C 154 22 154 34 128 34 C 102 34 102 46 146 46 C 190 46 190 58 134 58 C 104 58 104 70 176 70 C 218 70 226 52 226 30"
-            fill="none" stroke="#e28764" stroke-width="7.5" stroke-linecap="round"/>
-          <path d="M 118 22 C 154 22 154 34 128 34 C 102 34 102 46 146 46 C 190 46 190 58 134 58 C 104 58 104 70 176 70 C 218 70 226 52 226 30"
-            fill="none" stroke="#ffd5c2" stroke-width="2" stroke-linecap="round"/>
-          <text x="176" y="92" text-anchor="middle" font-size="10" fill="#d94f3d" font-weight="800">拉直的小肠 ≈ 6米</text>`);
-      case 'cmp_bones':
-        return wrap(`
-          <rect x="24" y="20" width="90" height="52" rx="14" fill="#fff3e2" stroke="#e2be8a" stroke-width="1.5"/>
-          <text x="69" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#d97a2b">300 块</text>
-          <text x="69" y="64" text-anchor="middle" font-size="10.5" fill="#7c5b34" font-weight="700">新生小宝宝</text>
-          <path d="M 122 46 L 138 46 M 133 41 L 139 46 L 133 51" stroke="#c96b4b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <rect x="146" y="20" width="90" height="52" rx="14" fill="#eef6fb" stroke="#9ac5e0" stroke-width="1.5"/>
-          <text x="191" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#2b7cb3">206 块</text>
-          <text x="191" y="64" text-anchor="middle" font-size="10.5" fill="#3a5e78" font-weight="700">长合后的大人</text>`);
-      case 'cmp_vessels':
-        return wrap(`
-          <circle cx="130" cy="48" r="28" fill="#46a3db" stroke="#246e9e" stroke-width="1.6"/>
-          <path d="M 114 34 Q 124 28 134 38 Q 140 46 128 54 Q 118 52 114 34 Z M 138 50 Q 148 52 150 62 Q 142 68 136 60 Z" fill="#63c77a"/>
-          <ellipse cx="130" cy="48" rx="64" ry="18" transform="rotate(-14 130 48)" fill="none" stroke="#e03a44" stroke-width="3"/>
-          <ellipse cx="130" cy="48" rx="76" ry="24" transform="rotate(11 130 48)" fill="none" stroke="#3c7be0" stroke-width="2.2" stroke-dasharray="6 4"/>
-          <text x="130" y="90" text-anchor="middle" font-size="10.5" fill="#d94f3d" font-weight="800">全身血管连起来 ≈ 绕地球 2.5 圈</text>`);
-      case 'cmp_heart':
-        return wrap(`
-          <path d="M 78 68 C 78 68 48 50 48 33 C 48 23 56 17 65 17 C 71 17 76 21 78 26 C 80 21 85 17 91 17 C 100 17 108 23 108 33 C 108 50 78 68 78 68 Z" fill="#e03a44"/>
-          <path d="M 122 46 L 138 46 L 146 28 L 156 64 L 166 36 L 174 46 L 222 46" fill="none" stroke="#d94f3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="172" y="84" text-anchor="middle" font-size="11" fill="#705e54" font-weight="800">每天跳动约 100,000 次</text>`);
-      case 'cmp_skin':
-        return wrap(`
-          <rect x="44" y="18" width="172" height="54" rx="14" fill="#ffe1c7" stroke="#d99a6c" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <path d="M 60 36 H 200 M 60 54 H 200" stroke="#e2a67a" stroke-width="1.2" opacity="0.6"/>
-          <text x="130" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#a85622">约 1.5 ~ 2 平方米</text>
-          <text x="130" y="88" text-anchor="middle" font-size="10.5" fill="#705e54" font-weight="700">身体面积最大的天然保护衣</text>`);
-      default:
-        return wrap(`
-          <ellipse cx="86" cy="46" rx="34" ry="18" fill="#fff" stroke="#3c7be0" stroke-width="2.2"/>
-          <circle cx="86" cy="46" r="11" fill="#4694db"/><circle cx="86" cy="46" r="5" fill="#1e2430"/><circle cx="90" cy="42" r="2.8" fill="#fff"/>
-          <text x="184" y="44" text-anchor="middle" font-size="18" font-weight="900" fill="#2b7cb3">约 15,000 次</text>
-          <text x="184" y="62" text-anchor="middle" font-size="11" fill="#705e54" font-weight="700">每天自动雨刷清洁眼球</text>`);
-    }
+    const f = COMPARE_FILES[cmpId] || 'compare-blink';
+    return `<img class="cmp-img" src="./images/storybook/${f}.webp" alt="" decoding="async" loading="lazy">`;
   }
 
   return { renderBodySVG, renderDoctorSVG, renderCellSVG, renderComparisonSVG };

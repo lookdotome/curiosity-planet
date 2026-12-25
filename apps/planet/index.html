@@ -41,7 +41,7 @@
           <span class="caption">{{ h.caption }}</span>
         </button>
       </div>
-      <button v-if="last" class="resume" @click="enter(last.id,last)"><i v-html="icon('play')"></i>继续探索：{{ last.title }}</button>
+      <button v-if="last&&label(last.id)" class="resume" @click="enter(last.id,last)"><i v-html="icon('play')"></i>继续探索：{{ last.title }}</button>
     </section>
     <section class="directory" v-else>
       <div class="headline">
@@ -55,8 +55,8 @@
         </section>
       </div>
       <div v-else-if="favorites.length" class="saved">
-        <div class="row" v-for="(s,n) in favorites" :key="s.key">
-          <button @click="enter(s.id,s)"><small>{{ label(s.id) }}</small>{{ s.title }}</button>
+        <div class="row" v-for="(s,n) in favorites" :key="s.key||n">
+          <button @click="enter(s.id,s)"><small>{{ label(s.id) }}</small>{{ shownTitle(s) }}</button>
           <button @click="remove(n)" aria-label="取消收藏"><i v-html="icon('star')"></i></button>
         </div>
       </div>

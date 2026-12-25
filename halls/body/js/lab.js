@@ -125,6 +125,11 @@ window.BODY_LAB = (function () {
     const ds = document.getElementById('dig-st-desc');
     if (nm) nm.textContent = st.name;
     if (ds) ds.textContent = st.desc;
+    const vs = document.getElementById('dig-voice-slot');
+    if (vs && vs.dataset.key !== st.id) {
+      vs.dataset.key = st.id;
+      vs.innerHTML = D.voiceBlockHTML(st.id, 'compact');
+    }
     const sl = document.getElementById('dig-slider');
     if (sl && Math.abs(Number(sl.value) - digProgress) > 1.2) sl.value = String(Math.round(digProgress));
     const pb = document.getElementById('dig-play-btn');

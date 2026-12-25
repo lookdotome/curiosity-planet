@@ -56,6 +56,43 @@ window.BODY_CELLS = (function () {
     cellImgs[k] = im;
   });
 
+  // v5 绘本透明角色贴图（细胞保卫战战场角色统一绘本风）
+  const spriteSrcs = {
+    rbc: './images/cells/sprite-rbc.webp',
+    neutrophil: './images/cells/sprite-neutrophil.webp',
+    macrophage: './images/cells/sprite-macrophage.webp',
+    eosinophil: './images/cells/sprite-eosinophil.webp',
+    virus: './images/cells/sprite-virus.webp',
+    antibody: './images/cells/sprite-antibody.webp',
+    bacteria: './images/cells/sprite-bacteria.webp',
+    parasite: './images/cells/sprite-parasite.webp',
+    platelet: './images/cells/sprite-platelet.webp',
+    helper_t: './images/cells/sprite-helper-t.webp',
+    killer_t: './images/cells/sprite-killer-t.webp',
+    b_cell: './images/cells/sprite-bcell.webp',
+    memory_cell: './images/cells/sprite-memory.webp'
+  };
+  const spriteImgs = {};
+  const spriteReady = {};
+  Object.keys(spriteSrcs).forEach(k => {
+    const im = new Image();
+    im.onload = () => { spriteReady[k] = true; };
+    im.src = spriteSrcs[k];
+    spriteImgs[k] = im;
+  });
+  // 在当前坐标系原点绘制透明贴图；size 为较长边的目标尺寸
+  function drawStorySprite(ctx, key, size, rot) {
+    const img = spriteImgs[key];
+    if (!img || !spriteReady[key] || !img.naturalWidth) return false;
+    const k = size / Math.max(img.naturalWidth, img.naturalHeight);
+    const w = img.naturalWidth * k, h = img.naturalHeight * k;
+    ctx.save();
+    if (rot) ctx.rotate(rot);
+    ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    ctx.restore();
+    return true;
+  }
+
   function drawCellSprite(ctx, cellId, x, y, r, glowColor, t) {
     const img = cellImgs[cellId];
     if (!img || !cellReady[cellId] || img.naturalWidth === 0) return false;
@@ -217,6 +254,7 @@ window.BODY_CELLS = (function () {
         <div class="cd-row"><strong>拿手超能力</strong><p>${cur.superpower}</p></div>
         <div class="cd-row fact"><strong>微观小故事</strong><p>${cur.story}</p></div>
       </div>
+      ${D.voiceBlockHTML('cell-' + cur.id)}
       <button type="button" class="spk-btn full" id="cell-speak-btn">${I.get('volume')} 听${cur.name}自我介绍</button>
     `;
     document.getElementById('cell-speak-btn')?.addEventListener('click', () => playAudioCb('cell-' + cur.id));
@@ -245,6 +283,12 @@ window.BODY_CELLS = (function () {
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(x, y);
+    if (spriteReady.rbc) {
+      const bob = Math.sin(animT * 3 + x * 0.05) * 0.08;
+      drawStorySprite(ctx, 'rbc', r * 2.7, rot + bob);
+      ctx.restore();
+      return;
+    }
     ctx.rotate(rot);
     const g = ctx.createRadialGradient(-r * 0.3, -r * 0.25, r * 0.1, 0, 0, r * 1.15);
     g.addColorStop(0, '#ff8e96');
@@ -307,6 +351,15 @@ window.BODY_CELLS = (function () {
 
   // 有机中性粒细胞（皱褶半透明膜 + 四叶紫核）
   function drawNeutrophil(ctx, x, y, r, t, reachAngle) {
+    if (spriteReady.neutrophil) {
+      ctx.save();
+      ctx.translate(x, y + Math.sin(t * 3.2) * 1.4);
+      // 贴图默认朝上，转向目标方向
+      const rot = reachAngle != null ? reachAngle - Math.PI / 2 + Math.sin(t * 2.5) * 0.06 : Math.sin(t * 2) * 0.08;
+      drawStorySprite(ctx, 'neutrophil', r * 2.5, rot);
+      ctx.restore();
+      return;
+    }
     if (drawCellSprite(ctx, 'neutrophil', x, y, r, '#9ad4ff', t)) return;
     ctx.save();
     ctx.translate(x, y);
@@ -340,6 +393,13 @@ window.BODY_CELLS = (function () {
 
   // 伸展伪足的翡翠巨噬细胞
   function drawMacrophage(ctx, x, y, r, t) {
+    if (spriteReady.macrophage) {
+      ctx.save();
+      ctx.translate(x, y + Math.sin(t * 2.6) * 1.6);
+      drawStorySprite(ctx, 'macrophage', r * 2.7, Math.sin(t * 1.3) * 0.08);
+      ctx.restore();
+      return;
+    }
     if (drawCellSprite(ctx, 'macrophage', x, y, r, '#6be6b8', t)) return;
     ctx.save();
     ctx.translate(x, y);
@@ -369,6 +429,13 @@ window.BODY_CELLS = (function () {
 
   // 有机嗜酸性粒细胞（紫双叶核 + 闪耀玫红颗粒！）
   function drawEosinophil(ctx, x, y, r, t) {
+    if (spriteReady.eosinophil) {
+      ctx.save();
+      ctx.translate(x, y);
+      drawStorySprite(ctx, 'eosinophil', r * 2.5, Math.sin(t * 2.2) * 0.1);
+      ctx.restore();
+      return;
+    }
     if (drawCellSprite(ctx, 'eosinophil', x, y, r, '#ff85c8', t)) return;
     ctx.save();
     ctx.translate(x, y);
@@ -410,6 +477,11 @@ window.BODY_CELLS = (function () {
   function drawVirus(ctx, x, y, r, t) {
     ctx.save();
     ctx.translate(x, y);
+    if (spriteReady.virus) {
+      drawStorySprite(ctx, 'virus', r * 3.1, t * 0.7);
+      ctx.restore();
+      return;
+    }
     ctx.rotate(t * 0.7);
     ctx.strokeStyle = '#ff7ab2';
     ctx.lineWidth = 2;
@@ -432,6 +504,12 @@ window.BODY_CELLS = (function () {
   function drawAntibody(ctx, x, y, scale, rot) {
     ctx.save();
     ctx.translate(x, y);
+    if (spriteReady.antibody) {
+      // 原 Y 形抗体开口朝上；贴图同样开口朝上，保持相同朝向
+      drawStorySprite(ctx, 'antibody', 22 * scale, rot);
+      ctx.restore();
+      return;
+    }
     ctx.rotate(rot);
     ctx.scale(scale, scale);
     ctx.strokeStyle = '#ffd966';
@@ -500,7 +578,11 @@ window.BODY_CELLS = (function () {
         }
         for (let i = -1; i <= 1; i++) {
           const px = breachX + i * 32, py = breachY - 2 + Math.abs(i) * 8;
-          if (!drawCellSprite(ctx, 'platelet', px, py, 16, '#ffd45e', animT + i)) {
+          ctx.save();
+          ctx.translate(px, py + Math.sin((animT + i) * 3.2) * 1.2);
+          const drewPlatelet = drawStorySprite(ctx, 'platelet', 40, Math.sin((animT + i) * 2) * 0.12);
+          ctx.restore();
+          if (!drewPlatelet && !drawCellSprite(ctx, 'platelet', px, py, 16, '#ffd45e', animT + i)) {
             ctx.fillStyle = '#ffe585';
             ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
           }
@@ -518,6 +600,12 @@ window.BODY_CELLS = (function () {
         ctx.save();
         ctx.translate(rx, ry);
         ctx.rotate(Math.sin(animT * 3 + i) * 0.4);
+        if (spriteReady.bacteria) {
+          // 贴图竖直、鞭毛朝下，转 90° 让鞭毛朝左（与原绘制一致）
+          drawStorySprite(ctx, 'bacteria', 46, Math.PI / 2);
+          ctx.restore();
+          continue;
+        }
         // 摆动鞭毛
         ctx.strokeStyle = 'rgba(138, 245, 118, 0.72)';
         ctx.lineWidth = 1.6;
@@ -589,7 +677,11 @@ window.BODY_CELLS = (function () {
         ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(hx, hy, 24 + ring * 78, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
-        if (!drawCellSprite(ctx, 'helper_t', hx, hy, 25, '#ffd966', animT)) {
+        ctx.save();
+        ctx.translate(hx, hy + Math.sin(animT * 3.2) * 1.4);
+        const drewHelper = drawStorySprite(ctx, 'helper_t', 66, Math.sin(animT * 1.8) * 0.06);
+        ctx.restore();
+        if (!drewHelper && !drawCellSprite(ctx, 'helper_t', hx, hy, 25, '#ffd966', animT)) {
           const hg = ctx.createRadialGradient(hx - 6, hy - 6, 4, hx, hy, 24);
           hg.addColorStop(0, '#d8ffe6'); hg.addColorStop(1, '#1d945f');
           ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(hx, hy, 22, 0, Math.PI * 2); ctx.fill();
@@ -598,7 +690,11 @@ window.BODY_CELLS = (function () {
       // Step 3：杀手 T 细胞突触爆裂清除 + B 细胞发射抗体雨
       if (done >= 3) {
         const kx = W * 0.50, ky = H * 0.62;
-        if (!drawCellSprite(ctx, 'killer_t', kx, ky, 25, '#66e0ff', animT + 0.5)) {
+        ctx.save();
+        ctx.translate(kx, ky + Math.sin((animT + 0.5) * 3.2) * 1.4);
+        const drewKiller = drawStorySprite(ctx, 'killer_t', 66, Math.sin(animT * 2.1) * 0.06);
+        ctx.restore();
+        if (!drewKiller && !drawCellSprite(ctx, 'killer_t', kx, ky, 25, '#66e0ff', animT + 0.5)) {
           const kg = ctx.createRadialGradient(kx - 6, ky - 6, 4, kx, ky, 24);
           kg.addColorStop(0, '#bae0ff'); kg.addColorStop(1, '#2052b8');
           ctx.fillStyle = kg; ctx.beginPath(); ctx.arc(kx, ky, 22, 0, Math.PI * 2); ctx.fill();
@@ -607,7 +703,12 @@ window.BODY_CELLS = (function () {
         ctx.strokeStyle = '#6cf6ff'; ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.arc(kx, ky + 30, 12 + Math.sin(animT * 10) * 4, 0, Math.PI * 2); ctx.stroke();
         // B 细胞在右侧发射金色抗体雨
-        drawCellSprite(ctx, 'b_cell', W * 0.68, H * 0.58, 24, '#ffbe55', animT + 1.2);
+        const bx1 = W * 0.68, by1 = H * 0.58;
+        ctx.save();
+        ctx.translate(bx1, by1 + Math.sin((animT + 1.2) * 3.2) * 1.4);
+        const drewB = drawStorySprite(ctx, 'b_cell', 70, Math.sin(animT * 1.6) * 0.05);
+        ctx.restore();
+        if (!drewB) drawCellSprite(ctx, 'b_cell', bx1, by1, 24, '#ffbe55', animT + 1.2);
       }
       // Step 4：记忆细胞凝结全息病毒档案晶体！
       if (done >= 4) {
@@ -616,7 +717,11 @@ window.BODY_CELLS = (function () {
         ctx.strokeStyle = 'rgba(182, 168, 255, 0.82)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.ellipse(mx, my, 36, 16, -0.35 + animT * 0.4, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
-        if (!drawCellSprite(ctx, 'memory_cell', mx, my, 24, '#c2b0ff', animT + 2)) {
+        ctx.save();
+        ctx.translate(mx, my + Math.sin((animT + 2) * 3.2) * 1.4);
+        const drewMemory = drawStorySprite(ctx, 'memory_cell', 64, Math.sin(animT * 1.4) * 0.05);
+        ctx.restore();
+        if (!drewMemory && !drawCellSprite(ctx, 'memory_cell', mx, my, 24, '#c2b0ff', animT + 2)) {
           const mg = ctx.createRadialGradient(mx - 6, my - 6, 4, mx, my, 24);
           mg.addColorStop(0, '#e8e0ff'); mg.addColorStop(1, '#4d3bb8');
           ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 22, 0, Math.PI * 2); ctx.fill();
@@ -633,6 +738,11 @@ window.BODY_CELLS = (function () {
       // 巨型多节段半透明蠕动寄生虫（正弦波身躯 + 内部纹理 + 强韧角质膜）
       ctx.save();
       ctx.globalAlpha = dissolving ? Math.max(0.35, 0.85 - Math.sin(animT * 6) * 0.15) : 0.96;
+      if (spriteReady.parasite) {
+        ctx.translate(px0, py0 + Math.sin(animT * 3.8) * 6);
+        ctx.rotate(Math.sin(animT * 2.4) * 0.05);
+        drawStorySprite(ctx, 'parasite', 290, 0);
+      } else {
       const segs = 18;
       for (let i = segs; i >= 0; i--) {
         const k = i / segs;
@@ -647,6 +757,7 @@ window.BODY_CELLS = (function () {
         ctx.strokeStyle = dissolving ? 'rgba(255, 168, 226, 0.65)' : 'rgba(220, 250, 160, 0.45)';
         ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
       }
       ctx.restore();
 
@@ -725,6 +836,7 @@ window.BODY_CELLS = (function () {
         <button type="button" class="spk-btn sm" id="battle-speak-btn">${I.get('volume')} 听战况</button>
       </div>
       <p class="battle-intro">${battle.intro}</p>
+      ${D.voiceBlockHTML(battle.id, 'on-dark compact')}
       <canvas id="battle-canvas" class="battle-canvas" aria-label="${battle.title}微观免疫作战动画"></canvas>
     `;
     document.getElementById('battle-speak-btn')?.addEventListener('click', () => playAudioCb(battle.id));

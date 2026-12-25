@@ -37,17 +37,30 @@
       : `${I.get('volume')}<span>听讲解</span>`;
   }
 
+  // ================= 语音文字：卡片内「语音讲解」文字块，播放时高亮 =================
+
+  function syncVoiceUI() {
+    $$('[data-voice-key]').forEach(el => {
+      const on = !!playingKey && el.dataset.voiceKey === playingKey;
+      el.classList.toggle('playing', on);
+      el.setAttribute('aria-pressed', String(on));
+      const hint = el.querySelector('.vt-hint');
+      if (hint) hint.textContent = on ? '正在播放 · 再点暂停' : '点文字就能听';
+    });
+  }
+
   function stopAudio() {
     audio.pause();
     audio.currentTime = 0;
     playingKey = null;
     updateReadBtn();
+    syncVoiceUI();
   }
 
   audio.addEventListener('ended', stopAudio);
   audio.addEventListener('error', () => {
     stopAudio();
-    showToast('语音讲解将在配音完成后上线');
+    showToast('语音加载失败，请稍后重试');
   });
 
   function playKey(key) {
@@ -57,17 +70,13 @@
       return true;
     }
     stopAudio();
-    if (!D.AUDIO_READY && !D.AVAILABLE_AUDIO.has(key)) {
-      showToast('语音讲解将在配音完成后上线');
-      updateReadBtn();
-      return true;
-    }
     playingKey = key;
     updateReadBtn();
+    syncVoiceUI();
     audio.src = './audio/' + key + '.m4a';
     audio.play().catch(() => {
       stopAudio();
-      showToast('语音讲解将在配音完成后上线');
+      showToast('语音加载失败，请稍后重试');
     });
     return true;
   }
@@ -178,10 +187,12 @@
           <div class="od-item metaphor"><strong>${I.get('sparkle')} 趣味比喻</strong><p>${organ.metaphor}</p></div>
           <div class="od-item fact"><strong>${I.get('bulb')} 冷知识</strong><p>${organ.fact}</p></div>
         </div>
+        ${D.voiceBlockHTML('org-' + organ.id)}
         <div class="sys-banner" style="background:${sys.bg};border-color:${sys.color}55">
           <strong>${sys.name}：</strong>${sys.desc}
         </div>
       `;
+      syncVoiceUI();
       $('#organ-speak-btn')?.addEventListener('click', () => playKey('org-' + organ.id));
     }
   }
@@ -199,6 +210,7 @@
         <h3>${c.title}</h3>
         <div class="cmp-metric">${c.metric}</div>
         <p>${c.desc}</p>
+        ${D.voiceBlockHTML(c.id, 'compact')}
       </article>
     `).join('');
     grid.querySelectorAll('[data-cmp-spk]').forEach(b => {
@@ -251,12 +263,14 @@
           }).join('')}
         </div>
         ${qAnswered ? `<div class="quiz-exp"><strong>科学小解答：</strong>${q.explain}</div>` : ''}
+        ${qAnswered ? D.voiceBlockHTML('quiz-' + q.id) : ''}
         <div class="quiz-nav">
           <button type="button" class="secondary-btn" id="quiz-prev" ${qIdx === 0 ? 'disabled' : ''}>上一题</button>
           <button type="button" class="primary-btn" id="quiz-next">${qIdx === list.length - 1 ? '重新挑战' : '下一题'}</button>
         </div>
       </div>
     `;
+    syncVoiceUI();
     $('#quiz-speak-btn')?.addEventListener('click', () => playKey('quiz-' + q.id));
     wrap.querySelectorAll('[data-qopt]').forEach(b => {
       b.addEventListener('click', () => {
@@ -275,12 +289,31 @@
     });
   }
 
+  // 小小医生：病例答案字段为 answer（兼容旧的 organId）；细胞类答案（血小板、嗜酸性粒细胞等）
+  // 在人体图两侧空白处补上对应的细胞圆点，保证每个病例都能点到正确答案。
+  const DOCTOR_CELL_SPOTS = [{ x: 44, y: 150 }, { x: 336, y: 150 }, { x: 44, y: 300 }, { x: 336, y: 300 }];
+  function doctorPins(item) {
+    const pins = D.organs.slice();
+    const ids = (item.choices || []).concat([item.organId || item.answer]);
+    let slot = 0;
+    ids.forEach(id => {
+      if (!id || pins.some(p => p.id === id)) return;
+      const cell = (D.cells || []).find(c => c.id === id);
+      if (!cell) return;
+      pins.push({ id: cell.id, name: cell.name, pin: DOCTOR_CELL_SPOTS[slot % DOCTOR_CELL_SPOTS.length] });
+      slot++;
+    });
+    return pins;
+  }
+
   function renderDoctor() {
     const wrap = $('#det-doctor-view');
     if (!wrap) return;
     const list = D.doctorCases;
     const item = list[docIdx];
-    const targetOrgan = D.organs.find(o => o.id === item.organId);
+    const answerId = item.organId || item.answer;
+    const targetOrgan = D.organs.find(o => o.id === answerId) || (D.cells || []).find(c => c.id === answerId);
+    const isCorrect = docPicked === answerId;
     wrap.innerHTML = `
       <div class="doc-grid">
         <div class="card doc-case">
@@ -291,27 +324,29 @@
           <p class="doc-symptom">“${item.symptom}”</p>
           <div class="doc-hint">请直接在右侧人体图上，点击负责这个症状的器官圆点！</div>
           ${docAnswered ? `
-            <div class="doc-fb ${docPicked === item.organId ? 'ok' : 'wrong'}">
-              ${docPicked === item.organId ? '诊断准确！' : '差一点点，正确答案是「' + (targetOrgan?.name || '') + '」。'}${item.explain}
+            <div class="doc-fb ${isCorrect ? 'ok' : 'wrong'}">
+              ${isCorrect ? '诊断准确！' : '差一点点，正确答案是「' + (targetOrgan?.name || '') + '」。'}${item.explain}
             </div>
           ` : ''}
+          ${docAnswered ? D.voiceBlockHTML('doc-' + item.id) : ''}
           <div class="quiz-nav">
             <button type="button" class="secondary-btn" id="doc-prev" ${docIdx === 0 ? 'disabled' : ''}>上一病例</button>
             <button type="button" class="primary-btn" id="doc-next">${docIdx === list.length - 1 ? '重新接诊' : '下一病例'}</button>
           </div>
         </div>
         <div class="card doc-body-card">
-          ${ART.renderDoctorSVG(D.organs, docPicked, item.organId, docAnswered)}
+          ${ART.renderDoctorSVG(doctorPins(item), docPicked, answerId, docAnswered)}
         </div>
       </div>
     `;
+    syncVoiceUI();
     $('#doc-speak-btn')?.addEventListener('click', () => playKey('doc-' + item.id));
     wrap.querySelectorAll('[data-doc-organ]').forEach(pin => {
       pin.addEventListener('click', () => {
         if (docAnswered) return;
         docPicked = pin.dataset.docOrgan;
         docAnswered = true;
-        if (docPicked === item.organId) docSolved++;
+        if (docPicked === answerId) docSolved++;
         renderDoctor();
       });
     });
@@ -364,6 +399,18 @@
     renderAnatomy();
   });
   readBtn?.addEventListener('click', () => playKey(currentAudioKey()));
+  // 点击卡片里的「语音讲解」文字块：播放 / 暂停对应语音
+  document.addEventListener('click', e => {
+    const blk = e.target.closest && e.target.closest('.voice-text[data-voice-key]');
+    if (blk) playKey(blk.dataset.voiceKey);
+  });
+  // 卡片被重新渲染后，补上正在播放的高亮状态
+  const voiceObserver = new MutationObserver(() => {
+    if (!playingKey) return;
+    const stale = $$('[data-voice-key]').some(el => el.classList.contains('playing') !== (el.dataset.voiceKey === playingKey));
+    if (stale) syncVoiceUI();
+  });
+  voiceObserver.observe(document.body, { childList: true, subtree: true });
   window.addEventListener('resize', () => LAB.resize());
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
 
@@ -390,7 +437,15 @@
       } else if (currentTab === 'detective') {
         s.mode = detSub;
       }
+      s.y = window.scrollY;
       return s;
+    },
+    // 主壳通过 open(s) 直达子页 / 恢复收藏与「继续探索」记录；与 restore 共用同一套定位逻辑。
+    open(s) {
+      if (!s || typeof s !== 'object') return;
+      this.restore(s);
+      const y = typeof s.y === 'number' && isFinite(s.y) ? s.y : 0;
+      requestAnimationFrame(() => window.scrollTo(0, y));
     },
     restore(s) {
       if (!s || typeof s !== 'object') return;

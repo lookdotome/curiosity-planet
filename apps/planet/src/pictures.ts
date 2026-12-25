@@ -336,4 +336,307 @@ const body=island('body',['#ffd2c6','#f28b7b','#c76158','#7d3438'],`
   <path d="M126 176H144L150 162L158 190L164 176H172" fill="none" stroke="#e04f5f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   ${spark(56,110,1.1)}${spark(190,34,1.05)}${spark(336,120,.9)}
 `)
-export const art=[forest,lab,circuit,cosmos,physics,earth,body]
+const animals=island('ani',['#f7dc8c','#d7a348','#b5773c','#6a4024'],`
+  <defs>
+    ${grad('anDino','#7de096','#2f9e6c')}
+    ${grad('anDinoBelly','#eef8be','#cce88c')}
+    ${grad('anMesa','#e8a567','#b8693b')}
+    ${grad('anPond','#8be6ff','#3b9fd8')}
+    ${grad('anCanopy','#84d464','#3c8f48')}
+    ${grad('anShell','#ffd88a','#cf8f3c')}
+    <clipPath id="anMeadow"><ellipse cx="190" cy="203" rx="164" ry="47"/></clipPath>
+  </defs>
+  <!-- 草地上的清澈绿洲水洼与暖色土坡 -->
+  <g clip-path="url(#anMeadow)">
+    <path d="M28 210Q95 166 168 198Q230 174 352 212V256H28Z" fill="#e6b65c" opacity=".55"/>
+    <ellipse cx="268" cy="222" rx="68" ry="20" fill="#3a92c9" opacity=".35"/>
+    <ellipse cx="268" cy="220" rx="58" ry="15" fill="url(#anPond)"/>
+    <path d="M236 216Q256 211 278 216M252 224Q274 221 294 225" stroke="#eefcff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <!-- 远景赤岩小山丘 -->
+  <g stroke="#593524" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M36 202Q58 134 96 124L132 124Q158 138 176 202Q106 216 36 202Z" fill="url(#anMesa)"/>
+    <path d="M68 158Q94 148 128 158M80 178Q108 170 144 178" stroke="#f6c78e" stroke-width="3" fill="none" opacity=".7"/>
+  </g>
+  <!-- 左侧层叠金合欢树 -->
+  <g stroke="#4f3323" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M74 208Q68 168 78 130M76 154L54 134M76 146L102 128" fill="none" stroke="#7d4c2d" stroke-width="8"/>
+    <path d="M74 208Q68 168 78 130M76 154L54 134M76 146L102 128" fill="none" stroke="#a86d42" stroke-width="3.5"/>
+    <ellipse cx="48" cy="126" rx="28" ry="13" fill="#46994c"/>
+    <ellipse cx="104" cy="120" rx="30" ry="13" fill="#5ab258"/>
+    <ellipse cx="76" cy="112" rx="44" ry="17" fill="url(#anCanopy)"/>
+    <path d="M46 108Q76 96 108 106" stroke="#c8f28d" stroke-width="4" fill="none" opacity=".75"/>
+  </g>
+  <!-- 右上方展翅翱翔的小翼龙 -->
+  <g transform="translate(26 -14) scale(.86)" stroke="#5e2e2a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M286 74Q258 48 234 62Q258 72 276 82Z" fill="#ff9e68"/>
+    <path d="M296 74Q326 42 354 58Q332 72 306 82Z" fill="#ff8552"/>
+    <path d="M278 76Q292 68 306 76Q296 88 282 86Z" fill="#ffb87a"/>
+    <path d="M278 76L262 68L274 80Z" fill="#e86442"/>
+    <circle cx="285" cy="76" r="2.2" fill="#3a1c1a" stroke="none"/>
+  </g>
+  <!-- 中央主角：立体绘本风友好长颈恐龙 -->
+  <g stroke="#1b5442" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="162" cy="212" rx="64" ry="13" fill="#6b441f" opacity=".24" stroke="none"/>
+    <path d="M126 190V212Q126 218 138 218H146V190Z" fill="#3a9b6c"/>
+    <path d="M174 190V212Q174 218 186 218H194V190Z" fill="#3a9b6c"/>
+    <path d="M116 178Q74 184 56 154Q82 162 110 156Q114 130 144 124Q170 118 188 132Q198 104 202 74Q205 52 226 52Q248 52 252 68Q254 84 236 90L222 93Q224 128 216 164Q212 196 182 200H130Q114 200 116 178Z" fill="url(#anDino)"/>
+    <path d="M214 96Q204 136 204 166Q204 190 182 194H142Q178 184 190 156Q198 128 206 96Z" fill="url(#anDinoBelly)" stroke="none"/>
+    <g fill="#2b875c" stroke="none" opacity=".55">
+      <circle cx="136" cy="150" r="8"/><circle cx="158" cy="142" r="6"/><circle cx="148" cy="166" r="5"/><circle cx="208" cy="112" r="4.5"/>
+    </g>
+    <path d="M126 130L132 118L142 126L150 113L160 124L170 114L178 126M196 98L186 92L198 84L190 76L202 68" fill="#ffb657"/>
+    <path d="M112 190V214Q112 220 126 220H136V190Z" fill="#67cf8a"/>
+    <path d="M164 190V214Q164 220 178 220H188V190Z" fill="#67cf8a"/>
+    <path d="M116 218H134M168 218H186" stroke="#eef8be" stroke-width="3.2"/>
+    <ellipse cx="230" cy="68" rx="6.2" ry="7.8" fill="#163b33" stroke="none"/>
+    <circle cx="232.5" cy="65" r="2.6" fill="#ffffff" stroke="none"/>
+    <circle cx="228.5" cy="71" r="1.2" fill="#9cf2de" stroke="none"/>
+    <ellipse cx="221" cy="79" rx="6.5" ry="3.6" fill="#ff9682" stroke="none" opacity=".9"/>
+    <path d="M230 81Q239 86 247 79" fill="none" stroke="#1b5442" stroke-width="3"/>
+    <circle cx="245" cy="71" r="1.9" fill="#1b5442" stroke="none"/>
+  </g>
+  <!-- 右前：可爱小熊猫与竹叶 -->
+  <g stroke="#2a2d34" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="288" cy="204" rx="22" ry="8" fill="#5e3e1e" opacity=".22" stroke="none"/>
+    <ellipse cx="288" cy="186" rx="22" ry="18" fill="#fffdf9"/>
+    <path d="M268 178Q288 188 308 178Q308 190 298 192H278Q268 190 268 178Z" fill="#323640"/>
+    <ellipse cx="274" cy="200" rx="8" ry="6" fill="#323640"/><ellipse cx="302" cy="200" rx="8" ry="6" fill="#323640"/>
+    <circle cx="271" cy="144" r="8.5" fill="#323640"/><circle cx="305" cy="144" r="8.5" fill="#323640"/>
+    <circle cx="288" cy="160" r="20" fill="#fffdf9"/>
+    <ellipse cx="279" cy="158" rx="6.5" ry="5.2" transform="rotate(-18 279 158)" fill="#2a2d34" stroke="none"/>
+    <ellipse cx="297" cy="158" rx="6.5" ry="5.2" transform="rotate(18 297 158)" fill="#2a2d34" stroke="none"/>
+    <circle cx="280" cy="157" r="2" fill="#fff" stroke="none"/><circle cx="296" cy="157" r="2" fill="#fff" stroke="none"/>
+    <ellipse cx="288" cy="164" rx="3.4" ry="2.2" fill="#2a2d34" stroke="none"/>
+    <path d="M284 168Q288 172 292 168" fill="none" stroke-width="2.4"/>
+    <ellipse cx="273" cy="165" rx="4" ry="2.2" fill="#ff9e9e" stroke="none" opacity=".8"/>
+    <ellipse cx="303" cy="165" rx="4" ry="2.2" fill="#ff9e9e" stroke="none" opacity=".8"/>
+    <path d="M308 184L328 154" stroke="#3c8a47" stroke-width="3.6"/>
+    <path d="M320 166Q336 160 340 148Q324 152 320 166Z" fill="#6fd16b" stroke="#245c34" stroke-width="2.4"/>
+    <path d="M324 160Q314 148 318 138Q328 148 324 160Z" fill="#8ee07b" stroke="#245c34" stroke-width="2.4"/>
+  </g>
+  <!-- 左前小菊石化石 + 草丛脚印点缀 -->
+  <g transform="translate(86 218)" stroke="#6b441e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle r="15" fill="url(#anShell)"/>
+    <path d="M0-10A10 10 0 1 1-9 4A6 6 0 1 1 3 3A3 3 0 1 1-1-1" fill="none" stroke="#855320" stroke-width="2.6"/>
+  </g>
+  <g fill="#7d4f25" opacity=".72" transform="translate(216 226) rotate(-14)">
+    <ellipse cx="0" cy="4" rx="6.5" ry="7.2"/><ellipse cx="-7.5" cy="-5" rx="2.8" ry="3.8"/><ellipse cx="0" cy="-8" rx="2.8" ry="4"/><ellipse cx="7.5" cy="-5" rx="2.8" ry="3.8"/>
+  </g>
+  <g stroke="#4c8c3f" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M46 212q3-10 6 0M56 214q3-9 6 0M326 214q3-10 6 0M336 212q3-9 6 0"/>
+  </g>
+  ${spark(152,50,1.25)}${spark(42,96,1.05)}${spark(342,102,.9)}
+`)
+const plants=island('pla',['#a8e68c','#3fae6a','#3d7d59','#1c4738'],`
+  <defs>
+    ${grad('plGlass','#eafff6','#9fe2cf')}
+    ${grad('plRoof','#fffdf6','#d7efe5')}
+    ${grad('plSun','#ffe46b','#f5a623')}
+    ${grad('plCap','#ff7761','#d63e38')}
+    ${grad('plStem','#fff7e2','#edd7ae')}
+    ${grad('plLeaf','#86de72','#2f9454')}
+    <clipPath id="plMeadow"><ellipse cx="190" cy="203" rx="164" ry="47"/></clipPath>
+  </defs>
+  <!-- 岛面小径与碎石 -->
+  <g clip-path="url(#plMeadow)">
+    <path d="M188 198Q174 218 148 232Q132 240 116 250" stroke="#e9e2c4" stroke-width="22" fill="none" stroke-linecap="round" opacity=".68"/>
+    <ellipse cx="164" cy="222" rx="11" ry="5" fill="#fff7dd" opacity=".8"/>
+    <ellipse cx="144" cy="234" rx="13" ry="5.5" fill="#fff7dd" opacity=".8"/>
+  </g>
+  <!-- 中央主景：水晶玻璃植物温室穹顶 -->
+  <g stroke="#215442" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M104 202V138C104 72 276 72 276 138V202Q190 220 104 202Z" fill="url(#plGlass)" fill-opacity=".92"/>
+    <g stroke="none">
+      <path d="M138 202Q124 162 152 132Q172 152 162 202Z" fill="#4cb56a" opacity=".78"/>
+      <path d="M174 204Q170 144 192 114Q216 144 208 204Z" fill="#2e9658" opacity=".85"/>
+      <path d="M214 202Q208 158 236 134Q254 160 238 202Z" fill="#5ec472" opacity=".78"/>
+      <circle cx="166" cy="146" r="8" fill="#ffb7cf" opacity=".9"/>
+      <circle cx="218" cy="152" r="7" fill="#ffe173" opacity=".9"/>
+    </g>
+    <path d="M190 78V208M146 92Q136 144 140 206M234 92Q244 144 240 206M104 144H276" fill="none" stroke="#f7fffb" stroke-width="4.2"/>
+    <path d="M190 78V208M146 92Q136 144 140 206M234 92Q244 144 240 206M104 144H276" fill="none" stroke="#2a6852" stroke-width="2.2"/>
+    <path d="M126 118Q144 90 174 86" fill="none" stroke="#ffffff" stroke-width="6" opacity=".85"/>
+    <path d="M180 78Q190 62 200 78Z" fill="url(#plRoof)"/>
+    <circle cx="190" cy="60" r="6" fill="#ffd966"/>
+    <path d="M168 208V166A22 22 0 0 1 212 166V208Q190 214 168 208Z" fill="#fff7e6" stroke="#3c7356" stroke-width="3.6"/>
+    <path d="M190 144V210" stroke="#3c7356" stroke-width="2.8"/>
+    <circle cx="184" cy="182" r="2.2" fill="#d99330" stroke="none"/><circle cx="196" cy="182" r="2.2" fill="#d99330" stroke="none"/>
+  </g>
+  <!-- 左侧：盛开的高大向日葵与叶片 -->
+  <g stroke="#4a3118" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M78 210Q70 166 80 124" fill="none" stroke="#2d8746" stroke-width="7.5"/>
+    <path d="M74 182Q40 176 34 148Q66 150 74 182Z" fill="url(#plLeaf)"/>
+    <path d="M77 166Q108 160 116 136Q86 138 77 166Z" fill="#7be074"/>
+    <path d="M50 156L70 176M102 146L82 162" stroke="#236b3a" stroke-width="2.2"/>
+    ${times(12,i=>`<ellipse transform="translate(80 108) rotate(${i*30})" cy="-25" rx="8.5" ry="17" fill="url(#plSun)"/>`)}
+    <circle cx="80" cy="108" r="18" fill="#6b3f24"/>
+    <circle cx="80" cy="108" r="13" fill="#875231" stroke="none"/>
+    <g fill="#f2c46d" stroke="none"><circle cx="75" cy="103" r="2"/><circle cx="85" cy="103" r="2"/><circle cx="80" cy="108" r="2.2"/><circle cx="74" cy="113" r="2"/><circle cx="86" cy="113" r="2"/></g>
+  </g>
+  <!-- 左前嫩绿小蕨菜卷芽 -->
+  <g stroke="#1d5c37" stroke-width="3.2" stroke-linecap="round" fill="none">
+    <path d="M114 214Q112 192 122 184A8 8 0 1 1 116 196" stroke="#39a359" stroke-width="5"/>
+    <path d="M114 214Q112 192 122 184A8 8 0 1 1 116 196" stroke="#a6f086" stroke-width="2"/>
+  </g>
+  <!-- 右侧：绘本风森林红伞蘑菇家族 -->
+  <g stroke="#592626" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="294" cy="212" rx="44" ry="10" fill="#1b4d33" opacity=".24" stroke="none"/>
+    <path d="M276 210Q270 180 280 164H306Q314 180 308 210Q292 218 276 210Z" fill="url(#plStem)"/>
+    <ellipse cx="293" cy="166" rx="38" ry="11" fill="#f7e2bc" stroke="#8a5e3c" stroke-width="2.6"/>
+    <path d="M250 166Q254 118 293 116Q332 118 336 166Q293 178 250 166Z" fill="url(#plCap)"/>
+    <g fill="#fff8eb" stroke="none">
+      <ellipse cx="274" cy="144" rx="7" ry="6"/><ellipse cx="304" cy="134" rx="8" ry="6.5"/><ellipse cx="322" cy="154" rx="5.5" ry="4.5"/><ellipse cx="292" cy="156" rx="5" ry="4"/>
+    </g>
+    <path d="M266 134Q282 122 300 124" fill="none" stroke="#ffbfb3" stroke-width="4" opacity=".75"/>
+    <path d="M324 214Q322 198 326 190H340Q344 198 340 214Q332 218 324 214Z" fill="#fff2d6"/>
+    <path d="M312 192Q316 170 333 169Q350 170 354 192Q333 198 312 192Z" fill="#f5a242"/>
+    <circle cx="328" cy="180" r="3.6" fill="#fff6e0" stroke="none"/><circle cx="342" cy="184" r="2.8" fill="#fff6e0" stroke="none"/>
+    <path d="M252 216V204H262V216Z" fill="#fff6e3"/>
+    <path d="M244 206Q248 192 257 192Q266 192 270 206Z" fill="#ffd978"/>
+  </g>
+  <!-- 右上方翩翩起舞的彩翼蝴蝶 -->
+  <g transform="translate(278 86) rotate(-14)" stroke="#5c2d4a" stroke-width="2.8" stroke-linejoin="round">
+    <ellipse cx="-12" cy="-7" rx="13" ry="9" fill="#ff94be"/>
+    <ellipse cx="12" cy="-7" rx="13" ry="9" fill="#ff94be"/>
+    <ellipse cx="-9" cy="6" rx="9" ry="7" fill="#ffd86b"/>
+    <ellipse cx="9" cy="6" rx="9" ry="7" fill="#ffd86b"/>
+    <circle cx="-13" cy="-8" r="3.5" fill="#fff4c4" stroke="none"/><circle cx="13" cy="-8" r="3.5" fill="#fff4c4" stroke="none"/>
+    <ellipse cx="0" cy="0" rx="3" ry="10" fill="#4f2940"/>
+    <path d="M-2-10Q-8-18-12-16M2-10Q8-18 12-16" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  ${flower(136,216,.58)}${flower(226,220,.56)}
+  <g stroke="#287a44" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M44 214q3-10 6 0M54 216q3-9 6 0M210 226q3-9 6 0"/>
+  </g>
+  ${spark(144,46,1.25)}${spark(46,90,1.05)}${spark(342,96,.95)}
+`)
+const ocean=`<svg viewBox="0 0 380 322" aria-hidden="true">
+  <defs>
+    <linearGradient id="ocsoil" x2="0" y2="1"><stop stop-color="#1b6b84"/><stop offset="1" stop-color="#103a59"/></linearGradient>
+    <linearGradient id="ocgrass" x2="0" y2="1"><stop stop-color="#7fe6e8"/><stop offset="1" stop-color="#20a4b4"/></linearGradient>
+  </defs>
+  <ellipse cx="187" cy="297" rx="102" ry="9" fill="#102444" opacity=".23"/>
+  <path d="M23 202Q40 268 98 268L134 293L174 284L207 304L264 277L305 268Q346 255 357 202" fill="url(#ocsoil)"/>
+  <path d="M58 236L134 293L113 249L193 248L207 304L238 252L285 241L264 277L322 246" fill="#132449" opacity=".24"/>
+  <ellipse cx="190" cy="209" rx="168" ry="52" fill="url(#ocgrass)"/>
+  <ellipse cx="190" cy="200" rx="166" ry="48" fill="#7fe6e8"/>
+  <ellipse cx="186" cy="205" rx="123" ry="27" fill="#20a4b4" opacity=".45"/>
+  
+  <defs>
+    <linearGradient id="oc_water" x2="0" y2="1"><stop stop-color="#8ff7ff"/><stop offset="1" stop-color="#259fd1"/></linearGradient>
+    <linearGradient id="oc_sub" x2="0" y2="1"><stop stop-color="#ffe77a"/><stop offset="1" stop-color="#ff9e3b"/></linearGradient>
+    <linearGradient id="oc_whale" x2="0" y2="1"><stop stop-color="#5ed2ff"/><stop offset="1" stop-color="#1e79c4"/></linearGradient>
+    <linearGradient id="oc_glass" x2="0" y2="1"><stop stop-color="#e4ffff"/><stop offset="1" stop-color="#7ee3ff"/></linearGradient>
+  </defs>
+  <!-- Water pool & gentle waves on island top -->
+  <ellipse cx="190" cy="201" rx="134" ry="33" fill="url(#oc_water)" opacity=".92"/>
+  <path d="M84 205Q112 195 140 205T196 205T252 205T296 203" fill="none" stroke="#e4ffff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <!-- Coral reef left & right -->
+  <g stroke="#114d63" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M62 204Q48 174 58 156Q67 166 71 182Q77 158 90 154Q96 172 86 196Z" fill="#ff8d7a"/>
+    <path d="M294 206Q288 174 302 154Q312 168 308 186Q321 164 333 172Q331 192 315 207Z" fill="#ff789c"/>
+    <path d="M104 214Q98 188 110 176Q118 190 116 212Z" fill="#ffd166"/>
+  </g>
+  <!-- Cute breaching baby whale (left-center) -->
+  <g transform="translate(126 132)" stroke="#124a6e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-44 48C-54 8-22-32 22-24C56-18 68 18 46 46C28 66-20 68-44 48Z" fill="url(#oc_whale)"/>
+    <!-- Whale belly -->
+    <path d="M-24 54C-10 38 22 36 42 48C22 65-10 66-24 54Z" fill="#dff8ff" stroke="none"/>
+    <!-- Tail fin -->
+    <path d="M-44 38C-68 34-80 14-66 4C-56 12-48 22-40 24C-56 6-48-10-34-4C-34 10-34 22-36 32Z" fill="#3298db"/>
+    <!-- Side flipper -->
+    <path d="M6 34C18 46 34 48 36 38C28 32 18 28 6 34Z" fill="#2c8fd4"/>
+    <!-- Cute eye & blush & smile -->
+    <circle cx="24" cy="6" r="5.5" fill="#103654" stroke="none"/>
+    <circle cx="26" cy="4" r="2" fill="#fff" stroke="none"/>
+    <ellipse cx="14" cy="17" rx="7" ry="4" fill="#ff9ea8" stroke="none" opacity=".85"/>
+    <path d="M24 19Q34 25 44 18" fill="none" stroke="#124a6e" stroke-width="3.5"/>
+    <!-- Water spout -->
+    <path d="M8-26Q4-48-10-50M12-26Q18-48 32-50" fill="none" stroke="#b9fbff" stroke-width="5"/>
+  </g>
+  <!-- Cute yellow research submarine (right-center) -->
+  <g transform="translate(244 148)" stroke="#3e3952" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Conning tower + periscope -->
+    <path d="M-12-32V-52H8" fill="none" stroke="#4c5c75" stroke-width="6"/>
+    <circle cx="10" cy="-52" r="5" fill="#7ff6ff"/>
+    <rect x="-24" y="-34" width="38" height="22" rx="9" fill="#ffbe4f"/>
+    <!-- Propeller -->
+    <path d="M46 0H60" stroke="#4c5c75" stroke-width="6"/>
+    <ellipse cx="62" cy="-10" rx="5" ry="10" fill="#ff7860"/>
+    <ellipse cx="62" cy="10" rx="5" ry="10" fill="#ff7860"/>
+    <!-- Main hull -->
+    <rect x="-54" y="-18" width="102" height="50" rx="25" fill="url(#oc_sub)"/>
+    <path d="M-40 16H36" stroke="#e67e22" stroke-width="5" opacity=".55"/>
+    <!-- Big porthole -->
+    <circle cx="-16" cy="5" r="15" fill="url(#oc_glass)"/>
+    <path d="M-24 0Q-19-7-11-7" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="16" cy="5" r="10" fill="url(#oc_glass)"/>
+    <!-- Headlight glow -->
+    <path d="M-54 6L-82-8V22Z" fill="#fff7a8" opacity=".42" stroke="none"/>
+  </g>
+  <!-- Bubbles & sparks -->
+  <g fill="#d4fcff" stroke="#52c8e8" stroke-width="2">
+    <circle cx="192" cy="96" r="7"/><circle cx="204" cy="78" r="4.5"/><circle cx="72" cy="112" r="5"/>
+  </g>
+  <path transform="translate(56 78) scale(1.0)" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#fff8cd"/><path transform="translate(326 84) scale(1.15)" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#fff8cd"/><path transform="translate(208 46) scale(0.85)" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#fff8cd"/>
+
+</svg>`
+const machine=`<svg viewBox="0 0 380 322" aria-hidden="true">
+  <defs>
+    <linearGradient id="mcsoil" x2="0" y2="1"><stop stop-color="#9b4836"/><stop offset="1" stop-color="#4b2b3d"/></linearGradient>
+    <linearGradient id="mcgrass" x2="0" y2="1"><stop stop-color="#ffb47d"/><stop offset="1" stop-color="#e87843"/></linearGradient>
+  </defs>
+  <ellipse cx="187" cy="297" rx="102" ry="9" fill="#102444" opacity=".23"/>
+  <path d="M23 202Q40 268 98 268L134 293L174 284L207 304L264 277L305 268Q346 255 357 202" fill="url(#mcsoil)"/>
+  <path d="M58 236L134 293L113 249L193 248L207 304L238 252L285 241L264 277L322 246" fill="#132449" opacity=".24"/>
+  <ellipse cx="190" cy="209" rx="168" ry="52" fill="url(#mcgrass)"/>
+  <ellipse cx="190" cy="200" rx="166" ry="48" fill="#ffb47d"/>
+  <ellipse cx="186" cy="205" rx="123" ry="27" fill="#e87843" opacity=".45"/>
+  
+  <defs>
+    <linearGradient id="mc_gear1" x2="0" y2="1"><stop stop-color="#ffe67a"/><stop offset="1" stop-color="#f59d31"/></linearGradient>
+    <linearGradient id="mc_gear2" x2="0" y2="1"><stop stop-color="#8fd3ff"/><stop offset="1" stop-color="#3b82c4"/></linearGradient>
+    <linearGradient id="mc_gear3" x2="0" y2="1"><stop stop-color="#9ef0d2"/><stop offset="1" stop-color="#34a88e"/></linearGradient>
+    <linearGradient id="mc_crane" x2="0" y2="1"><stop stop-color="#ffca4b"/><stop offset="1" stop-color="#e88424"/></linearGradient>
+  </defs>
+  <!-- Workshop platform pad -->
+  <ellipse cx="190" cy="202" rx="128" ry="30" fill="#e87a42" opacity=".32"/>
+  <path d="M74 208H306L290 225H90Z" fill="#3a5d82" stroke="#1f3854" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Mini truss bridge / crane tower on right -->
+  <g stroke="#2c3e59" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M266 208V82H292V208Z" fill="url(#mc_crane)"/>
+    <path d="M266 112L292 138M292 112L266 138M266 154L292 180M292 154L266 180" fill="none" stroke="#8a4414" stroke-width="3.5"/>
+    <!-- Crane boom -->
+    <path d="M236 86H340L328 66H246Z" fill="#ffd966"/>
+    <!-- Counterweight -->
+    <rect x="228" y="72" width="22" height="18" rx="4" fill="#5e7694"/>
+    <!-- Cable & hook -->
+    <path d="M324 86V138" fill="none" stroke="#2c3e59" stroke-width="4"/>
+    <circle cx="324" cy="142" r="7" fill="#ff7d5c"/>
+    <path d="M324 149Q324 162 314 160Q308 158 312 152" fill="none" stroke="#2c3e59" stroke-width="4.5"/>
+  </g>
+  <!-- Three meshing gears (left-center) -->
+  <g stroke="#2a3954" stroke-width="4" stroke-linejoin="round">
+    <path d="M174.0 134.0L173.6 139.8L184.8 145.4L181.4 155.8L169.1 153.8L166.0 158.7L162.3 163.1L168.0 174.3L159.2 180.7L150.4 171.8L145.0 173.9L139.4 175.4L137.4 187.7L126.6 187.7L124.6 175.4L119.0 173.9L113.6 171.8L104.8 180.7L96.0 174.3L101.7 163.1L98.0 158.7L94.9 153.8L82.6 155.8L79.2 145.4L90.4 139.8L90.0 134.0L90.4 128.2L79.2 122.6L82.6 112.2L94.9 114.2L98.0 109.3L101.7 104.9L96.0 93.7L104.8 87.3L113.6 96.2L119.0 94.1L124.6 92.6L126.6 80.3L137.4 80.3L139.4 92.6L145.0 94.1L150.4 96.2L159.2 87.3L168.0 93.7L162.3 104.9L166.0 109.3L169.1 114.2L181.4 112.2L184.8 122.6L173.6 128.2Z" fill="url(#mc_gear1)"/>
+    <circle cx="132" cy="134" r="19" fill="#fff7dc"/>
+    <circle cx="132" cy="134" r="8" fill="#4f6787"/>
+    <path d="M245.0 162.0L244.6 167.0L252.7 172.0L249.0 180.8L239.7 178.7L236.5 182.5L232.7 185.7L234.8 195.0L226.0 198.7L221.0 190.6L216.0 191.0L211.0 190.6L206.0 198.7L197.2 195.0L199.3 185.7L195.5 182.5L192.3 178.7L183.0 180.8L179.3 172.0L187.4 167.0L187.0 162.0L187.4 157.0L179.3 152.0L183.0 143.2L192.3 145.3L195.5 141.5L199.3 138.3L197.2 129.0L206.0 125.3L211.0 133.4L216.0 133.0L221.0 133.4L226.0 125.3L234.8 129.0L232.7 138.3L236.5 141.5L239.7 145.3L249.0 143.2L252.7 152.0L244.6 157.0Z" fill="url(#mc_gear2)"/>
+    <circle cx="216" cy="162" r="13" fill="#ebf7ff"/>
+    <circle cx="216" cy="162" r="5.5" fill="#2a4c73"/>
+    <path d="M227.0 94.0L226.6 98.1L232.7 102.4L229.2 109.6L222.1 107.5L219.1 110.4L215.6 112.7L216.1 120.1L208.3 121.9L205.4 115.0L201.3 114.5L197.4 113.2L191.9 118.2L185.6 113.2L189.2 106.6L187.1 103.1L185.7 99.2L178.3 98.0L178.3 90.0L185.7 88.8L187.1 84.9L189.2 81.4L185.6 74.8L191.9 69.8L197.4 74.8L201.3 73.5L205.4 73.0L208.3 66.1L216.1 67.9L215.6 75.3L219.1 77.6L222.1 80.5L229.2 78.4L232.7 85.6L226.6 89.9Z" fill="url(#mc_gear3)"/>
+    <circle cx="206" cy="94" r="9.5" fill="#eafff7"/>
+    <circle cx="206" cy="94" r="4" fill="#1e6b5c"/>
+  </g>
+  <!-- Cute lever seesaw in foreground -->
+  <g stroke="#2a3954" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M118 214L134 188L150 214Z" fill="#ff7e5f"/>
+    <path d="M68 198L192 178" stroke="#ffe8a3" stroke-width="9"/>
+    <path d="M68 198L192 178" stroke="#2a3954" stroke-width="3.5"/>
+    <rect x="62" y="176" width="24" height="22" rx="5" fill="#7ec8ff"/>
+    <circle cx="182" cy="165" r="13" fill="#ff9e64"/>
+  </g>
+  <path transform="translate(58 92) scale(1.1)" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#fff8cd"/><path transform="translate(336 48) scale(1.15)" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#fff8cd"/><path transform="translate(156 56) scale(0.85)" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#fff8cd"/>
+
+</svg>`
+export const art=[animals,plants,lab,circuit,cosmos,physics,earth,body,ocean,machine]

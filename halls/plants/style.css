@@ -1,0 +1,332 @@
+/* 植物馆 · 温暖绘本标本笔记风格 */
+:root{
+  --bg:#f7f6ee;
+  --card:#fffdf7;
+  --line:#dcd9c8;
+  --ink:#1d2b24;
+  --muted:#4f6359;
+  --faint:#7d8e84;
+  --green:#1e6b4b;
+  --green-dark:#144a34;
+  --green-soft:#e8f3ec;
+  --gold:#c88a1e;
+  --gold-soft:#fdf4e1;
+  --coral:#c4513b;
+  --coral-soft:#fdeee9;
+  --shadow:0 4px 18px rgba(29,43,36,.06);
+  --radius:16px;
+  --serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit}
+img{max-width:100%;display:block}
+body{min-height:100vh;min-height:100dvh;padding-bottom:72px}
+
+.app{max-width:1180px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-direction:column;gap:14px}
+
+/* Header & Tabs */
+.header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:4px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{margin:0;font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:.03em;color:var(--green-dark);line-height:1.15}
+.brand-sub{margin:2px 0 0;font-size:12px;color:var(--muted)}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:rgba(255,253,247,.88);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow)}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:40px;transition:background .16s,color .16s,transform .12s}
+.tab[aria-selected="true"]{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(30,107,75,.24)}
+.tab:hover:not([aria-selected="true"]){background:var(--green-soft);color:var(--green-dark)}
+
+.panel{display:none;flex-direction:column;gap:14px}
+.panel.active{display:flex}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.section-title{margin:0 0 4px;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--green-dark)}
+.section-sub{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.55}
+
+/* Mode switch & Scene pills */
+.catalog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mode-switch{display:inline-flex;gap:4px;background:#eceae0;border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.mode-switch button{border:0;background:transparent;padding:8px 15px;border-radius:999px;cursor:pointer;color:var(--muted);font-size:14px;font-weight:600;min-height:38px;transition:all .15s}
+.mode-switch button.on{background:#fff;color:var(--green-dark);box-shadow:0 2px 8px rgba(29,43,36,.08)}
+
+.scene-pills{display:flex;gap:6px;flex-wrap:wrap}
+.scene-pill{border:1px solid var(--line);background:#fffdf7;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;min-height:36px;transition:all .15s}
+.scene-pill.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.scene-pill:hover:not(.on){background:var(--gold-soft);color:#8d5d0a;border-color:#e5c88c}
+
+/* Tab 1: Plant Catalog */
+.plant-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.search-wrap{position:relative;flex:1;min-width:260px;max-width:480px}
+.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+#plant-search{width:100%;padding:10px 14px 10px 38px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;outline:none;transition:border-color .15s}
+#plant-search:focus{border-color:var(--green)}
+#plant-count{font-size:13px;color:var(--muted);font-weight:600}
+
+.plant-layout{display:grid;grid-template-columns:255px 1fr;gap:14px;align-items:start}
+.plant-layout.searching{grid-template-columns:1fr}
+.fam-list{padding:10px;display:flex;flex-direction:column;gap:6px;max-height:700px;overflow:auto}
+.fam-btn{appearance:none;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:all .14s;min-height:48px}
+.fam-btn .cn{font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px}
+.fam-btn .ln{font-size:11px;color:var(--faint);font-style:italic}
+.fam-btn .fam-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--gold-soft);color:#93610c}
+.fam-btn:hover{background:var(--green-soft)}
+.fam-btn.on{background:var(--green);border-color:var(--green);color:#fff}
+.fam-btn.on .cn,.fam-btn.on .ln{color:#fff}
+.fam-btn.on .fam-tag{background:rgba(255,255,255,.22);color:#fff}
+
+.fam-detail{padding:20px;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.plant-layout.searching .fam-detail{grid-template-columns:1fr}
+.fam-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.fam-head h3{margin:0;font-family:var(--serif);font-size:24px;color:var(--green-dark)}
+.fam-head .ln{font-size:13px;color:var(--faint);font-style:italic}
+.fungi-banner{background:var(--gold-soft);border:1px solid #e7ca8d;color:#7a4e05;border-radius:12px;padding:10px 13px;font-size:13px;font-weight:600;margin-bottom:12px;line-height:1.5}
+.jump-plants{border:1px solid #b5d5c3;background:var(--green-soft);color:var(--green-dark);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:12px}
+.jump-plants:hover{background:#d7ebdf}
+.flower-svg{width:100%;max-height:185px;border-radius:12px;background:#faf8f0;border:1px solid #ece7d7;padding:8px;margin-bottom:12px}
+.steps{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.step{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55}
+.step .n{width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:2px}
+.relatives{background:#f5f3e8;border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gallery h4{margin:0 0 6px;font-size:14px;color:var(--green-dark)}
+.photo{appearance:none;border:0;padding:0;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#ece8dc;cursor:pointer;display:block}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .2s}
+.photo:hover img{transform:scale(1.03)}
+.photo-cap{font-size:11px;color:var(--faint);margin-top:4px;line-height:1.35}
+
+.plant-index{grid-column:1 / -1;border-top:1px dashed var(--line);padding-top:16px;margin-top:4px}
+.plant-index header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.plant-index header h3{margin:0;font-size:17px;color:var(--green-dark)}
+#listen-plants{border:0;background:var(--green);color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer}
+.plant-entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px}
+.plant-entry{border:1px solid #e6e2d3;background:#fff;border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.plant-entry.speaking{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,138,30,.18)}
+.plant-name{display:flex;align-items:center;gap:8px}
+.plant-thumb{position:relative;width:50px;height:50px;border-radius:10px;overflow:hidden;border:0;padding:0;cursor:pointer;flex:none;background:#ece8dc}
+.plant-thumb img{width:100%;height:100%;object-fit:cover}
+.plant-thumb .expand{position:absolute;right:2px;bottom:2px;background:rgba(20,74,52,.72);color:#fff;border-radius:6px;width:20px;height:20px;display:grid;place-items:center}
+.plant-svg-thumb{width:50px;height:50px;border-radius:10px;background:#f4f2e6;display:grid;place-items:center;flex:none;overflow:hidden}
+.plant-name h4{margin:0;font-size:15px;color:var(--ink)}
+.plant-name small{font-size:11px;color:var(--faint);margin-right:auto}
+.listen-part{appearance:none;border:0;background:var(--green-soft);color:var(--green-dark);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}
+.listen-part:hover{background:#d1e9da}
+.plant-entry p{margin:0;font-size:13px;color:var(--muted);line-height:1.55;cursor:pointer}
+.back-family{margin-top:12px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
+
+/* Tab 1 Mode 2: Kinship Comparison */
+.kinship-card{padding:20px;display:flex;flex-direction:column;gap:14px}
+.kinship-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.pair-shortcuts{display:flex;gap:6px;flex-wrap:wrap}
+.pair-shortcuts button{border:1px solid #c7dccf;background:var(--green-soft);color:var(--green-dark);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+.pair-shortcuts button:hover{background:var(--green);color:#fff}
+.select-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.select-row label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.select-row select{padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:600}
+.kinship-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kinship-box{border:1px solid #e5e1d2;background:#fff;border-radius:14px;padding:12px;display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
+.kinship-box .photo{aspect-ratio:1/1}
+.kinship-box h3{margin:0 0 2px;font-size:18px;color:var(--green-dark)}
+.kinship-box .sc{font-size:12px;color:var(--faint);font-style:italic;margin-bottom:6px}
+.kinship-box p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.kinship-blurb{background:var(--gold-soft);border:1px solid #e6cb8e;color:#6c4607;border-radius:12px;padding:12px 15px;font-size:14px;line-height:1.6;margin-top:10px;font-weight:500}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.ladder-row{display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;font-size:14px;border:1px solid transparent}
+.ladder-row.same{background:var(--green-soft);border-color:#c6dfd0}
+.ladder-row.diff{background:#faf6ee;border-color:#ead9b8}
+.ladder-row .rk{font-weight:800;color:var(--green-dark);text-align:center}
+.ladder-row .val{font-weight:600}
+.guide-note{font-size:12.5px;color:var(--faint);margin:8px 0 0}
+
+/* Tab 2: Plant Lab (preserved plant-lab.js + new Seed Diary & Flower Theater) */
+.p1-card{padding:20px 22px;display:flex;flex-direction:column;gap:15px}
+.p1-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.p1-btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;transition:all .15s}
+.p1-btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.p1-btn.primary:hover{background:var(--green-dark)}
+.p1-btn.ghost:hover{background:var(--green-soft);border-color:#a5c7b7;color:var(--green-dark)}
+.p1-speak-btn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:8px 15px;background:var(--green-soft);color:var(--green-dark);font-size:13.5px;font-weight:700;cursor:pointer;min-height:38px;transition:background .15s}
+.p1-speak-btn:hover{background:#d1e9da}
+.p1-speak-btn.playing{background:var(--green);color:#fff}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.p1-pill{appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:38px}
+.p1-pill.on{background:var(--green);border-color:var(--green);color:#fff}
+
+.photo-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
+.photo-stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#edf5f0}
+.photo-stage canvas{width:100%;height:auto;display:block}
+.photo-controls{display:flex;flex-direction:column;gap:12px}
+.slider-box{background:#faf8f0;border:1px solid #e6e2d3;border-radius:12px;padding:10px 12px}
+.sl-head{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.slider-box input[type="range"]{width:100%;accent-color:var(--green);cursor:pointer}
+.photo-meter{display:flex;flex-direction:column;gap:8px}
+.pm-row{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.pm-bar{height:10px;border-radius:999px;background:#e4e9e5;overflow:hidden}
+.pm-bar span{display:block;height:100%;background:var(--green);transition:width .2s}
+.pm-bar.glu span{background:var(--gold)}
+.photo-formula{background:var(--green-soft);color:var(--green-dark);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:700;text-align:center}
+.photo-status{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13.5px;color:var(--muted);line-height:1.5}
+
+.seed-bar{display:flex;flex-direction:column;gap:12px;padding:16px 18px 18px;border-top:1px solid #d7e5dc;background:#f4f8f5}
+.seed-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.seed-stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#edf5f0}
+.seed-stage canvas{width:100%;height:auto;display:block}
+.seed-desc{margin:0;width:100%;box-sizing:border-box;background:#faf8f0;border:1px solid #e6e2d3;border-radius:12px;padding:12px 16px;font-size:14px;color:var(--ink);line-height:1.65}
+
+/* NEW: Seed Growth Diary */
+.diary-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start}
+.diary-stage-wrap{position:relative;border-radius:16px;overflow:hidden;border:1.5px solid #d5d0be;background:#dbead9;aspect-ratio:16/9}
+.diary-stage-wrap canvas{width:100%;height:100%;display:block}
+.stage-pills{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.stage-pill{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:11px;padding:8px 6px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;min-height:42px;transition:all .15s}
+.stage-pill.on{background:var(--green);border-color:var(--green);color:#fff}
+.diary-tip{border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;border:1px solid #c9dfd1;background:var(--green-soft);color:var(--green-dark)}
+.diary-tip.warn{background:var(--coral-soft);border-color:#e8bfb5;color:#8e2f1e}
+
+/* NEW: Flower Anatomy & Pollination Theater */
+.flower-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start}
+.flower-stage{position:relative;border-radius:16px;overflow:hidden;border:1.5px solid #d5d0be;background:#f5f0e2;aspect-ratio:16/9}
+.flower-stage img.flower-bg{width:100%;height:100%;object-fit:cover;display:block}
+.flower-stage canvas.flower-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hotspot{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;background:rgba(30,107,75,.92);color:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);white-space:nowrap;transition:transform .15s,background .15s;z-index:3}
+.hotspot:hover,.hotspot.on{background:var(--gold);transform:translate(-50%,-50%) scale(1.08)}
+.flower-info-card{background:#faf8f0;border:1px solid #e4dfc9;border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:10px}
+.flower-info-card h3{margin:0;font-family:var(--serif);font-size:20px;color:var(--green-dark)}
+.flower-info-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.bee-status{background:var(--gold-soft);border:1px solid #e7ca8d;color:#7a4e05;border-radius:11px;padding:10px 12px;font-size:13.5px;font-weight:600;line-height:1.5}
+
+/* Tab 3: Wonders Garden */
+.wonders-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wonder-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.wonder-card .art-box{aspect-ratio:1/1;overflow:hidden;background:#f2efe2}
+.wonder-card .art-box img{width:100%;height:100%;object-fit:cover}
+.wonder-card .w-body{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.wonder-card h3{margin:0;font-family:var(--serif);font-size:19px;color:var(--green-dark)}
+.wonder-card .w-tag{display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--gold-soft);color:#8d5a08}
+.wonder-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+
+.interactive-lab-box{margin-top:14px;background:var(--card);border:1.5px solid #c9dfd1;border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.venus-stage,.mimosa-stage{background:#f7f5ea;border:1px solid #e4dfc9;border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.venus-status{font-size:14px;font-weight:700;color:var(--green-dark);text-align:center;min-height:22px}
+.venus-meter{width:100%;height:8px;border-radius:999px;background:#e5e2d5;overflow:hidden}
+.venus-meter span{display:block;height:100%;background:var(--coral);width:0%;transition:width .1s linear}
+
+.fungi-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fungi-story-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.fungi-story-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.fungi-story-body{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.fungi-story-body h3{margin:0;font-family:var(--serif);font-size:20px;color:var(--green-dark)}
+.fungi-story-body p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.safety-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.safety-pill{background:var(--coral-soft);border:1px solid #e9c2b8;border-radius:13px;padding:12px 14px;color:#822919;font-size:13.5px;line-height:1.5}
+.safety-pill strong{display:block;font-size:15px;margin-bottom:3px}
+
+/* Tab 4: Table Plant Parts Game */
+.table-layout{display:grid;grid-template-columns:390px 1fr;gap:18px;align-items:start}
+.anatomy-card{padding:14px;display:flex;flex-direction:column;gap:10px}
+.anatomy-stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid #e2decb;background:#f7f6ee;aspect-ratio:3/4}
+.anatomy-stage img{width:100%;height:100%;object-fit:cover}
+.part-btn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.part-choice{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 6px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;transition:all .14s}
+.part-choice:hover{background:var(--green-soft);border-color:var(--green);color:var(--green-dark)}
+.part-choice.pulse{background:var(--gold);border-color:var(--gold);color:#fff}
+
+.foods-card{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.foods-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress-chip{background:var(--green);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.foods-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.food-tile{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-height:86px;transition:all .15s;text-align:center}
+.food-tile .f-name{font-size:14.5px;font-weight:700;color:var(--ink)}
+.food-tile .f-tag{font-size:11px;font-weight:700;color:var(--faint)}
+.food-tile.selected{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 3px rgba(200,138,30,.2)}
+.food-tile.solved{border-color:#93c4a9;background:var(--green-soft)}
+.food-tile.solved .f-tag{color:var(--green-dark)}
+.reveal-box{background:#faf8f0;border:1.5px solid #dfd8be;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.6;color:var(--ink);min-height:84px}
+.reveal-box.ok{background:var(--green-soft);border-color:#9bc9af;color:var(--green-dark)}
+.reveal-box.oops{background:var(--coral-soft);border-color:#e6bdb3;color:#8a2c1b}
+
+/* Tab 5: Quiz */
+.quiz-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start}
+.quiz-main,.quiz-side{padding:20px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+.filters button.on{background:var(--green);border-color:var(--green);color:#fff}
+.quiz-q{font-family:var(--serif);font-size:21px;font-weight:700;margin:0 0 12px;color:var(--green-dark);line-height:1.4}
+.quiz-pic{width:100%;max-height:220px;object-fit:cover;border-radius:13px;margin-bottom:14px;border:1px solid var(--line)}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-opt{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:13px;padding:12px 14px;text-align:left;font-size:14.5px;font-weight:600;cursor:pointer;min-height:50px;transition:all .15s}
+.quiz-opt:hover:not(:disabled){border-color:var(--green);background:var(--green-soft)}
+.quiz-opt.right{background:var(--green-soft);border-color:var(--green);color:var(--green-dark)}
+.quiz-opt.wrong{background:var(--coral-soft);border-color:var(--coral);color:#8a2c1b}
+.quiz-why{margin-top:14px;background:#faf8f0;border:1px solid #e2dcbe;border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.6}
+.quiz-next{margin-top:12px;border:0;background:var(--green);color:#fff;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:700;cursor:pointer}
+.score-box{background:var(--green-soft);border-radius:14px;padding:16px;text-align:center;margin-bottom:14px}
+.score-box .num{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--green-dark);line-height:1.1}
+.score-box .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.badge{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#eceae0;color:var(--faint)}
+.badge.got{background:var(--gold-soft);color:#855406;border:1px solid #e4c481}
+.quiz-side #progress{font-size:13px;color:var(--muted);margin-bottom:12px}
+.quiz-side button{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px}
+.quiz-side button:hover{background:var(--green-soft);color:var(--green-dark)}
+
+/* Reader bar & Toast & Dialog */
+.reader{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,74,52,.95);color:#fff;border-radius:999px;padding:6px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(15,45,32,.28);z-index:40;max-width:calc(100vw - 24px);backdrop-filter:blur(8px)}
+.reader button{appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.reader button:hover{background:rgba(255,255,255,.26)}
+.reader button[aria-pressed="true"]{background:var(--gold);color:#fff}
+.reader svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+#read-message{font-size:12.5px;color:#d6ebe0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+
+.audio-toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#2a3730;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:90}
+
+dialog#viewer{border:0;border-radius:16px;padding:14px;max-width:min(860px,92vw);background:#fffdf7;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#viewer::backdrop{background:rgba(15,28,22,.62)}
+dialog#viewer img{max-height:70vh;width:auto;margin:0 auto;border-radius:10px}
+dialog#viewer p{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+.zoom-close{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(29,43,36,.8);color:#fff;font-size:20px;cursor:pointer}
+
+.footer-note{font-size:12px;color:var(--faint);text-align:center;margin:4px 0 0}
+
+@media (max-width: 960px){
+  .plant-layout,.fam-detail,.diary-layout,.flower-layout,.photo-layout,.interactive-lab-box,.table-layout,.quiz-layout,.fungi-hero-grid,.kinship-grid{grid-template-columns:1fr}
+  .wonders-grid{grid-template-columns:1fr 1fr}
+  .foods-grid{grid-template-columns:repeat(3,1fr)}
+  .safety-rules{grid-template-columns:1fr}
+}
+@media (max-width: 600px){
+  .wonders-grid,.quiz-opts,.select-row{grid-template-columns:1fr}
+  .stage-pills{grid-template-columns:repeat(3,1fr)}
+}
+
+/* compare-photo-uniform-fix */
+.kinship-card .pair-shortcuts{margin-bottom:6px;gap:8px}
+.kinship-box .photo{position:relative;overflow:hidden;border-radius:12px;width:110px;height:110px;aspect-ratio:1/1;padding:0;border:0}
+.kinship-box .photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Unified storybook botanical illustrations */
+.flower-plate{margin:0 0 12px;border-radius:14px;overflow:hidden;background:#faf6ec;border:1px solid #e6dec8;box-shadow:0 4px 12px rgba(45,62,48,.07)}
+.flower-plate img{display:block;width:100%;height:168px;object-fit:cover}
+.flower-plate figcaption{padding:7px 12px;font-size:12px;font-weight:700;color:#305843;text-align:center;background:#faf6ec;border-top:1px solid #efe7d4}
+
+.venus-art-box{position:relative;width:270px;height:192px;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid #e2d9c2;background:#f8f3e4;box-shadow:0 4px 14px rgba(48,65,48,.08);user-select:none;-webkit-tap-highlight-color:transparent}
+.venus-art-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .14s cubic-bezier(.2,1.2,.4,1),transform .16s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
+.venus-art-box img.venus-closed-img{opacity:0;transform:scale(.97)}
+.venus-art-box.is-closed img.venus-open-img{opacity:0;transform:scale(1.03)}
+.venus-art-box.is-closed img.venus-closed-img{opacity:1;transform:scale(1)}
+.venus-art-box.is-alert{box-shadow:0 0 0 3px rgba(217,95,102,.38),0 4px 14px rgba(48,65,48,.1)}
+.venus-fly-overlay{position:absolute;left:50%;top:44%;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none;opacity:0;transition:opacity .18s ease,transform .22s ease}
+.venus-art-box.is-alert .venus-fly-overlay{opacity:1;animation:venusFlyHover 1.2s ease-in-out infinite}
+.venus-art-box.is-closed .venus-fly-overlay{opacity:0;transform:scale(.5)}
+.venus-rain-drop{position:absolute;left:50%;top:12px;width:14px;height:20px;margin-left:-7px;pointer-events:none;opacity:0}
+.venus-rain-drop.fall{animation:venusRainFall .55s ease-in forwards}
+@keyframes venusFlyHover{0%,100%{transform:translate(-10px,-6px) rotate(-8deg)}50%{transform:translate(10px,4px) rotate(10deg)}}
+@keyframes venusRainFall{0%{opacity:0;transform:translateY(0) scale(.8)}20%{opacity:1}85%{opacity:1;transform:translateY(82px) scale(1)}100%{opacity:0;transform:translateY(96px) scale(1.25)}}
+
+.mimosa-art-wrap{position:relative;width:308px;height:162px;border-radius:14px;overflow:hidden;border:1px solid #e2d9c2;background:#f7f1de;box-shadow:0 4px 14px rgba(48,65,48,.08)}
+.mimosa-art-wrap svg{display:block;width:100%;height:100%}
+
+/* 底部朗读条：留白不小于朗读条高度 + 间距，滑到底部时所有内容与按钮完整可见、可点 */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:88px}

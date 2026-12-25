@@ -417,7 +417,7 @@ function spawn(type, x, y, opts) {
   const part = {
     id: 'p' + (++seq),
     type: type,
-    x: snap(clamp(x, 6, boardRect().width - sizeOf({ type: type }).w - 6)),
+    x: snap(clamp(x, MIN_PART_X, boardRect().width - sizeOf({ type: type }).w - 6)),
     y: snap(clamp(y, 6, boardRect().height - sizeOf({ type: type }).h - 6)),
     // 电键默认是断开的（没人按），其余元件默认闭合
     closed: (o.closed === undefined) ? (type !== 'key') : !!o.closed,

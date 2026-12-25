@@ -1338,3 +1338,7 @@
     .board-tools {bottom:4px;padding:2px}
     .tool-btn {height:36px}
   }
+
+
+  /* v5 绘本引导图 */
+  img.intro-art { border-radius:18px; object-fit:cover; }

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>海洋馆 · 好奇星球</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="hall">
+  <header class="topbar">
+    <nav class="tabs" role="tablist" aria-label="海洋馆展区">
+      <button type="button" class="tab" role="tab" data-tab="dive" aria-selected="true"><span class="ico-slot" data-ico="dive"></span>深潜探秘</button>
+      <button type="button" class="tab" role="tab" data-tab="tide" aria-selected="false"><span class="ico-slot" data-ico="tide"></span>潮汐与洋流</button>
+      <button type="button" class="tab" role="tab" data-tab="reef" aria-selected="false"><span class="ico-slot" data-ico="reef"></span>珊瑚礁家园</button>
+      <button type="button" class="tab" role="tab" data-tab="quiz" aria-selected="false"><span class="ico-slot" data-ico="quiz"></span>海洋小博士</button>
+    </nav>
+    <button type="button" id="read-toggle" class="read-btn" aria-label="听本页讲解"><span class="ico-slot" data-ico="volume"></span><span class="read-label">听讲解</span></button>
+  </header>
+
+  <main class="panels">
+    <!-- ================= Tab 1: 深潜探秘 ================= -->
+    <section class="panel active" data-panel="dive">
+      <div class="zone-pills" id="zone-pills" aria-label="深海五层快速切换"></div>
+      <div class="dive-grid">
+        <div class="card dive-stage-card">
+          <div class="dive-hud">
+            <div class="hud-chip"><span>当前深度</span><strong id="hud-depth">0 米</strong></div>
+            <div class="hud-chip"><span>海水压力</span><strong id="hud-pressure">1.0 个大气压</strong></div>
+            <div class="hud-chip"><span>海水温度</span><strong id="hud-temp">15°C – 28°C</strong></div>
+            <div class="hud-chip"><span>当前层区</span><strong id="hud-zone">阳光带</strong></div>
+          </div>
+
+          <div class="dive-scene" id="dive-scene">
+            <div class="dive-water" id="dive-water">
+              <div class="sun-rays" id="sun-rays"></div>
+              <div class="bio-glow" id="bio-glow"></div>
+              <div class="depth-ruler" aria-hidden="true">
+                <span>0m</span><span>200m</span><span>1000m</span><span>4000m</span><span>6000m</span><span>11000m</span>
+              </div>
+              <div class="sub-wrap" id="sub-wrap">
+                <svg class="sub-svg" viewBox="0 0 180 110" aria-label="黄色深潜器">
+                  <g id="sub-beam" opacity="0">
+                    <polygon points="146,56 180,26 180,86" fill="#6df9ff" opacity="0.34"/>
+                  </g>
+                  <path d="M22 46 L38 56 L22 66 Z" fill="#f59d31"/>
+                  <rect x="66" y="20" width="28" height="22" rx="8" fill="#ffb703" stroke="#7c4700" stroke-width="3"/>
+                  <path d="M80 20 V10 H94" stroke="#7c4700" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                  <rect x="34" y="34" width="114" height="46" rx="23" fill="#ffd166" stroke="#7c4700" stroke-width="3.5"/>
+                  <path d="M40 62 H142" stroke="#f59d31" stroke-width="4"/>
+                  <circle cx="66" cy="54" r="10" fill="#7fe6e8" stroke="#0f4552" stroke-width="3"/>
+                  <circle cx="98" cy="54" r="10" fill="#7fe6e8" stroke="#0f4552" stroke-width="3"/>
+                  <circle cx="128" cy="54" r="8" fill="#d9ffff" stroke="#0f4552" stroke-width="2.5"/>
+                  <circle cx="63" cy="51" r="2.8" fill="#fff"/>
+                  <circle cx="95" cy="51" r="2.8" fill="#fff"/>
+                  <circle cx="14" cy="48" r="3" fill="#fff" opacity=".7"/>
+                  <circle cx="8" cy="58" r="4" fill="#fff" opacity=".55"/>
+                </svg>
+              </div>
+              <div class="dive-light-tag" id="dive-light-tag">阳光充足，海水清澈明亮</div>
+            </div>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-head">
+              <label for="depth-slider">拖动滑块控制潜水器下潜</label>
+              <span class="slider-range">0 米 → 11000 米</span>
+            </div>
+            <input type="range" id="depth-slider" class="depth-slider" min="0" max="11000" step="10" value="0" aria-label="深潜深度滑条">
+          </div>
+        </div>
+
+        <div class="dive-info-col">
+          <div class="card zone-card" id="zone-summary-card">
+            <div class="card-head">
+              <div>
+                <span class="badge" id="zone-range-badge">0 – 200 米</span>
+                <h2 id="zone-title">阳光带</h2>
+              </div>
+              <button type="button" class="spk" id="zone-spk" aria-label="听本层介绍"><span class="ico-slot" data-ico="volume"></span>听本层</button>
+            </div>
+            <p class="story-text" id="zone-summary"></p>
+          </div>
+
+          <div class="card creatures-card">
+            <div class="card-head">
+              <h3>本层代表生物与奇观</h3>
+              <span class="muted-hint">点卡片看详情并听讲解</span>
+            </div>
+            <div class="creature-list" id="creature-list"></div>
+            <div class="creature-detail" id="creature-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Tab 2: 潮汐与洋流 ================= -->
+    <section class="panel" data-panel="tide">
+      <div class="tide-grid">
+        <div class="card tide-orbit-card">
+          <div class="card-head">
+            <div>
+              <h2>月球引力与涨潮退潮</h2>
+              <p class="sub-copy" id="tide-intro-text"></p>
+            </div>
+            <button type="button" class="spk" id="tide-intro-spk" aria-label="听潮汐介绍"><span class="ico-slot" data-ico="volume"></span>听一听</button>
+          </div>
+
+          <div class="orbit-stage" id="orbit-stage">
+            <svg id="tide-svg" viewBox="0 0 420 330" aria-label="月球绕地球公转引起潮汐互动图">
+              <defs>
+                <radialGradient id="oceanBulge" cx="50%" cy="50%" r="50%">
+                  <stop offset="55%" stop-color="#7fe6e8" stop-opacity="0.58"/>
+                  <stop offset="100%" stop-color="#298cc4" stop-opacity="0.16"/>
+                </radialGradient>
+                <radialGradient id="earthGrad" cx="38%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#5bd6f0"/>
+                  <stop offset="100%" stop-color="#146c94"/>
+                </radialGradient>
+              </defs>
+              <rect width="420" height="330" rx="18" fill="#0b1f3b"/>
+              <circle cx="38" cy="36" r="1.6" fill="#fff" opacity=".7"/>
+              <circle cx="372" cy="52" r="2" fill="#fff" opacity=".6"/>
+              <circle cx="64" cy="282" r="1.8" fill="#6df9ff" opacity=".7"/>
+              <circle cx="364" cy="276" r="1.6" fill="#fff" opacity=".55"/>
+              <circle cx="210" cy="165" r="122" fill="none" stroke="rgba(127,230,232,0.28)" stroke-width="2" stroke-dasharray="6 6"/>
+
+              <!-- 潮汐水圈与地球 -->
+              <g id="bulge-group" transform="rotate(0 210 165)">
+                <ellipse cx="210" cy="165" rx="84" ry="58" fill="url(#oceanBulge)" stroke="#7fe6e8" stroke-width="2"/>
+              </g>
+              <g id="tide-labels" font-weight="700" text-anchor="middle" pointer-events="none">
+                <text id="lbl-high-1" x="282" y="169" fill="#6df9ff" font-size="12.5">涨潮</text>
+                <text id="lbl-high-2" x="138" y="169" fill="#6df9ff" font-size="12.5">涨潮</text>
+                <text id="lbl-low-1" x="210" y="98" fill="#b8d9ec" font-size="12">退潮</text>
+                <text id="lbl-low-2" x="210" y="238" fill="#b8d9ec" font-size="12">退潮</text>
+              </g>
+
+              <circle cx="210" cy="165" r="44" fill="url(#earthGrad)" stroke="#d9ffff" stroke-width="2"/>
+              <path d="M188 144 Q202 136 214 148 Q224 156 210 170 Q196 178 186 162 Z" fill="#52c48c"/>
+              <path d="M222 152 Q238 156 236 174 Q226 188 218 176 Z" fill="#52c48c"/>
+              <text x="210" y="170" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">地球</text>
+
+              <!-- 月球拖动手柄 -->
+              <g id="moon-handle" transform="translate(338, 165)" style="cursor:grab">
+                <circle r="28" fill="#ffd166" opacity=".18"/>
+                <circle r="20" fill="#ffe49e" stroke="#f5b841" stroke-width="2.5"/>
+                <circle cx="-6" cy="-6" r="3.2" fill="#e6be6c"/>
+                <circle cx="7" cy="6" r="3.8" fill="#e6be6c"/>
+                <text y="4" fill="#6b4400" font-size="11.5" font-weight="800" text-anchor="middle">月亮</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="angle-bar" id="angle-bar"></div>
+          <div class="angle-status" id="angle-status"></div>
+
+          <div class="tide-cards">
+            <div class="mini-card" id="tide-high-card"></div>
+            <div class="mini-card" id="tide-low-card"></div>
+          </div>
+        </div>
+
+        <div class="card current-card">
+          <div class="card-head">
+            <div>
+              <h2>海洋里的温暖与清凉河流</h2>
+              <p class="sub-copy">切换按钮，看看暖流、寒流和它们相遇时的神奇变化</p>
+            </div>
+          </div>
+          <div class="seg" id="current-seg"></div>
+          <div class="current-stage" id="current-stage"></div>
+          <div class="current-detail" id="current-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Tab 3: 珊瑚礁家园 ================= -->
+    <section class="panel" data-panel="reef">
+      <div class="card sym-section">
+        <div class="card-head">
+          <div>
+            <h2>珊瑚礁里的好搭档（海洋共生）</h2>
+            <p class="sub-copy">点按卡片，认识互帮互助的海底好朋友</p>
+          </div>
+        </div>
+        <div class="sym-grid" id="sym-grid"></div>
+        <div class="sym-detail" id="sym-detail"></div>
+      </div>
+
+      <div class="card cleanup-section">
+        <div class="card-head">
+          <div>
+            <h2>守护海洋小行动</h2>
+            <p class="sub-copy" id="reef-game-desc"></p>
+          </div>
+          <div class="cleanup-actions">
+            <button type="button" class="spk" id="reef-game-spk" aria-label="听游戏说明"><span class="ico-slot" data-ico="volume"></span>听提示</button>
+            <button type="button" class="ghost-btn" id="reef-reset-btn"><span class="ico-slot" data-ico="refresh"></span>再玩一次</button>
+          </div>
+        </div>
+
+        <div class="cleanup-status-bar">
+          <div class="progress-track"><div class="progress-fill" id="cleanup-progress-fill"></div></div>
+          <strong id="cleanup-count">已清理 0 / 6 件</strong>
+        </div>
+
+        <div class="reef-stage" id="reef-stage">
+          <div class="reef-bg" id="reef-bg">
+            <svg viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="reefWater" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5bd6f0"/>
+                  <stop offset="100%" stop-color="#1d7ea8"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="320" fill="url(#reefWater)"/>
+              <path d="M0 264 Q200 242 400 262 T800 256 L800 320 L0 320 Z" fill="#f7dca4"/>
+              <path d="M70 268 C70 200 44 175 56 140 M70 220 C96 198 112 178 104 150 M220 264 C220 208 198 184 206 156 M220 230 C244 212 258 194 252 168" stroke="#ff789c" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <path d="M460 268 C460 198 432 170 446 136 M460 220 C488 198 506 176 498 148 M680 262 C680 204 658 180 668 150" stroke="#ff8d7a" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <g id="reef-fish-group" opacity="0.25">
+                <ellipse cx="150" cy="120" rx="18" ry="10" fill="#ffd166"/>
+                <polygon points="132,120 120,112 120,128" fill="#ffd166"/>
+                <ellipse cx="340" cy="95" rx="15" ry="8" fill="#ff9ef5"/>
+                <polygon points="325,95 315,89 315,101" fill="#ff9ef5"/>
+                <ellipse cx="590" cy="115" rx="19" ry="10" fill="#7fe6e8"/>
+                <polygon points="609,115 621,107 621,123" fill="#7fe6e8"/>
+              </g>
+            </svg>
+          </div>
+          <div class="trash-layer" id="trash-layer"></div>
+          <button type="button" class="recycle-bin" id="recycle-bin" aria-label="海洋垃圾回收篮">
+            <span class="ico-slot" data-ico="recycle"></span>
+            <span class="bin-title">海洋回收篮</span>
+            <span class="bin-sub">拖到这里或点我投入</span>
+          </button>
+        </div>
+
+        <div class="cleanup-banner" id="cleanup-banner" hidden>
+          <p id="cleanup-banner-text"></p>
+          <button type="button" class="spk" id="cleanup-done-spk"><span class="ico-slot" data-ico="volume"></span>听鼓励</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Tab 4: 海洋小博士 ================= -->
+    <section class="panel" data-panel="quiz">
+      <div class="card quiz-card">
+        <div class="quiz-top">
+          <div>
+            <h2>海洋小博士闯关</h2>
+            <p class="sub-copy" id="quiz-intro-copy"></p>
+          </div>
+          <div class="quiz-top-right">
+            <button type="button" class="spk" id="quiz-intro-spk"><span class="ico-slot" data-ico="volume"></span>听规则</button>
+            <div class="score-pill" id="quiz-score-pill">得分 0 / 8</div>
+          </div>
+        </div>
+        <div class="quiz-dots" id="quiz-dots" aria-label="题目进度"></div>
+        <div id="quiz-body"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="ocean-toast" role="status" aria-live="polite" hidden></div>
+
+<script src="./js/data.js"></script>
+<script src="./js/svg.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
