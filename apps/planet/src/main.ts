@@ -8,7 +8,8 @@ const halls=[
   {id:'lab',name:'电路馆',caption:'接电线，点亮灯泡',pages:[['lab','自由实验'],['examples','示例电路']]},
   {id:'cosmos',name:'宇宙馆',caption:'逛太阳系，探黑洞',pages:[['map','太阳系全景'],['nebula','恒星的一生'],['white','白矮星'],['neutron','中子星'],['hole','黑洞'],['milky','星系']]},
   {id:'physics',name:'物理馆',caption:'玩重力，探磁光',pages:[['gravity','重力实验'],['magnet','磁力探索'],['optics','光学迷宫'],['quiz','物理问答']]},
-  {id:'earth',name:'地球馆',caption:'看火山，探地貌',pages:[['landforms','地貌大观'],['volcano','火山实验室'],['sculptor','地貌雕刻师'],['explorer','地球探险家']]}
+  {id:'earth',name:'地球馆',caption:'看火山，探地貌',pages:[['landforms','地貌大观'],['volcano','火山实验室'],['sculptor','地貌雕刻师'],['explorer','地球探险家']]},
+  {id:'body',name:'人体馆',caption:'探器官，看细胞',pages:[['anatomy','人体透视镜'],['lab','器官实验室'],['cells','细胞保卫战'],['detective','人体小侦探']]}
 ]
 const menu=[['home','首页'],['explore','探索'],['star','收藏']]
 type Place={id:string;page:string;title:string;key:string;[k:string]:unknown}
@@ -50,6 +51,7 @@ createApp({setup(){
     const same=currentAudio===key
     silence()
     if(same)return
+    if(key==='body'){notify('人体馆语音将在配音完成后上线');return}
     currentAudio=key
     audio.src=`./voice/${key==='home'||key==='explore'?key+'6':key}.m4a`
     talking.value=true
@@ -68,7 +70,7 @@ createApp({setup(){
     const s=api.state()
     s.id=hall.value.id
     const object=s.page==='life'?s.pair||s.species:s.page==='plant'?s.family:s.page==='dino'?s.node:
-      s.page==='table'?s.element:s.page==='atom'?s.atom:s.page==='mol'?s.molIdx:s.page==='lab'?[s.parts,s.links]:s.id==='physics'?s.mode:null
+      s.page==='table'?s.element:s.page==='atom'?s.atom:s.page==='mol'?s.molIdx:s.page==='lab'?[s.parts,s.links]:s.id==='physics'?s.mode:s.id==='body'?(s.organ||s.cell||s.mode||null):null
     s.key=JSON.stringify([s.id,s.page,object])
     return s
   }

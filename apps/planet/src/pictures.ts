@@ -303,4 +303,37 @@ const earth=island('earth',['#bfe08a','#6fb35e','#b5714a','#6e3f2c'],`
   <circle cx="160" cy="222" r="4" fill="#ffd36a"/><circle cx="222" cy="228" r="3.6" fill="#fff4cf"/>
   ${spark(44,112,1.2)}${spark(190,40,1)}${spark(340,120,.85)}
 `)
-export const art=[forest,lab,circuit,cosmos,physics,earth]
+const body=island('body',['#ffd2c6','#f28b7b','#c76158','#7d3438'],`
+  <defs>${grad('bDome','#fff4ee','#ffd4c8')}${grad('bHeart','#ff6b78','#d93648')}${grad('bTube','#7ec8f2','#4594cc')}</defs>
+  <!-- 暖珊瑚医学科普穹顶 -->
+  <g stroke="#5e2d31" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M106 206V138C106 86 274 86 274 138V206Q190 222 106 206Z" fill="url(#bDome)"/>
+    <path d="M106 146H274" stroke="#f09a8d" stroke-width="5"/>
+    <rect x="164" y="160" width="52" height="50" rx="22" fill="#ffe6db" stroke="#c96b61" stroke-width="3.5"/>
+    <circle cx="190" cy="184" r="14" fill="#fffaf6" stroke="#d9545f" stroke-width="2.5"/>
+  </g>
+  <!-- 穹顶上的发光爱心引擎 -->
+  <g stroke="#6b202b" stroke-width="3.8" stroke-linejoin="round">
+    <path d="M190 128C158 106 154 76 172 64C182 58 188 66 190 74C192 66 198 58 208 64C226 76 222 106 190 128Z" fill="url(#bHeart)"/>
+    <path d="M174 82Q178 74 184 78" stroke="#ffd2d8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 左侧听诊器装饰 -->
+  <g fill="none" stroke="#45698f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 198C62 170 68 134 94 128C108 125 114 140 108 158"/>
+    <circle cx="76" cy="202" r="12" fill="#fff6e8" stroke="#45698f" stroke-width="4"/>
+    <circle cx="76" cy="202" r="5" fill="#e05a4f" stroke="none"/>
+  </g>
+  <!-- 右侧漂浮的可爱红细胞与免疫细胞泡泡 -->
+  <g stroke="#6b202b" stroke-width="3">
+    <ellipse cx="304" cy="158" rx="22" ry="18" fill="#e64758"/>
+    <ellipse cx="304" cy="158" rx="10" ry="7" fill="#bf2c3d" stroke="none"/>
+    <circle cx="294" cy="112" r="15" fill="#f7fbff" stroke="#4d8ad6"/>
+    <circle cx="290" cy="110" r="2.2" fill="#2a4d78" stroke="none"/><circle cx="298" cy="110" r="2.2" fill="#2a4d78" stroke="none"/>
+    <circle cx="324" cy="196" r="13" fill="#ffb8d9" stroke="#b83b74"/>
+    <circle cx="320" cy="194" r="2" fill="#6b1d42" stroke="none"/><circle cx="328" cy="194" r="2" fill="#6b1d42" stroke="none"/>
+  </g>
+  <!-- 心电波纹点缀 -->
+  <path d="M126 176H144L150 162L158 190L164 176H172" fill="none" stroke="#e04f5f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  ${spark(56,110,1.1)}${spark(190,34,1.05)}${spark(336,120,.9)}
+`)
+export const art=[forest,lab,circuit,cosmos,physics,earth,body]

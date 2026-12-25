@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>人体馆 · 好奇星球</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="hall">
+  <header class="topbar">
+    <nav class="tabs" role="tablist" aria-label="人体馆展区">
+      <button type="button" class="tab" role="tab" data-tab="anatomy" aria-selected="true"><span class="ico-slot" data-ico="anatomy"></span>人体透视镜</button>
+      <button type="button" class="tab" role="tab" data-tab="lab" aria-selected="false"><span class="ico-slot" data-ico="lab"></span>器官实验室</button>
+      <button type="button" class="tab" role="tab" data-tab="cells" aria-selected="false"><span class="ico-slot" data-ico="cells"></span>细胞保卫战</button>
+      <button type="button" class="tab" role="tab" data-tab="detective" aria-selected="false"><span class="ico-slot" data-ico="detective"></span>人体小侦探</button>
+    </nav>
+    <button type="button" id="read-toggle" class="read-btn" aria-label="听本页讲解"><span class="ico-slot" data-ico="volume"></span>听讲解</button>
+  </header>
+
+  <main class="panels">
+    <!-- ================= Tab 1: 人体透视镜 ================= -->
+    <section class="panel active" data-panel="anatomy">
+      <div class="subbar">
+        <div class="seg">
+          <button type="button" class="seg-btn on" data-amode="xray"><span class="ico-slot" data-ico="anatomy"></span>系统透视</button>
+          <button type="button" class="seg-btn" data-amode="compare"><span class="ico-slot" data-ico="sparkle"></span>人体比一比</button>
+        </div>
+        <button type="button" id="multi-layer-btn" class="ghost-btn" aria-pressed="false"><span class="ico-slot" data-ico="focus"></span>单层聚焦（点此叠加）</button>
+      </div>
+
+      <div id="anatomy-xray-view" class="xray-layout">
+        <div class="xray-left">
+          <div id="system-pills" class="sys-pills" aria-label="八大系统切换"></div>
+          <div class="body-frame">
+            <div id="body-svg-stage" class="body-svg-stage"></div>
+            <div class="body-hint">点击身体上的发光圆点，或右侧器官标签查看百科卡片</div>
+          </div>
+        </div>
+        <div class="xray-right">
+          <div id="organ-chips" class="organ-chips" aria-label="当前系统器官"></div>
+          <div id="organ-detail-card" class="detail-card"></div>
+        </div>
+      </div>
+
+      <div id="anatomy-compare-view" class="compare-view" hidden>
+        <div id="compare-grid" class="compare-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= Tab 2: 器官实验室 ================= -->
+    <section class="panel" data-panel="lab">
+      <div class="subbar">
+        <div class="seg wrap">
+          <button type="button" class="seg-btn on" data-lab="heart"><span class="ico-slot" data-ico="heart"></span>心跳小马达</button>
+          <button type="button" class="seg-btn" data-lab="lungs"><span class="ico-slot" data-ico="lungs"></span>深呼吸小风箱</button>
+          <button type="button" class="seg-btn" data-lab="digestion"><span class="ico-slot" data-ico="digestion"></span>食物大冒险</button>
+          <button type="button" class="seg-btn" data-lab="reflex"><span class="ico-slot" data-ico="bolt"></span>闪电反射弧</button>
+        </div>
+      </div>
+
+      <!-- 实验室 1: 心跳小马达 -->
+      <div class="lab-stage" data-stage="heart">
+        <div class="lab-grid">
+          <div class="lab-visual card studio-card">
+            <div class="bpm-strip">
+              <div class="bpm-readout">
+                <span class="bpm-pulse-dot" aria-hidden="true"></span>
+                <span class="bpm-num" id="heart-bpm">90</span>
+                <span class="bpm-unit">次 / 分钟</span>
+              </div>
+              <button type="button" id="heart-sound-btn" class="ghost-btn studio-ghost" aria-pressed="false"><span class="ico-slot" data-ico="volumeOff"></span>心跳声：关</button>
+            </div>
+            <canvas id="heart-canvas" class="lab-canvas" aria-label="四腔室心脏与体循环肺循环实时动画"></canvas>
+            <div class="legend-row studio-legend">
+              <span><i class="lg-dot red"></i>富含氧气的动脉血</span>
+              <span><i class="lg-dot blue"></i>回肺充氧的静脉血</span>
+              <span><i class="lg-dot cyan"></i>心电图实时搏动</span>
+            </div>
+          </div>
+          <div class="lab-side card">
+            <h3>调节活动状态，观察心率变化</h3>
+            <div class="act-row">
+              <button type="button" class="pill" data-act="sleep"><span class="ico-slot" data-ico="sleep"></span>睡觉 (65)</button>
+              <button type="button" class="pill on" data-act="walk"><span class="ico-slot" data-ico="walk"></span>散步 (90)</button>
+              <button type="button" class="pill" data-act="run"><span class="ico-slot" data-ico="run"></span>跑步 (150)</button>
+            </div>
+            <p id="heart-desc" class="lab-desc"></p>
+            <div class="tip-box"><span class="tip-ico" data-ico="bulb"></span><div><strong>科学发现：</strong>心脏其实是一个精密的四腔双通道水泵——右心室把血送进肺里装满氧气，左心室再把鲜红的富氧血泵往全身！</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 实验室 2: 深呼吸小风箱 -->
+      <div class="lab-stage" data-stage="lungs" hidden>
+        <div class="lab-grid">
+          <div class="lab-visual card studio-card">
+            <canvas id="lungs-canvas" class="lab-canvas" aria-label="胸腔呼吸与肺泡气体交换动画"></canvas>
+            <div id="lung-status" class="status-line studio-status">按住右侧「按住吸气」按钮，看看肺、肋骨和膈肌怎么配合！</div>
+          </div>
+          <div class="lab-side card">
+            <h3>动手拉动呼吸风箱</h3>
+            <button type="button" id="lung-hold-btn" class="hold-btn"><span class="ico-slot" data-ico="hand"></span>按住吸气 · 松开呼气</button>
+            <button type="button" id="lung-auto-btn" class="secondary-btn full"><span class="ico-slot" data-ico="wind"></span>自动深呼吸</button>
+            <div class="tip-box"><span class="tip-ico" data-ico="bulb"></span><div><strong>仔细看底部的膈肌：</strong>肺自己没有肌肉，是靠底部的<strong>膈肌</strong>向下拉平、肋骨向外张开，才把新鲜空气“吸”进肺泡里的！</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 实验室 3: 食物大冒险 -->
+      <div class="lab-stage" data-stage="digestion" hidden>
+        <div class="lab-grid">
+          <div class="lab-visual card studio-card">
+            <canvas id="digestion-canvas" class="lab-canvas" aria-label="消化道与小肠绒毛吸收动画"></canvas>
+          </div>
+          <div class="lab-side card">
+            <h3>选一种食物，开始消化之旅</h3>
+            <div class="food-row">
+              <button type="button" class="pill on" data-food="apple"><span class="ico-slot" data-ico="apple"></span>红苹果</button>
+              <button type="button" class="pill" data-food="bread"><span class="ico-slot" data-ico="bread"></span>全麦面包</button>
+              <button type="button" class="pill" data-food="milk"><span class="ico-slot" data-ico="milk"></span>鲜牛奶</button>
+              <button type="button" class="pill" data-food="chicken"><span class="ico-slot" data-ico="chicken"></span>香鸡腿</button>
+            </div>
+            <p id="dig-food-tip" class="food-tip"></p>
+            <div class="dig-controls">
+              <button type="button" id="dig-play-btn" class="primary-btn"><span class="ico-slot" data-ico="play"></span>出发！</button>
+              <input type="range" id="dig-slider" min="0" max="100" value="0" aria-label="消化进度条">
+            </div>
+            <div class="station-card">
+              <div class="st-top">
+                <strong id="dig-st-name">口腔：咔嚓嚼碎</strong>
+                <button type="button" id="dig-speak-btn" class="spk-btn sm"><span class="ico-slot" data-ico="volume"></span>听这一站</button>
+              </div>
+              <p id="dig-st-desc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 实验室 4: 闪电反射弧 -->
+      <div class="lab-stage" data-stage="reflex" hidden>
+        <div class="lab-grid">
+          <div class="lab-visual card studio-card">
+            <canvas id="reflex-canvas" class="lab-canvas" aria-label="闪电反射弧实时动画"></canvas>
+            <div id="reflex-status" class="status-line studio-status"></div>
+          </div>
+          <div class="lab-side card">
+            <h3>为什么手总是比想法更快？</h3>
+            <div class="act-row">
+              <button type="button" class="pill on" data-reflex="cup"><span class="ico-slot" data-ico="cup"></span>摸到烫茶杯</button>
+              <button type="button" class="pill" data-reflex="knee"><span class="ico-slot" data-ico="hammer"></span>敲击膝盖</button>
+            </div>
+            <button type="button" id="reflex-trigger-btn" class="primary-btn full"><span class="ico-slot" data-ico="bolt"></span>触发闪电反射！</button>
+            <div class="tip-box"><span class="tip-ico" data-ico="bulb"></span><div><strong>脊髓抄近路：</strong>遇到危险时，神经信号先直奔<strong>脊髓</strong>完成急刹车，再慢慢往上传给大脑——所以等你觉得烫时，手早就缩回来了！</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Tab 3: 细胞保卫战 ================= -->
+    <section class="panel" data-panel="cells">
+      <div class="subbar">
+        <div class="seg">
+          <button type="button" class="seg-btn on" data-cmode="gallery"><span class="ico-slot" data-ico="microscope"></span>细胞图鉴</button>
+          <button type="button" class="seg-btn" data-cmode="battle"><span class="ico-slot" data-ico="swords"></span>免疫三大关卡</button>
+        </div>
+      </div>
+
+      <div id="cells-gallery-view" class="cells-layout">
+        <div class="cells-left">
+          <div class="team-block">
+            <h3 class="team-title"><span class="ico-slot" data-ico="box"></span>日常勤务队</h3>
+            <div id="cells-daily-grid" class="cells-grid"></div>
+          </div>
+          <div class="team-block">
+            <h3 class="team-title"><span class="ico-slot" data-ico="cells"></span>免疫军团</h3>
+            <div id="cells-immune-grid" class="cells-grid"></div>
+          </div>
+        </div>
+        <div id="cell-detail-card" class="detail-card cell-detail"></div>
+      </div>
+
+      <div id="cells-battle-view" class="battle-view" hidden>
+        <div id="battle-tabs" class="battle-tabs"></div>
+        <div class="battle-grid">
+          <div id="battle-stage" class="card battle-stage studio-card"></div>
+          <div id="battle-deck" class="card battle-deck"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Tab 4: 人体小侦探 ================= -->
+    <section class="panel" data-panel="detective">
+      <div class="subbar">
+        <div class="seg">
+          <button type="button" class="seg-btn on" data-dmode="quiz"><span class="ico-slot" data-ico="question"></span>趣味问答 (14题)</button>
+          <button type="button" class="seg-btn" data-dmode="doctor"><span class="ico-slot" data-ico="detective"></span>小小医生 (8病例)</button>
+        </div>
+      </div>
+      <div id="det-quiz-view" class="det-wrap"></div>
+      <div id="det-doctor-view" class="det-wrap" hidden></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="./js/data.js"></script>
+<script src="./js/icons.js"></script>
+<script src="./js/svg-art.js"></script>
+<script src="./js/lab-heart.js"></script>
+<script src="./js/lab-lungs.js"></script>
+<script src="./js/lab-digestion.js"></script>
+<script src="./js/lab-reflex.js"></script>
+<script src="./js/lab.js"></script>
+<script src="./js/cells.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
