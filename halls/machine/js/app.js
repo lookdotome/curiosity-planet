@@ -7,6 +7,18 @@
   const byId = (id) => document.getElementById(id);
   const SVG_NS = "http://www.w3.org/2000/svg";
 
+  const SPK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+  const QUIZ_IMAGES = {
+    q1: "./images/simple/lever.webp",
+    q2: "./images/simple/ramp.webp",
+    q3: "./images/gears/clockwork.webp",
+    q4: "./images/gears/clockwork.webp",
+    q5: "./images/simple/pulley.webp",
+    q6: "./images/vehicles/train.webp",
+    q7: "./images/vehicles/submarine.webp",
+    q8: "./images/bridges/truss.webp"
+  };
+
   /* ========== Toast & Audio Engine (NO speechSynthesis) ========== */
   let toastTimer = null;
   function showToast(msg) {
@@ -147,7 +159,11 @@
       const stopBtn = byId("read-stop");
       const msgEl = byId("read-message");
       if (toggle) {
-        toggle.textContent = this.playing ? "暂停" : this.paused ? "继续" : "听本页";
+        const label = toggle.querySelector(".read-label");
+        const text = this.playing ? "暂停" : this.paused ? "继续" : "听讲解";
+        if (label) label.textContent = text;
+        else toggle.textContent = text;
+        toggle.classList.toggle("playing", this.playing);
       }
       if (stopBtn) stopBtn.hidden = !(this.playing || this.paused);
       if (msgEl && msg) msgEl.textContent = msg;
@@ -216,12 +232,12 @@
     }
 
     const sparkle = lifted
-      ? '<g fill="#2ea87e"><text x="155" y="95" font-size="22" font-weight="800">✨ 撬起来啦！</text></g>'
+      ? '<g fill="#2ea87e"><text x="155" y="95" font-size="22" font-weight="800">撬起来啦！</text></g>'
       : "";
 
     svg.innerHTML =
-      '<rect x="0" y="278" width="760" height="62" fill="#f5e3d0"/>' +
-      '<line x1="0" y1="278" x2="760" y2="278" stroke="#d8b899" stroke-width="3"/>' +
+      '<rect x="0" y="278" width="760" height="62" fill="#f5e3d0" opacity="0.18"/>' +
+      '<line x1="0" y1="278" x2="760" y2="278" stroke="#d8b899" stroke-width="3" opacity="0.55"/>' +
       // Fulcrum triangle
       '<polygon points="' + fx + ',220 ' + (fx - 34) + ',278 ' + (fx + 34) + ',278" fill="#2b547e" stroke="#1b3957" stroke-width="3"/>' +
       '<circle cx="' + fx + '" cy="220" r="7" fill="#ffb47d" stroke="#5c2b0e" stroke-width="2"/>' +
@@ -311,8 +327,8 @@
     }
 
     svg.innerHTML =
-      '<rect x="0" y="310" width="760" height="40" fill="#f5e3d0"/>' +
-      '<line x1="0" y1="310" x2="760" y2="310" stroke="#d8b899" stroke-width="3"/>' +
+      '<rect x="0" y="310" width="760" height="40" fill="#f5e3d0" opacity="0.16"/>' +
+      '<line x1="0" y1="310" x2="760" y2="310" stroke="#d8b899" stroke-width="3" opacity="0.5"/>' +
       // Gantry frame
       '<rect x="190" y="28" width="380" height="18" rx="8" fill="#2b547e"/>' +
       '<rect x="204" y="42" width="16" height="268" fill="#4f7499"/>' +
@@ -344,8 +360,8 @@
     const arrowColor = r.forcePct >= 80 ? "#e85d4a" : "#2ea87e";
 
     svg.innerHTML =
-      '<rect x="0" y="' + groundY + '" width="760" height="55" fill="#f5e3d0"/>' +
-      '<line x1="0" y1="' + groundY + '" x2="760" y2="' + groundY + '" stroke="#d8b899" stroke-width="3"/>' +
+      '<rect x="0" y="' + groundY + '" width="760" height="55" fill="#f5e3d0" opacity="0.16"/>' +
+      '<line x1="0" y1="' + groundY + '" x2="760" y2="' + groundY + '" stroke="#d8b899" stroke-width="3" opacity="0.5"/>' +
       // High platform on right
       '<rect x="' + topX + '" y="' + topY + '" width="170" height="' + (groundY - topY) + '" rx="6" fill="#2b547e" stroke="#1b3957" stroke-width="2.5"/>' +
       '<text x="' + (topX + 85) + '" y="' + (topY + 85) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">货车平台</text>' +
@@ -718,10 +734,29 @@
     });
     byId("veh-title").textContent = veh.name + " · " + veh.badge;
     byId("veh-intro-text").textContent = veh.introText;
+    const cover = byId("vehicle-cover");
+    const coverCap = byId("vehicle-cover-caption");
+    if (cover) {
+      cover.src = "./images/vehicles/" + veh.key + ".webp";
+      cover.alt = veh.name + "绘本图";
+    }
+    if (coverCap) coverCap.textContent = veh.name;
     byId("veh-intro-speak").dataset.clip = veh.introId;
 
     const wrap = byId("vehicle-svg-wrap");
     wrap.innerHTML = SVGS[veh.key] || "";
+    wrap.style.backgroundImage = veh.key === "submarine" ? 'url("./images/scenes/submarine-bg.webp")' : 'url("./images/scenes/vehicles-bg.webp")';
+    const svgEl = wrap.querySelector("svg");
+    if (svgEl) {
+      svgEl.querySelectorAll("rect").forEach((rect) => {
+        const w = rect.getAttribute("width");
+        const h = Number(rect.getAttribute("height") || 0);
+        const y = Number(rect.getAttribute("y") || 0);
+        const full = w === "800" && !rect.getAttribute("x") && h >= 400;
+        const band = w === "800" && Number(rect.getAttribute("x") || 0) === 0 && y >= 350;
+        if (full || band) rect.setAttribute("fill", "none");
+      });
+    }
     wrap.querySelectorAll("[data-part]").forEach((el) => {
       el.setAttribute("role", "button");
       el.setAttribute("tabindex", "0");
@@ -795,6 +830,13 @@
       statusEl.className = "good";
     }
     byId("bridge-trait-val").textContent = tObj.sub;
+    const bridgeArt = byId("bridge-art");
+    if (bridgeArt) {
+      bridgeArt.src = "./images/bridges/" + bridgeType + ".webp";
+      bridgeArt.alt = tObj.name + "绘本图";
+      const cap = bridgeArt.parentElement && bridgeArt.parentElement.querySelector("figcaption");
+      if (cap) cap.textContent = tObj.name;
+    }
 
     let structSvg = "";
     if (bridgeType === "arch") {
@@ -856,13 +898,20 @@
 
     svg.innerHTML =
       // River water
-      '<rect x="0" y="295" width="760" height="65" fill="#c7eef8"/>' +
+      '<rect x="0" y="295" width="760" height="65" fill="#c7eef8" opacity="0.12"/>' +
       '<path d="M20,320 Q80,310 140,320 T260,320 T380,320 T500,320 T620,320 T740,320" fill="none" stroke="#6cc8e0" stroke-width="3"/>' +
       // Left & Right banks / piers
-      '<rect x="0" y="198" width="124" height="162" fill="#d9b48f" stroke="#8b542f" stroke-width="2.5"/>' +
-      '<rect x="636" y="198" width="124" height="162" fill="#d9b48f" stroke="#8b542f" stroke-width="2.5"/>' +
+      '<rect x="0" y="198" width="124" height="162" fill="#d9b48f" opacity="0.08" stroke="#8b542f" stroke-width="2.5" stroke-opacity="0.25"/>' +
+      '<rect x="636" y="198" width="124" height="162" fill="#d9b48f" opacity="0.08" stroke="#8b542f" stroke-width="2.5" stroke-opacity="0.25"/>' +
+      (bridgeType === "beam"
+        ? '<rect x="292" y="' + (deckY + 8) + '" width="34" height="118" rx="5" fill="#cbb79a" stroke="#7a6248" stroke-width="2.5"/>' +
+          '<rect x="434" y="' + (deckY + 8) + '" width="34" height="118" rx="5" fill="#cbb79a" stroke="#7a6248" stroke-width="2.5"/>' +
+          '<rect x="282" y="308" width="54" height="14" rx="4" fill="#b7a48a" stroke="#7a6248" stroke-width="2"/>' +
+          '<rect x="424" y="308" width="54" height="14" rx="4" fill="#b7a48a" stroke="#7a6248" stroke-width="2"/>'
+        : "") +
       structSvg +
       // Bridge deck
+      '<path d="M112,' + deckY + ' Q380,' + (deckY + bend * 2).toFixed(1) + ' 648,' + deckY + '" fill="none" stroke="#8a6844" stroke-width="26" stroke-linecap="round"/>' +
       '<path d="M120,' + deckY + ' Q380,' + (deckY + bend * 2).toFixed(1) + ' 640,' + deckY + '" fill="none" stroke="' + deckColor + '" stroke-width="14" stroke-linecap="round"/>' +
       carSvg +
       loadArrow;
@@ -959,15 +1008,18 @@
     byId("quiz-progress").textContent = "第 " + (quizIdx + 1) + " / " + qs.length + " 题";
     body.innerHTML =
       '<span class="quiz-tag">' + q.tag + '</span>' +
-      '<div class="quiz-q-row">' +
-        '<h3 class="quiz-q">' + q.q + '</h3>' +
-        '<button type="button" class="speak-pill" data-clip="' + q.id + '_q">听题目</button>' +
+      '<div class="quiz-stem">' +
+        '<img class="quiz-thumb" src="' + (QUIZ_IMAGES[q.id] || QUIZ_IMAGES.q1) + '" alt="' + q.tag + '配图">' +
+        '<div class="quiz-q-row">' +
+          '<h3 class="quiz-q">' + q.q + '</h3>' +
+          '<button type="button" class="speak-pill" data-clip="' + q.id + '_q">听题目</button>' +
+        '</div>' +
       '</div>' +
       '<div class="quiz-opts">' +
         q.options.map((opt, i) =>
           '<div class="quiz-opt-row">' +
             '<button type="button" class="quiz-opt" data-opt="' + i + '">' + String.fromCharCode(65 + i) + '. ' + opt + '</button>' +
-            '<button type="button" class="quiz-opt-spk" data-clip="' + q.id + '_opt' + i + '" aria-label="听选项' + (i + 1) + '">🔊</button>' +
+            '<button type="button" class="quiz-opt-spk" data-clip="' + q.id + '_opt' + i + '" aria-label="听选项' + (i + 1) + '">' + SPK_ICON + '</button>' +
           '</div>'
         ).join("") +
       '</div>' +
@@ -1027,12 +1079,12 @@
     if (tab === "vehicles") {
       const v = D.vehicles.find((x) => x.key === activeVehKey);
       const pt = v ? v.parts.find((x) => x.key === activePartKey) : null;
-      return v ? [v.introId, ...(pt ? [pt.clipId] : [])] : [D.intros.vehicles.id];
+      return v ? [D.intros.vehicles.id, v.introId, ...(pt ? [pt.clipId] : [])] : [D.intros.vehicles.id];
     }
     if (tab === "bridge") return [D.intros.bridge.id, bridgeClipId];
     if (tab === "quiz") {
       const q = D.quiz.questions[quizIdx];
-      return q ? [q.id + "_q"] : [D.intros.quiz.id];
+      return q ? [D.intros.quiz.id, q.id + "_q"] : [D.intros.quiz.id];
     }
     return [];
   }

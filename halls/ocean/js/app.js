@@ -1,14 +1,26 @@
-// 海洋馆主控逻辑、音频管理（纯 HTML5 Audio，零 speechSynthesis）与 window.planet 协议
+// 海洋馆主控逻辑、绘本视觉动效、豆包 3.0 音频管理（零 speechSynthesis）与 window.planet 协议
 (function () {
   const D = window.OCEAN_DATA;
   const S = window.OCEAN_SVG;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-  // 注入所有静态图标
+  // 注入所有静态线性图标
   $$(".ico-slot[data-ico]").forEach((el) => {
     el.innerHTML = S.ICONS[el.dataset.ico] || "";
   });
+
+  // 题目配图映射（全部使用水彩绘本 .webp）
+  const QUIZ_IMAGES = [
+    "./images/zones/sunlight.webp",
+    "./images/creatures/anglerfish.webp",
+    "./images/creatures/challenger.webp",
+    "./images/scenes/tide-space-bg.webp",
+    "./images/scenes/currents-world-bg.webp",
+    "./images/symbiosis/clownfish.webp",
+    "./images/symbiosis/coral_algae.webp",
+    "./images/scenes/reef-healthy.webp"
+  ];
 
   // ================= Toast =================
   let toastTimer = null;
@@ -128,6 +140,10 @@
     currentTab = tab;
     $$(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
     $$(".panel").forEach((p) => p.classList.toggle("active", p.dataset.panel === tab));
+    requestAnimationFrame(() => {
+      resizeDiveCanvas();
+      resizeReefCanvas();
+    });
   }
 
   $$(".tab").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
@@ -136,11 +152,123 @@
     else playKey(currentAudioKey());
   });
 
+  // ================= 深潜气泡与荧光粒子 Canvas =================
+  const diveCanvas = $("#dive-fx-canvas");
+  const diveCtx = diveCanvas ? diveCanvas.getContext("2d") : null;
+  const diveParticles = Array.from({ length: 34 }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.8 + Math.random() * 4.2,
+    vy: 0.0005 + Math.random() * 0.0014,
+    phase: i * 0.7,
+    bio: i % 3 === 0
+  }));
+
+  function resizeDiveCanvas() {
+    if (!diveCanvas) return;
+    const rect = diveCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    diveCanvas.width = Math.round(rect.width * dpr);
+    diveCanvas.height = Math.round(rect.height * dpr);
+    if (diveCtx) diveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // ================= 珊瑚礁清理星光粒子 Canvas =================
+  const reefCanvas = $("#reef-fx-canvas");
+  const reefCtx = reefCanvas ? reefCanvas.getContext("2d") : null;
+  let reefBursts = [];
+
+  function resizeReefCanvas() {
+    if (!reefCanvas) return;
+    const rect = reefCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    reefCanvas.width = Math.round(rect.width * dpr);
+    reefCanvas.height = Math.round(rect.height * dpr);
+    if (reefCtx) reefCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawnReefSparkles(xFrac, yFrac, count) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = 0.7 + Math.random() * 2.2;
+      reefBursts.push({
+        xFrac,
+        yFrac,
+        dx: Math.cos(ang) * spd,
+        dy: Math.sin(ang) * spd - 0.6,
+        ox: 0,
+        oy: 0,
+        life: 1,
+        r: 2.5 + Math.random() * 3.5,
+        color: i % 2 === 0 ? "#fff6b8" : "#8cfaff"
+      });
+    }
+  }
+
+  function tickFX(ts) {
+    if (currentTab === "dive" && diveCtx && diveCanvas.width > 0) {
+      const w = diveCanvas.clientWidth;
+      const h = diveCanvas.clientHeight;
+      diveCtx.clearRect(0, 0, w, h);
+      const isDeep = currentDepth >= 800;
+      const bioAlpha = isDeep ? Math.min(0.85, (currentDepth - 700) / 1400) : 0;
+
+      for (const p of diveParticles) {
+        p.y -= p.vy;
+        if (p.y < -0.04) { p.y = 1.04; p.x = Math.random(); }
+        const px = p.x * w + Math.sin(ts * 0.0014 + p.phase) * 7;
+        const py = p.y * h;
+        if (p.bio && bioAlpha > 0.05) {
+          const pulse = 0.55 + 0.45 * Math.sin(ts * 0.003 + p.phase);
+          diveCtx.beginPath();
+          diveCtx.fillStyle = "rgba(125, 249, 255, " + (bioAlpha * pulse * 0.75).toFixed(2) + ")";
+          diveCtx.arc(px, py, p.r * 1.15, 0, Math.PI * 2);
+          diveCtx.fill();
+        } else {
+          diveCtx.beginPath();
+          diveCtx.strokeStyle = isDeep ? "rgba(210, 244, 255, 0.25)" : "rgba(255, 255, 255, 0.48)";
+          diveCtx.lineWidth = 1.2;
+          diveCtx.arc(px, py, p.r, 0, Math.PI * 2);
+          diveCtx.stroke();
+        }
+      }
+    }
+
+    if (currentTab === "reef" && reefCtx && reefCanvas.width > 0 && reefBursts.length > 0) {
+      const w = reefCanvas.clientWidth;
+      const h = reefCanvas.clientHeight;
+      reefCtx.clearRect(0, 0, w, h);
+      reefBursts = reefBursts.filter((b) => b.life > 0.03);
+      for (const b of reefBursts) {
+        b.ox += b.dx;
+        b.oy += b.dy;
+        b.life *= 0.94;
+        reefCtx.beginPath();
+        reefCtx.globalAlpha = b.life;
+        reefCtx.fillStyle = b.color;
+        reefCtx.arc(b.xFrac * w + b.ox, b.yFrac * h + b.oy, b.r * b.life, 0, Math.PI * 2);
+        reefCtx.fill();
+      }
+      reefCtx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(tickFX);
+  }
+
+  window.addEventListener("resize", () => {
+    resizeDiveCanvas();
+    resizeReefCanvas();
+  });
+
   // ================= Tab 1: 深潜探秘 =================
   function renderZonePills() {
     const wrap = $("#zone-pills");
     wrap.innerHTML = D.ZONES.map((z) =>
-      '<button type="button" class="zone-pill" data-zone="' + z.id + '">' + z.name + " · " + z.range + "</button>"
+      '<button type="button" class="zone-pill" data-zone="' + z.id + '" style="--c:' + z.color + '">' +
+        '<i></i><span>' + z.name + '</span><small>' + z.range + '</small>' +
+      '</button>'
     ).join("");
     $$(".zone-pill", wrap).forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -159,7 +287,7 @@
     const detail = $("#creature-detail");
     detail.innerHTML =
       '<div class="creature-detail-head">' +
-        '<div><strong>' + it.name + '</strong> <span class="badge">' + it.depth + '</span></div>' +
+        '<div class="creature-detail-title"><strong>' + it.name + '</strong><span class="badge">' + it.depth + '</span></div>' +
         '<button type="button" class="spk" data-voice-key="' + it.audioKey + '">' + S.ICONS.volume + '听介绍</button>' +
       '</div>' +
       '<p class="story-text">' + it.text + '</p>';
@@ -182,9 +310,9 @@
     $("#hud-zone").textContent = z.name;
     $("#dive-light-tag").textContent = z.light;
 
-    // 潜水器位置 10% -> 88%
+    // 潜水器位置 12% -> 84%
     const ratio = currentDepth / 11000;
-    $("#sub-wrap").style.top = (10 + ratio * 78).toFixed(1) + "%";
+    $("#sub-wrap").style.top = (12 + ratio * 72).toFixed(1) + "%";
     $("#sun-rays").style.opacity = String(Math.max(0, 1 - currentDepth / 700));
     $("#bio-glow").style.opacity = String(currentDepth > 800 ? Math.min(1, (currentDepth - 800) / 1600) : 0);
     $("#sub-beam").setAttribute("opacity", currentDepth > 350 ? "1" : "0");
@@ -192,6 +320,7 @@
     if (lastZoneId !== z.id) {
       lastZoneId = z.id;
       $$(".zone-pill").forEach((b) => b.classList.toggle("on", b.dataset.zone === z.id));
+      $$(".zone-bg").forEach((img) => img.classList.toggle("on", img.dataset.zoneBg === z.id));
       $("#zone-range-badge").textContent = z.range;
       $("#zone-title").textContent = z.name;
       $("#zone-summary").textContent = z.summary;
@@ -201,9 +330,14 @@
       const list = $("#creature-list");
       list.innerHTML = z.items.map((it) =>
         '<button type="button" class="creature-btn" data-item="' + it.id + '">' +
-          S.creatureSvg(it.id) +
-          '<span class="c-name">' + it.name + '</span>' +
-          '<span class="c-tag">' + it.tag + '</span>' +
+          '<div class="ph">' +
+            '<img src="./images/creatures/' + it.id + '.webp" alt="' + it.name + '" loading="lazy">' +
+            '<span class="ph-pill">' + it.depth + '</span>' +
+          '</div>' +
+          '<div class="c-body">' +
+            '<span class="c-name">' + it.name + '</span>' +
+            '<span class="c-tag">' + it.tag + '</span>' +
+          '</div>' +
         '</button>'
       ).join("");
       $$(".creature-btn", list).forEach((btn) => {
@@ -249,22 +383,21 @@
   function setMoonAngle(deg) {
     moonDeg = ((deg % 360) + 360) % 360;
     const rad = (moonDeg * Math.PI) / 180;
-    const mx = 210 + Math.cos(rad) * 128;
-    const my = 165 - Math.sin(rad) * 128;
+    const mx = 210 + Math.cos(rad) * 114;
+    const my = 150 - Math.sin(rad) * 114;
     $("#moon-handle").setAttribute("transform", "translate(" + mx.toFixed(1) + "," + my.toFixed(1) + ")");
-    $("#bulge-group").setAttribute("transform", "rotate(" + (-moonDeg).toFixed(1) + " 210 165)");
+    $("#bulge-group").setAttribute("transform", "rotate(" + (-moonDeg).toFixed(1) + " 210 150)");
     const setPos = (id, r, a) => {
       const el = $(id);
       if (!el) return;
       el.setAttribute("x", (210 + Math.cos(a) * r).toFixed(1));
-      el.setAttribute("y", (165 - Math.sin(a) * r + 4).toFixed(1));
+      el.setAttribute("y", (150 - Math.sin(a) * r + 4).toFixed(1));
     };
-    setPos("#lbl-high-1", 72, rad);
-    setPos("#lbl-high-2", 72, rad + Math.PI);
-    setPos("#lbl-low-1", 74, rad + Math.PI / 2);
-    setPos("#lbl-low-2", 74, rad - Math.PI / 2);
+    setPos("#lbl-high-1", 68, rad);
+    setPos("#lbl-high-2", 68, rad + Math.PI);
+    setPos("#lbl-low-1", 70, rad + Math.PI / 2);
+    setPos("#lbl-low-2", 70, rad - Math.PI / 2);
 
-    // 匹配最近角度说明
     let nearest = D.TIDE_INFO.angles[0];
     let minDiff = 999;
     for (const a of D.TIDE_INFO.angles) {
@@ -300,14 +433,13 @@
     fillMini($("#tide-high-card"), D.TIDE_INFO.high);
     fillMini($("#tide-low-card"), D.TIDE_INFO.low);
 
-    // 拖动月亮
     const svg = $("#tide-svg");
     let draggingMoon = false;
     function updateMoonFromEvent(e) {
       const rect = svg.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 420;
-      const y = ((e.clientY - rect.top) / rect.height) * 330;
-      const deg = (Math.atan2(165 - y, x - 210) * 180) / Math.PI;
+      const y = ((e.clientY - rect.top) / rect.height) * 300;
+      const deg = (Math.atan2(150 - y, x - 210) * 180) / Math.PI;
       setMoonAngle(deg);
     }
     svg.addEventListener("pointerdown", (e) => {
@@ -322,7 +454,6 @@
     svg.addEventListener("pointerup", () => { draggingMoon = false; });
     svg.addEventListener("pointercancel", () => { draggingMoon = false; });
 
-    // 洋流切换
     const seg = $("#current-seg");
     seg.innerHTML = D.CURRENTS.map((c) =>
       '<button type="button" class="seg-btn" data-cur="' + c.id + '">' + c.name + '</button>'
@@ -348,26 +479,32 @@
     const showCold = c.id === "cold" || c.id === "mix";
     const showFish = c.id === "mix";
     $("#current-stage").innerHTML =
-      '<svg viewBox="0 0 420 220" aria-label="' + c.name + '示意图">' +
-        '<rect width="420" height="220" fill="#dff6fa"/>' +
-        '<path d="M0 30 Q60 12 96 52 Q86 98 48 118 Q18 134 0 118 Z" fill="#8fd694"/>' +
-        '<path d="M420 82 Q360 72 332 118 Q340 166 392 184 L420 192 Z" fill="#8fd694"/>' +
-        '<line x1="0" y1="188" x2="420" y2="188" stroke="#f59d31" stroke-width="2" stroke-dasharray="5 5"/>' +
-        '<text x="14" y="206" font-size="12" font-weight="700" fill="#b45309">炎热赤道（温暖海水）</text>' +
-        '<text x="312" y="22" font-size="12" font-weight="700" fill="#1d6fa5">寒冷高纬度</text>' +
+      '<img class="stage-bg-img" src="./images/scenes/currents-world-bg.webp" alt="" aria-hidden="true">' +
+      '<svg viewBox="0 0 480 270" aria-label="' + c.name + '示意图">' +
+        '<line x1="12" y1="216" x2="468" y2="216" stroke="#f29b38" stroke-width="2" stroke-dasharray="6 6" opacity="0.85"/>' +
+        '<rect x="14" y="224" width="136" height="24" rx="12" fill="rgba(255,250,240,0.88)"/>' +
+        '<text x="82" y="240" font-size="12" font-weight="800" fill="#a84c0c" text-anchor="middle">温暖赤道海域</text>' +
+        '<rect x="342" y="12" width="124" height="24" rx="12" fill="rgba(240,250,255,0.88)"/>' +
+        '<text x="404" y="28" font-size="12" font-weight="800" fill="#135d99" text-anchor="middle">寒冷高纬海域</text>' +
         (showWarm
-          ? '<path class="flow-arrow" d="M110 184 C130 130 175 110 210 92 C245 74 285 60 320 44" fill="none" stroke="#ff6b4a" stroke-width="9" stroke-linecap="round"/>' +
-            '<text x="128" y="152" font-size="13" font-weight="800" fill="#d94526">暖流 ↑</text>'
+          ? '<path d="M120 212 C152 152 204 128 242 110 C282 90 330 70 368 48" fill="none" stroke="rgba(255,107,74,0.34)" stroke-width="16" stroke-linecap="round"/>' +
+            '<path class="flow-dash" d="M120 212 C152 152 204 128 242 110 C282 90 330 70 368 48" fill="none" stroke="#f05936" stroke-width="6.5" stroke-linecap="round"/>' +
+            '<rect x="62" y="148" width="68" height="24" rx="12" fill="rgba(255,248,244,0.94)"/>' +
+            '<text x="96" y="164" font-size="12.5" font-weight="800" fill="#c93e1e" text-anchor="middle">暖流北上</text>'
           : '') +
         (showCold
-          ? '<path class="flow-arrow" d="M292 26 C265 62 240 82 210 98 C180 114 146 138 124 166" fill="none" stroke="#2589d8" stroke-width="9" stroke-linecap="round"/>' +
-            '<text x="256" y="66" font-size="13" font-weight="800" fill="#135d99">寒流 ↓</text>'
+          ? '<path d="M340 30 C306 72 276 96 242 114 C204 134 166 160 136 196" fill="none" stroke="rgba(37,137,216,0.34)" stroke-width="16" stroke-linecap="round"/>' +
+            '<path class="flow-dash" d="M340 30 C306 72 276 96 242 114 C204 134 166 160 136 196" fill="none" stroke="#1f7ec8" stroke-width="6.5" stroke-linecap="round"/>' +
+            '<rect x="292" y="54" width="68" height="24" rx="12" fill="rgba(242,250,255,0.92)"/>' +
+            '<text x="326" y="70" font-size="12.5" font-weight="800" fill="#135d99" text-anchor="middle">寒流南下</text>'
           : '') +
         (showFish
-          ? '<circle cx="210" cy="95" r="28" fill="#8f65e8" opacity=".2"/>' +
-            '<ellipse cx="204" cy="92" rx="11" ry="6" fill="#ffd166"/><polygon points="215,92 223,87 223,97" fill="#ffd166"/>' +
-            '<ellipse cx="216" cy="105" rx="9" ry="5" fill="#ff789c"/><polygon points="207,105 200,101 200,109" fill="#ff789c"/>' +
-            '<text x="210" y="138" font-size="12.5" font-weight="800" fill="#5e35b1" text-anchor="middle">大渔场！</text>'
+          ? '<circle cx="242" cy="112" r="36" fill="#7c5ce6" opacity=".24"/>' +
+            '<circle cx="242" cy="112" r="24" fill="#fff" opacity=".22"/>' +
+            '<ellipse cx="234" cy="108" rx="12" ry="6.5" fill="#ffd166" stroke="#8a5a00" stroke-width="1.2"/><polygon points="246,108 255,102 255,114" fill="#ffd166"/>' +
+            '<ellipse cx="249" cy="122" rx="10" ry="5.5" fill="#ff7c9d" stroke="#8a2342" stroke-width="1.2"/><polygon points="239,122 231,117 231,127" fill="#ff7c9d"/>' +
+            '<rect x="196" y="148" width="92" height="24" rx="12" fill="rgba(255,252,244,0.94)"/>' +
+            '<text x="242" y="164" font-size="12.5" font-weight="800" fill="#5e35b1" text-anchor="middle">交汇大渔场</text>'
           : '') +
       '</svg>';
 
@@ -386,9 +523,11 @@
     const grid = $("#sym-grid");
     grid.innerHTML = D.SYMBIOSIS.map((s) =>
       '<button type="button" class="sym-btn" data-sym="' + s.id + '">' +
-        S.symbiosisSvg(s.id) +
-        '<strong>' + s.name + '</strong>' +
-        '<span>' + s.role + '</span>' +
+        '<div class="ph">' +
+          '<img src="./images/symbiosis/' + s.id + '.webp" alt="' + s.name + '" loading="lazy">' +
+          '<span class="ph-pill">' + s.role + '</span>' +
+        '</div>' +
+        '<div class="s-body"><strong>' + s.name + '</strong></div>' +
       '</button>'
     ).join("");
     $$(".sym-btn", grid).forEach((b) => {
@@ -422,10 +561,8 @@
     $("#cleanup-progress-fill").style.width = ((count / total) * 100).toFixed(0) + "%";
 
     const ratio = count / total;
-    const brightness = (0.72 + ratio * 0.34).toFixed(2);
-    const saturate = (0.45 + ratio * 0.8).toFixed(2);
-    $("#reef-bg").style.filter = "brightness(" + brightness + ") saturate(" + saturate + ")";
-    $("#reef-fish-group").setAttribute("opacity", (0.2 + ratio * 0.8).toFixed(2));
+    const healthyImg = $("#reef-healthy-img");
+    if (healthyImg) healthyImg.style.opacity = ratio.toFixed(3);
 
     const banner = $("#cleanup-banner");
     if (count === total) {
@@ -443,7 +580,9 @@
     const el = $('.trash-item[data-trash="' + id + '"]');
     if (el) el.remove();
     updateCleanupVisuals();
+    spawnReefSparkles(0.86, 0.78, 16);
     if (cleanedIds.size === D.TRASH_ITEMS.length) {
+      spawnReefSparkles(0.5, 0.45, 28);
       playKey(D.REEF_GAME.doneKey);
     } else {
       playKey(D.REEF_GAME.cleanKey);
@@ -497,7 +636,7 @@
         const over = e.clientX >= bRect.left - 18 && e.clientX <= bRect.right + 18 && e.clientY >= bRect.top - 18 && e.clientY <= bRect.bottom + 18;
         bin.classList.toggle("hover", over);
       });
-      el.addEventListener("pointerup", (e) => {
+      el.addEventListener("pointerup", () => {
         if (!dragging) return;
         dragging = false;
         el.classList.remove("dragging");
@@ -508,7 +647,6 @@
         if (overlap) {
           cleanTrash(item.id);
         } else if (!moved) {
-          // 点按选中模式：点一下垃圾再点回收篮
           selectedTrashId = selectedTrashId === item.id ? null : item.id;
           $$(".trash-item").forEach((t) => t.classList.toggle("selected", t.dataset.trash === selectedTrashId));
         }
@@ -587,11 +725,15 @@
     const picked = quizAnswers[quizIdx];
     const stemKey = "quiz-" + q.id + "-stem";
     const letters = ["A", "B", "C", "D"];
+    const imgSrc = QUIZ_IMAGES[quizIdx % QUIZ_IMAGES.length];
 
     let html =
-      '<div class="q-stem-box">' +
-        '<p class="q-stem-text">第 ' + (quizIdx + 1) + ' 题：' + q.stem + '</p>' +
-        '<button type="button" class="spk" data-voice-key="' + stemKey + '">' + S.ICONS.volume + '读题</button>' +
+      '<div class="q-stem-wrap">' +
+        '<div class="q-thumb"><img src="' + imgSrc + '" alt="题目绘本配图"></div>' +
+        '<div class="q-stem-box">' +
+          '<p class="q-stem-text">第 ' + (quizIdx + 1) + ' 题：' + q.stem + '</p>' +
+          '<button type="button" class="spk" data-voice-key="' + stemKey + '">' + S.ICONS.volume + '读题</button>' +
+        '</div>' +
       '</div>' +
       '<div class="q-options">' +
         q.options.map((opt, i) => {
@@ -721,4 +863,9 @@
   initTide();
   initReef();
   initQuiz();
+  requestAnimationFrame(() => {
+    resizeDiveCanvas();
+    resizeReefCanvas();
+    requestAnimationFrame(tickFX);
+  });
 })();

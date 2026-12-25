@@ -1,76 +1,83 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-hall="machine">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>机械馆 · 好奇星球</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23ffb47d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%232b547e%27/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="./style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>机械馆 · 好奇星球</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
 </head>
-<body data-hall="machine">
-<div class="app">
-  <header class="header">
+<body>
+<div class="hall">
+  <header class="topbar">
     <div class="brand">
-      <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
-        <rect x="2" y="2" width="44" height="44" rx="14" fill="#ffecdc" stroke="#ffb47d" stroke-width="2"/>
-        <g transform="translate(20,25)">
-          <circle r="10" fill="#f59d31" stroke="#5c2b0e" stroke-width="1.8"/>
-          <circle r="4" fill="#fffaf5" stroke="#5c2b0e" stroke-width="1.6"/>
-        </g>
-        <g transform="translate(33,16)">
-          <circle r="6.5" fill="#3b82c4" stroke="#2b547e" stroke-width="1.6"/>
-          <circle r="2.4" fill="#fffaf5"/>
-        </g>
-      </svg>
-      <div>
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/>
+          <circle cx="12" cy="12" r="7.2"/>
+        </svg>
+      </span>
+      <div class="brand-txt">
         <h1>机械馆</h1>
-        <p class="brand-sub">转齿轮，造奇器 · 小小发明家工坊</p>
+        <p>转齿轮，造奇器 · 小小发明家工坊</p>
       </div>
     </div>
+
     <nav class="tabs" role="tablist" aria-label="机械馆五大栏目">
       <button type="button" class="tab" role="tab" id="tab-simple" aria-selected="true" aria-controls="panel-simple">
-        <span class="tab-ico" aria-hidden="true">⚖️</span><span>简单机械工坊</span>
+        <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5 21 9"/><path d="M12 12.2 9.2 19h5.6L12 12.2z"/><path d="M4 19h16"/></svg></span><span>简单机械工坊</span>
       </button>
       <button type="button" class="tab" role="tab" id="tab-gear" aria-selected="false" aria-controls="panel-gear">
-        <span class="tab-ico" aria-hidden="true">⚙️</span><span>齿轮实验室</span>
+        <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.1M12 18.4v2.1M3.5 12h2.1M18.4 12h2.1M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/><circle cx="12" cy="12" r="6.4"/></svg></span><span>齿轮实验室</span>
       </button>
       <button type="button" class="tab" role="tab" id="tab-vehicles" aria-selected="false" aria-controls="panel-vehicles">
-        <span class="tab-ico" aria-hidden="true">🚄</span><span>交通大揭秘</span>
+        <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="9" rx="3"/><path d="M7 16v2M17 16v2M3 12h18"/><circle cx="8" cy="13.5" r="1"/><circle cx="16" cy="13.5" r="1"/></svg></span><span>交通大揭秘</span>
       </button>
       <button type="button" class="tab" role="tab" id="tab-bridge" aria-selected="false" aria-controls="panel-bridge">
-        <span class="tab-ico" aria-hidden="true">🌉</span><span>造桥测承重</span>
+        <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18"/><path d="M5 16V9M19 16V9"/><path d="M5 12c3.2-4 10.8-4 14 0"/></svg></span><span>造桥测承重</span>
       </button>
       <button type="button" class="tab" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">
-        <span class="tab-ico" aria-hidden="true">🏅</span><span>机械小博士</span>
+        <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.7.3-1.1.8-1.1 1.6"/><circle cx="12" cy="16.4" r=".6" fill="currentColor"/></svg></span><span>机械小博士</span>
       </button>
     </nav>
-  </header>
 
-  <div class="voice-bar" role="region" aria-label="语音朗读控制">
-    <button type="button" id="read-toggle" class="btn-primary btn-voice">听本页</button>
-    <button type="button" id="read-stop" class="btn-ghost" hidden>停止</button>
-    <button type="button" id="read-rate" class="btn-ghost" aria-label="切换语速">1× 语速</button>
-    <span id="read-message" class="voice-msg">点任意「听讲解」或实验结论，听团子姐姐讲原理</span>
-  </div>
+    <div class="voice-cluster">
+      <button type="button" id="read-toggle" class="read-btn" aria-label="听本页讲解">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9.2a4 4 0 0 1 0 5.6"/><path d="M18.4 7a7 7 0 0 1 0 10"/></svg>
+        <span class="read-label">听讲解</span>
+      </button>
+      <button type="button" id="read-stop" class="btn-ghost mini-voice" hidden>停止</button>
+      <button type="button" id="read-rate" class="btn-ghost mini-voice" aria-label="切换语速">1× 语速</button>
+    </div>
+  </header>
+  <p id="read-message" class="voice-msg" hidden>点任意「听讲解」或实验结论，听团子姐姐讲原理</p>
 
   <!-- TAB 1: 简单机械工坊 -->
   <section class="panel active" id="panel-simple" role="tabpanel" aria-labelledby="tab-simple">
-    <div class="intro-banner">
-      <p id="simple-intro-text"></p>
-      <button type="button" class="speak-pill" data-clip="simple_intro">听介绍</button>
-    </div>
 
-    <div class="subtabs" id="simple-subtabs" role="tablist" aria-label="简单机械实验切换">
+    <div class="tool-row">
+      <div class="intro-inline">
+        <p id="simple-intro-text"></p>
+      </div>
+      <div class="subtabs" id="simple-subtabs" role="tablist" aria-label="简单机械实验切换">
       <button type="button" class="subtab active" data-exp="lever" aria-selected="true">杠杆撬石头</button>
       <button type="button" class="subtab" data-exp="pulley" aria-selected="false">滑轮吊重物</button>
       <button type="button" class="subtab" data-exp="ramp" aria-selected="false">斜面推箱子</button>
+      </div>
     </div>
 
     <!-- 1A. 杠杆 -->
-    <div class="exp-card active" id="exp-lever">
-      <div class="stage-box">
+    <div class="exp-card active lab-card" id="exp-lever">
+      <div class="stage-box painted">
+        <img class="stage-bg" src="./images/scenes/workshop-bg.webp" alt="" aria-hidden="true">
         <svg id="lever-svg" class="stage-svg touch-stage" viewBox="0 0 760 340" aria-label="杠杆实验互动图"></svg>
       </div>
+      <div class="side-col">
+      <figure class="art-card">
+        <img src="./images/simple/lever.webp" alt="杠杆撬石头绘本图">
+        <figcaption>杠杆撬石头</figcaption>
+      </figure>
       <div class="controls-grid">
         <div class="ctrl-box">
           <div class="ctrl-head">
@@ -99,18 +106,25 @@
         </div>
         <button type="button" class="speak-pill" id="lever-speak">听结论</button>
       </div>
+      </div>
     </div>
 
     <!-- 1B. 滑轮 -->
-    <div class="exp-card" id="exp-pulley">
+    <div class="exp-card lab-card" id="exp-pulley">
       <div class="mode-pills" id="pulley-modes">
         <button type="button" class="pill active" data-mode="fixed">定滑轮</button>
         <button type="button" class="pill" data-mode="movable">动滑轮</button>
         <button type="button" class="pill" data-mode="compound">滑轮组</button>
       </div>
-      <div class="stage-box">
+      <div class="stage-box painted">
+        <img class="stage-bg" src="./images/scenes/workshop-bg.webp" alt="" aria-hidden="true">
         <svg id="pulley-svg" class="stage-svg touch-stage" viewBox="0 0 760 350" aria-label="滑轮实验互动图"></svg>
       </div>
+      <div class="side-col">
+      <figure class="art-card">
+        <img src="./images/simple/pulley.webp" alt="滑轮吊重物绘本图">
+        <figcaption>滑轮吊重物</figcaption>
+      </figure>
       <div class="controls-grid">
         <div class="ctrl-box">
           <div class="ctrl-head">
@@ -141,18 +155,25 @@
         </div>
         <button type="button" class="speak-pill" id="pulley-speak">听结论</button>
       </div>
+      </div>
     </div>
 
     <!-- 1C. 斜面 -->
-    <div class="exp-card" id="exp-ramp">
+    <div class="exp-card lab-card" id="exp-ramp">
       <div class="mode-pills" id="ramp-modes">
         <button type="button" class="pill active" data-slope="gentle">缓坡（15°）</button>
         <button type="button" class="pill" data-slope="medium">中坡（28°）</button>
         <button type="button" class="pill" data-slope="steep">陡坡（42°）</button>
       </div>
-      <div class="stage-box">
+      <div class="stage-box painted">
+        <img class="stage-bg" src="./images/scenes/workshop-bg.webp" alt="" aria-hidden="true">
         <svg id="ramp-svg" class="stage-svg touch-stage" viewBox="0 0 760 340" aria-label="斜面实验互动图"></svg>
       </div>
+      <div class="side-col">
+      <figure class="art-card">
+        <img src="./images/simple/ramp.webp" alt="斜面推箱子绘本图">
+        <figcaption>斜面推箱子</figcaption>
+      </figure>
       <div class="controls-grid">
         <div class="ctrl-box">
           <div class="ctrl-head">
@@ -183,23 +204,30 @@
         </div>
         <button type="button" class="speak-pill" id="ramp-speak">听结论</button>
       </div>
+      </div>
     </div>
   </section>
 
   <!-- TAB 2: 齿轮实验室 -->
   <section class="panel" id="panel-gear" role="tabpanel" aria-labelledby="tab-gear">
-    <div class="intro-banner">
-      <p id="gear-intro-text"></p>
-      <button type="button" class="speak-pill" data-clip="gear_intro">听介绍</button>
+
+    <div class="tool-row">
+      <div class="intro-inline">
+        <p id="gear-intro-text"></p>
+      </div>
+      <div class="mode-pills" id="gear-presets"></div>
     </div>
 
-    <div class="mode-pills" id="gear-presets"></div>
-
-    <div class="exp-card active">
-      <div class="stage-box">
+    <div class="exp-card active lab-card">
+      <div class="stage-box painted">
+        <img class="stage-bg" src="./images/scenes/gear-lab-bg.webp" alt="" aria-hidden="true">
         <svg id="gear-svg" class="stage-svg touch-stage" viewBox="0 0 760 360" aria-label="齿轮啮合实验图"></svg>
       </div>
-
+      <div class="side-col">
+      <figure class="art-card">
+        <img src="./images/gears/clockwork.webp" alt="齿轮实验室绘本图">
+        <figcaption>齿轮实验室</figcaption>
+      </figure>
       <div class="controls-grid">
         <div class="ctrl-box">
           <div class="ctrl-head">
@@ -228,17 +256,19 @@
         </div>
         <button type="button" class="speak-pill" id="gear-speak">听结论</button>
       </div>
+      </div>
     </div>
   </section>
 
   <!-- TAB 3: 交通大揭秘 -->
   <section class="panel" id="panel-vehicles" role="tabpanel" aria-labelledby="tab-vehicles">
-    <div class="intro-banner">
-      <p id="vehicles-intro-text"></p>
-      <button type="button" class="speak-pill" data-clip="vehicles_intro">听介绍</button>
-    </div>
 
-    <div class="mode-pills" id="vehicle-tabs"></div>
+    <div class="tool-row">
+      <div class="intro-inline">
+        <p id="vehicles-intro-text"></p>
+      </div>
+      <div class="mode-pills" id="vehicle-tabs"></div>
+    </div>
 
     <div class="exp-card active">
       <div class="veh-header-row">
@@ -252,6 +282,10 @@
       <div class="vehicle-layout">
         <div class="vehicle-svg-wrap" id="vehicle-svg-wrap" aria-label="交通工具分层剖面图"></div>
         <div class="vehicle-side">
+          <figure class="art-card vehicle-cover">
+            <img id="vehicle-cover" src="./images/vehicles/train.webp" alt="高铁绘本图">
+            <figcaption id="vehicle-cover-caption">高铁</figcaption>
+          </figure>
           <h3>点一点探索部位</h3>
           <div class="part-list" id="vehicle-part-list"></div>
           <div class="part-detail" id="vehicle-part-detail">
@@ -266,12 +300,11 @@
 
   <!-- TAB 4: 造桥测承重 -->
   <section class="panel" id="panel-bridge" role="tabpanel" aria-labelledby="tab-bridge">
-    <div class="intro-banner">
-      <p id="bridge-intro-text"></p>
-      <button type="button" class="speak-pill" data-clip="bridge_intro">听介绍</button>
-    </div>
 
     <div class="exp-card active">
+      <div class="intro-inline bridge-intro">
+        <p id="bridge-intro-text"></p>
+      </div>
       <div class="bridge-toolbar">
         <div class="bridge-group">
           <span class="group-label">1. 选桥梁：</span>
@@ -284,10 +317,16 @@
         <button type="button" id="bridge-go" class="btn-primary btn-go">发车过桥！</button>
       </div>
 
-      <div class="stage-box">
+      <div class="lab-grid">
+      <div class="stage-box painted">
+        <img class="stage-bg" src="./images/scenes/bridge-river-bg.webp" alt="" aria-hidden="true">
         <svg id="bridge-svg" class="stage-svg" viewBox="0 0 760 360" aria-label="造桥测承重模拟图"></svg>
       </div>
-
+      <div class="side-col">
+      <figure class="art-card">
+        <img id="bridge-art" src="./images/bridges/beam.webp" alt="梁桥绘本图">
+        <figcaption>梁桥</figcaption>
+      </figure>
       <div class="bridge-metrics">
         <div class="metric-chip">桥面弯曲度：<strong id="bridge-bend-val">0 mm</strong></div>
         <div class="metric-chip">受力状态：<strong id="bridge-status-val">等待发车</strong></div>
@@ -301,17 +340,18 @@
         </div>
         <button type="button" class="speak-pill" id="bridge-speak">听结论</button>
       </div>
+      </div>
+      </div>
     </div>
   </section>
 
   <!-- TAB 5: 机械小博士 -->
   <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
-    <div class="intro-banner">
-      <p id="quiz-intro-text"></p>
-      <button type="button" class="speak-pill" data-clip="quiz_intro">听介绍</button>
-    </div>
 
     <div class="exp-card active quiz-card">
+      <div class="intro-inline quiz-intro">
+        <p id="quiz-intro-text"></p>
+      </div>
       <div class="quiz-top">
         <span id="quiz-progress" class="quiz-progress">第 1 / 8 题</span>
         <span id="quiz-score" class="quiz-score">已答对 0 题</span>
@@ -321,6 +361,7 @@
     </div>
   </section>
 </div>
+
 
 <div id="audio-toast" class="audio-toast" role="status" aria-live="polite" hidden></div>
 
