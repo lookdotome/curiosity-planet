@@ -488,17 +488,17 @@
 
   function makeGearPath(teeth, rPitch) {
     const addendum = 7;
-    const dedendum = 7.5;
+    const dedendum = 8;
     const rOut = rPitch + addendum;
     const rIn = Math.max(14, rPitch - dedendum);
     const step = (Math.PI * 2) / teeth;
     let d = "";
     for (let i = 0; i < teeth; i++) {
       const a0 = i * step;
-      const a1 = a0 + step * 0.22;
-      const a2 = a0 + step * 0.34;
-      const a3 = a0 + step * 0.62;
-      const a4 = a0 + step * 0.74;
+      const a1 = a0 + step * 0.21;
+      const a2 = a0 + step * 0.33;
+      const a3 = a0 + step * 0.67;
+      const a4 = a0 + step * 0.79;
       const pt = (r, a) => (r * Math.cos(a)).toFixed(1) + "," + (r * Math.sin(a)).toFixed(1);
       d += (i === 0 ? "M" : "L") + pt(rIn, a0) + " L" + pt(rIn, a1) + " L" + pt(rOut, a2) + " L" + pt(rOut, a3) + " L" + pt(rIn, a4) + " ";
     }
@@ -547,12 +547,19 @@
     const layout = gearLayout();
     let html = '<rect x="0" y="0" width="760" height="360" fill="none"/>';
 
+    const phases = [0];
+    for (let i = 1; i < layout.length; i++) {
+      const prev = layout[i - 1];
+      const curr = layout[i];
+      const stepDeg = 360 / curr.teeth;
+      const raw = (180 * (curr.teeth - 1) - phases[i - 1] * prev.teeth) / curr.teeth;
+      phases.push(((raw % stepDeg) + stepDeg) % stepDeg);
+    }
+
     layout.forEach((g, i) => {
       const dir = i % 2 === 0 ? 1 : -1;
       const ratio = gearTeeth[0] / g.teeth;
-      // Phase offset so adjacent teeth mesh cleanly
-      const phase = i % 2 === 1 ? (180 / g.teeth) : 0;
-      const ang = gearAngle * ratio * dir + phase;
+      const ang = gearAngle * ratio * dir + phases[i];
       const path = makeGearPath(g.teeth, g.r);
 
       html +=

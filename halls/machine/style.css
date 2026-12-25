@@ -198,18 +198,15 @@ nav.tabs .tab[aria-selected="true"] {
 }
 .exp-card.active { display: block; }
 .exp-card.lab-card.active {
-  display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(300px, .92fr);
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  align-items: start;
 }
-.exp-card.lab-card > .mode-pills { grid-column: 1 / -1; }
 
 .lab-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(280px, .92fr);
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  align-items: start;
 }
 
 .side-col {
@@ -261,6 +258,7 @@ nav.tabs .tab[aria-selected="true"] {
   z-index: 1;
   width: 100%;
   height: auto;
+  max-height: clamp(210px, 37vh, 300px);
   display: block;
   user-select: none;
 }
@@ -268,7 +266,7 @@ nav.tabs .tab[aria-selected="true"] {
 
 .controls-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 .ctrl-box {
@@ -543,7 +541,7 @@ nav.tabs .tab[aria-selected="true"] {
 
 .bridge-metrics {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 .metric-chip {
@@ -676,12 +674,14 @@ nav.tabs .tab[aria-selected="true"] {
   .brand-txt p { white-space: normal; }
 }
 @media (max-width: 900px) {
-  .exp-card.lab-card.active,
-  .lab-grid,
   .vehicle-layout { grid-template-columns: 1fr; }
   .quiz-stem { grid-template-columns: 132px minmax(0, 1fr); }
   .quiz-thumb { width: 132px; }
   .conclusion-box { flex-wrap: wrap; }
+}
+@media (max-width: 680px) {
+  .controls-grid,
+  .bridge-metrics { grid-template-columns: 1fr; }
 }
 
 .tool-row {
